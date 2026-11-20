@@ -1,0 +1,16 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0017",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00871,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_loan_isbn",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    }
+  ]
+}

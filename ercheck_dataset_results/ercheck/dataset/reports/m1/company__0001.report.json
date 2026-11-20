@@ -1,0 +1,25 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0001",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00176,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_employee_manager_id",
+      "confidence": 0.8393,
+      "evidence": "only 16% of employee.manager_id values are keys of department; 100% are keys of employee",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_employee_manager_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
+    }
+  ]
+}

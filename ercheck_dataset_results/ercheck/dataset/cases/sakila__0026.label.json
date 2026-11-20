@@ -1,0 +1,48 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0026",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_film_original_language_id:end0",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:film",
+      "original": {
+        "primary_key": [
+          "film_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "rental_duration"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_payment_rental_id",
+      "original": {
+        "entity": "rental",
+        "ref": [
+          "rental_id"
+        ]
+      },
+      "mutated": {
+        "entity": "city",
+        "ref": [
+          "city_id"
+        ]
+      }
+    }
+  ]
+}

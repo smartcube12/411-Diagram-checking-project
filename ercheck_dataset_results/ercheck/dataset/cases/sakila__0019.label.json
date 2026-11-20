@@ -1,0 +1,86 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0019",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:store(manager_staff_id)->staff",
+      "original": {
+        "relationship": {
+          "id": "R_store_manager_staff_id",
+          "name": "store_manager_staff_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "store",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "store",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "store_id"
+              ],
+              "ref": [
+                "store_id"
+              ]
+            },
+            {
+              "entity": "staff",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "manager_staff_id"
+              ],
+              "ref": [
+                "staff_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:staff(address_id)->address",
+      "original": {
+        "relationship": {
+          "id": "R_staff_address_id",
+          "name": "staff_address_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "staff",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "staff",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "staff_id"
+              ],
+              "ref": [
+                "staff_id"
+              ]
+            },
+            {
+              "entity": "address",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "address_id"
+              ],
+              "ref": [
+                "address_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

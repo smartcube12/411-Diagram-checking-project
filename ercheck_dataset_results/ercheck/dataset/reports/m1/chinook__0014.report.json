@@ -1,0 +1,105 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0014",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.04492,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Track",
+      "confidence": 0.5006,
+      "evidence": "key (Bytes) has 2 duplicate and 0 null values in 3503 rows; (TrackId) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Track",
+        "columns": [
+          "TrackId"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Album(ArtistId)->Artist",
+      "confidence": 1.0,
+      "evidence": "100% of Album.ArtistId values are keys of Artist.ArtistId (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_album_artistid",
+          "name": "Album_ArtistId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Album",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Album",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "AlbumId"
+              ],
+              "ref": [
+                "AlbumId"
+              ]
+            },
+            {
+              "entity": "Artist",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "ArtistId"
+              ],
+              "ref": [
+                "ArtistId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Track(MediaTypeId)->MediaType",
+      "confidence": 1.0,
+      "evidence": "100% of Track.MediaTypeId values are keys of MediaType.MediaTypeId (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_track_mediatypeid",
+          "name": "Track_MediaTypeId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Track",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Track",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "Bytes"
+              ],
+              "ref": [
+                "Bytes"
+              ]
+            },
+            {
+              "entity": "MediaType",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "MediaTypeId"
+              ],
+              "ref": [
+                "MediaTypeId"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

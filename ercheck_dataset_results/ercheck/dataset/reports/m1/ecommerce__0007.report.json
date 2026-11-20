@@ -1,0 +1,38 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0007",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.01039,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:orders",
+      "confidence": 1.0,
+      "evidence": "key (placed) has 437 duplicate and 0 null values in 700 rows; (order_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "orders",
+        "columns": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_review_customer_id",
+      "confidence": 0.5274,
+      "evidence": "only 47% of review.customer_id values are keys of product; 100% are keys of customer",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_review_customer_id",
+        "end": 1,
+        "entity": "customer",
+        "ref": [
+          "customer_id"
+        ]
+      }
+    }
+  ]
+}

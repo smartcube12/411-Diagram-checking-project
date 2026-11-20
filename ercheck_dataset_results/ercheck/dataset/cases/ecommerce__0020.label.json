@@ -1,0 +1,44 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "ecommerce__0020",
+  "source": "ecommerce",
+  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "errors": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_orders_customer_id:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_review_customer_id:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_address_customer_id",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    }
+  ]
+}

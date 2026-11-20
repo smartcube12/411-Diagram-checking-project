@@ -1,0 +1,20 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0036",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.01125,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_instructor_dept_id",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_instructor_dept_id"
+      }
+    }
+  ]
+}

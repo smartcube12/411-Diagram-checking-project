@@ -1,0 +1,33 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0013",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.82694,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Employees",
+      "confidence": 1.0,
+      "evidence": "key (Country) has 7 duplicate and 0 null values in 9 rows; (EmployeeID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Employees",
+        "columns": [
+          "EmployeeID"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_products_supplierid",
+      "confidence": 1.0,
+      "evidence": "Products holds the foreign key (each row references one Suppliers), but Suppliers ('7',) is referenced 5 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_products_supplierid"
+      }
+    }
+  ]
+}

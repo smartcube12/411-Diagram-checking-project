@@ -1,0 +1,25 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0014",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.16343,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_staff_address_id",
+      "confidence": 1.0,
+      "evidence": "only 0% of staff.address_id values are keys of store; 100% are keys of address",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_staff_address_id",
+        "end": 1,
+        "entity": "address",
+        "ref": [
+          "address_id"
+        ]
+      }
+    }
+  ]
+}

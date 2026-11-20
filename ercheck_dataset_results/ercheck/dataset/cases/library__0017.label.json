@@ -1,0 +1,24 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "library__0017",
+  "source": "library",
+  "clean_diagram": "../clean/library.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_loan_isbn",
+      "original": {
+        "entity": "book",
+        "ref": [
+          "isbn"
+        ]
+      },
+      "mutated": {
+        "entity": "member_card",
+        "ref": [
+          "card_no"
+        ]
+      }
+    }
+  ]
+}

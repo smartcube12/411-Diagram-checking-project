@@ -1,0 +1,33 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0012",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00194,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:aircraft",
+      "confidence": 1.0,
+      "evidence": "key (model) has 22 duplicate and 0 null values in 25 rows; (tail_no) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "aircraft",
+        "columns": [
+          "tail_no"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_flight_origin",
+      "confidence": 1.0,
+      "evidence": "flight holds the foreign key (each row references one airport), but airport ('JFK',) is referenced 56 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_flight_origin"
+      }
+    }
+  ]
+}

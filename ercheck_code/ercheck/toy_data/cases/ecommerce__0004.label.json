@@ -1,0 +1,127 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "ecommerce__0004",
+  "source": "ecommerce",
+  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:product(cat_id)->category",
+      "original": {
+        "relationship": {
+          "id": "R_product_cat_id",
+          "name": "product_cat_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "product",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "product",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "prod_id"
+              ],
+              "ref": [
+                "prod_id"
+              ]
+            },
+            {
+              "entity": "category",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "cat_id"
+              ],
+              "ref": [
+                "cat_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:orders(ship_addr)->address",
+      "original": {
+        "relationship": {
+          "id": "R_orders_ship_addr",
+          "name": "orders_ship_addr",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "orders",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "orders",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "order_id"
+              ],
+              "ref": [
+                "order_id"
+              ]
+            },
+            {
+              "entity": "address",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "ship_addr"
+              ],
+              "ref": [
+                "addr_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:order_item(prod_id)->product",
+      "original": {
+        "relationship": {
+          "id": "R_order_item_prod_id",
+          "name": "order_item_prod_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "order_item",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "order_item",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "order_id",
+                "line_no"
+              ],
+              "ref": [
+                "order_id",
+                "line_no"
+              ]
+            },
+            {
+              "entity": "product",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "prod_id"
+              ],
+              "ref": [
+                "prod_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

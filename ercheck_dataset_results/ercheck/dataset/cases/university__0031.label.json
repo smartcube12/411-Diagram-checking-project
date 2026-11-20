@@ -1,0 +1,18 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "university__0031",
+  "source": "university",
+  "clean_diagram": "../clean/university.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_prereq:end0",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    }
+  ]
+}

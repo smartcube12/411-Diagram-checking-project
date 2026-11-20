@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0012",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00256,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_loan_isbn:end1",
+      "confidence": 0.52,
+      "evidence": "4 of 200 book entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_loan_isbn",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "chinook__0010",
+  "source": "chinook",
+  "clean_diagram": "../clean/chinook.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Invoice(CustomerId)->Customer",
+      "original": {
+        "relationship": {
+          "id": "R_invoice_customerid",
+          "name": "Invoice_CustomerId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Invoice",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Invoice",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "InvoiceId"
+              ],
+              "ref": [
+                "InvoiceId"
+              ]
+            },
+            {
+              "entity": "Customer",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "CustomerId"
+              ],
+              "ref": [
+                "CustomerId"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_customer_supportrepid:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    }
+  ]
+}

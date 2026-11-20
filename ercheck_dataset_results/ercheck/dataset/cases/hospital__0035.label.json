@@ -1,0 +1,47 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "hospital__0035",
+  "source": "hospital",
+  "clean_diagram": "../clean/hospital.diagram.json",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:bed",
+      "original": {
+        "primary_key": [
+          "ward_id",
+          "bed_no"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "kind"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:appointment",
+      "original": {
+        "primary_key": [
+          "appt_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "room_no"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_admission_ward_id_bed_no:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    }
+  ]
+}

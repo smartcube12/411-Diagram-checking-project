@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0016",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.01036,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_inventory_store_id:end1",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_inventory_store_id",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

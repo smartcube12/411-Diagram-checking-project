@@ -1,0 +1,50 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0015",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.25844,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:film",
+      "confidence": 1.0,
+      "evidence": "key (rating) has 995 duplicate and 0 null values in 1000 rows; (film_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "film",
+        "columns": [
+          "film_id"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_payment_rental_id",
+      "confidence": 0.9627,
+      "evidence": "only 4% of payment.rental_id values are keys of customer; 100% are keys of rental",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_payment_rental_id",
+        "end": 1,
+        "entity": "rental",
+        "ref": [
+          "rental_id"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_rental_inventory_id:end1",
+      "confidence": 0.5002,
+      "evidence": "1 of 4581 inventory entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_rental_inventory_id",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

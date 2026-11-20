@@ -1,0 +1,16 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0014",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.01043,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_staff_address_id",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    }
+  ]
+}

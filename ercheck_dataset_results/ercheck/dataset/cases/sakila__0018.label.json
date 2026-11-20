@@ -1,0 +1,47 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0018",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:rental(inventory_id)->inventory",
+      "original": {
+        "relationship": {
+          "id": "R_rental_inventory_id",
+          "name": "rental_inventory_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "rental",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "rental",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "rental_id"
+              ],
+              "ref": [
+                "rental_id"
+              ]
+            },
+            {
+              "entity": "inventory",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "inventory_id"
+              ],
+              "ref": [
+                "inventory_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

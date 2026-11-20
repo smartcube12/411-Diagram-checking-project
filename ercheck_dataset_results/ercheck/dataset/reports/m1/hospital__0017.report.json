@@ -1,0 +1,9 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0017",
+  "method": "M1-rules",
+  "valid": true,
+  "runtime_sec": 0.00375,
+  "cost_usd": 0.0,
+  "findings": []
+}

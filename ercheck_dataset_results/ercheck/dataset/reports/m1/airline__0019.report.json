@@ -1,0 +1,9 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0019",
+  "method": "M1-rules",
+  "valid": true,
+  "runtime_sec": 0.00204,
+  "cost_usd": 0.0,
+  "findings": []
+}

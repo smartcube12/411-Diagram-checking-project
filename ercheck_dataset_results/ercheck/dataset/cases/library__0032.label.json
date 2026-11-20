@@ -1,0 +1,24 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "library__0032",
+  "source": "library",
+  "clean_diagram": "../clean/library.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_member_card_member_id",
+      "original": {
+        "entity": "member",
+        "ref": [
+          "member_id"
+        ]
+      },
+      "mutated": {
+        "entity": "publisher",
+        "ref": [
+          "publisher_id"
+        ]
+      }
+    }
+  ]
+}

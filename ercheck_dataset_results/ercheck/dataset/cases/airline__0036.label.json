@@ -1,0 +1,63 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "airline__0036",
+  "source": "airline",
+  "clean_diagram": "../clean/airline.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:flight(dest)->airport",
+      "original": {
+        "relationship": {
+          "id": "R_flight_dest",
+          "name": "flight_dest",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "flight",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "flight",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "flight_id"
+              ],
+              "ref": [
+                "flight_id"
+              ]
+            },
+            {
+              "entity": "airport",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "dest"
+              ],
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_pilot_base_airport",
+      "original": {
+        "entity": "airport",
+        "ref": [
+          "code"
+        ]
+      },
+      "mutated": {
+        "entity": "aircraft",
+        "ref": [
+          "tail_no"
+        ]
+      }
+    }
+  ]
+}

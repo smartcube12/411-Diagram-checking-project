@@ -1,0 +1,51 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0021",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00365,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:bed",
+      "confidence": 1.0,
+      "evidence": "key (bed_no) has 59 duplicate and 0 null values in 69 rows; (ward_id, bed_no) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "bed",
+        "columns": [
+          "ward_id",
+          "bed_no"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_admission_ward_id_bed_no:end1",
+      "confidence": 0.5435,
+      "evidence": "3 of 69 bed entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_admission_ward_id_bed_no",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_admission_pat_id",
+      "confidence": 0.9895,
+      "evidence": "only 1% of admission.pat_id values are keys of specialty; 100% are keys of patient",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_admission_pat_id",
+        "end": 1,
+        "entity": "patient",
+        "ref": [
+          "pat_id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0000",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.01092,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_flight_origin:end1",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_flight_origin",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

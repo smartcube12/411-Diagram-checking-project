@@ -1,0 +1,33 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "ecommerce__0034",
+  "source": "ecommerce",
+  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "errors": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_review_customer_id:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:order_item",
+      "original": {
+        "primary_key": [
+          "order_id",
+          "line_no"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "qty"
+        ]
+      }
+    }
+  ]
+}

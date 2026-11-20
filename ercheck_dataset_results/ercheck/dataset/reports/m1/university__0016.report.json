@@ -1,0 +1,76 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0016",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00121,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_student_advisor_id",
+      "confidence": 0.8,
+      "evidence": "only 20% of student.advisor_id values are keys of department; 100% are keys of instructor",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_student_advisor_id",
+        "end": 1,
+        "entity": "instructor",
+        "ref": [
+          "inst_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_student_major_dept",
+      "confidence": 1.0,
+      "evidence": "student holds the foreign key (each row references one department), but department ('4',) is referenced 45 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_student_major_dept"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:instructor(dept_id)->department",
+      "confidence": 1.0,
+      "evidence": "100% of instructor.dept_id values are keys of department.dept_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_instructor_dept_id",
+          "name": "instructor_dept_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "instructor",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "instructor",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "inst_id"
+              ],
+              "ref": [
+                "inst_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "dept_id"
+              ],
+              "ref": [
+                "dept_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

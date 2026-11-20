@@ -1,0 +1,63 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0021",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.003,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_member_card_member_id:end1",
+      "confidence": 0.7,
+      "evidence": "30 of 150 member entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_member_card_member_id",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:loan(member_id)->member",
+      "confidence": 1.0,
+      "evidence": "100% of loan.member_id values are keys of member.member_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_loan_member_id",
+          "name": "loan_member_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "loan",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "loan",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "loan_id"
+              ],
+              "ref": [
+                "loan_id"
+              ]
+            },
+            {
+              "entity": "member",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "member_id"
+              ],
+              "ref": [
+                "member_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

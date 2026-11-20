@@ -1,0 +1,28 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sports__0036",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00993,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:game",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_game_away_team:end1",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_game_away_team",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

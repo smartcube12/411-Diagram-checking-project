@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0023",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00399,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_patient_primary_doc:end0",
+      "confidence": 0.53,
+      "evidence": "12 of 400 patient entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_patient_primary_doc",
+        "end": 0,
+        "value": 0
+      }
+    }
+  ]
+}

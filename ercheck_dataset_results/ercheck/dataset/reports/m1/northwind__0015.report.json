@@ -1,0 +1,76 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0015",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.85214,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Suppliers",
+      "confidence": 1.0,
+      "evidence": "key (Region) has 17 duplicate and 1 null values in 29 rows; (SupplierID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Suppliers",
+        "columns": [
+          "SupplierID"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employees_reportsto:end0",
+      "confidence": 0.6111,
+      "evidence": "1 of 9 Employees entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_employees_reportsto",
+        "end": 0,
+        "value": 0
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Products(SupplierID)->Suppliers",
+      "confidence": 1.0,
+      "evidence": "100% of Products.SupplierID values are keys of Suppliers.SupplierID (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_products_supplierid",
+          "name": "Products_SupplierID",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Products",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Products",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "ProductID"
+              ],
+              "ref": [
+                "ProductID"
+              ]
+            },
+            {
+              "entity": "Suppliers",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "SupplierID"
+              ],
+              "ref": [
+                "SupplierID"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

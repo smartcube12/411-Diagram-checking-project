@@ -1,0 +1,75 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0018",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00886,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Customers",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Orders",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_territories_regionid:end1",
+      "confidence": 0.9999,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_territories_regionid",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Employees(Country)->Customers",
+      "confidence": 0.5571,
+      "evidence": "model probability 0.56",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_employees_country",
+          "name": "Employees_Country",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Employees",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Employees",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "EmployeeID"
+              ],
+              "ref": [
+                "EmployeeID"
+              ]
+            },
+            {
+              "entity": "Customers",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "Country"
+              ],
+              "ref": [
+                "Country"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

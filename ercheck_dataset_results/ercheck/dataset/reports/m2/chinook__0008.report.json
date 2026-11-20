@@ -1,0 +1,57 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0008",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.01041,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:InvoiceLine",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Track(UnitPrice)->InvoiceLine",
+      "confidence": 0.9989,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_track_unitprice",
+          "name": "Track_UnitPrice",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Track",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Track",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "TrackId"
+              ],
+              "ref": [
+                "TrackId"
+              ]
+            },
+            {
+              "entity": "InvoiceLine",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "UnitPrice"
+              ],
+              "ref": [
+                "UnitPrice"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

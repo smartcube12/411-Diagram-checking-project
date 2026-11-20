@@ -1,0 +1,104 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0038",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.02199,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_invoiceline_trackid:end1",
+      "confidence": 0.5731,
+      "evidence": "256 Track entities take part more than once (e.g. ('1401',) in 2 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_invoiceline_trackid",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Invoice(CustomerId)->Customer",
+      "confidence": 1.0,
+      "evidence": "100% of Invoice.CustomerId values are keys of Customer.CustomerId (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_invoice_customerid",
+          "name": "Invoice_CustomerId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Invoice",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Invoice",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "InvoiceId"
+              ],
+              "ref": [
+                "InvoiceId"
+              ]
+            },
+            {
+              "entity": "Customer",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "CustomerId"
+              ],
+              "ref": [
+                "CustomerId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Track(GenreId)->Genre",
+      "confidence": 1.0,
+      "evidence": "100% of Track.GenreId values are keys of Genre.GenreId (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_track_genreid",
+          "name": "Track_GenreId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Track",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Track",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "TrackId"
+              ],
+              "ref": [
+                "TrackId"
+              ]
+            },
+            {
+              "entity": "Genre",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "GenreId"
+              ],
+              "ref": [
+                "GenreId"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

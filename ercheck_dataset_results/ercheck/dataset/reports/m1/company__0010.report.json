@@ -1,0 +1,40 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0010",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00356,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:dependent",
+      "confidence": 1.0,
+      "evidence": "key (relation) has 177 duplicate and 0 null values in 179 rows"
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employee_manager_id:end1",
+      "confidence": 1.0,
+      "evidence": "124 of 180 employee entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_employee_manager_id",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_works_on:end1",
+      "confidence": 0.7111,
+      "evidence": "38 of 180 employee entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_works_on",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

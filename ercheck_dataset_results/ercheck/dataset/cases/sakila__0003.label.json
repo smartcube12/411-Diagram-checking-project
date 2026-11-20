@@ -1,0 +1,7 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0003",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": []
+}

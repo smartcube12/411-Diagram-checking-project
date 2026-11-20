@@ -1,0 +1,24 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "ecommerce__0001",
+  "source": "ecommerce",
+  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_review_customer_id",
+      "original": {
+        "entity": "customer",
+        "ref": [
+          "customer_id"
+        ]
+      },
+      "mutated": {
+        "entity": "product",
+        "ref": [
+          "prod_id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0011",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00957,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_course_dept_id:end1",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_course_dept_id",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_student_major_dept:end1",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_student_major_dept",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:instructor(dept_id)->department",
+      "confidence": 0.9999,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_instructor_dept_id",
+          "name": "instructor_dept_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "instructor",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "instructor",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "inst_id"
+              ],
+              "ref": [
+                "inst_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "dept_id"
+              ],
+              "ref": [
+                "dept_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

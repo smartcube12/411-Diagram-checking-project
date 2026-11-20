@@ -1,0 +1,63 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0002",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00331,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_admission_pat_id:end1",
+      "confidence": 0.6225,
+      "evidence": "49 patient entities take part more than once (e.g. ('398',) in 3 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_admission_pat_id",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:doctor(specialty_id)->specialty",
+      "confidence": 1.0,
+      "evidence": "100% of doctor.specialty_id values are keys of specialty.specialty_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_doctor_specialty_id",
+          "name": "doctor_specialty_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "doctor",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "doctor",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "doc_id"
+              ],
+              "ref": [
+                "doc_id"
+              ]
+            },
+            {
+              "entity": "specialty",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "specialty_id"
+              ],
+              "ref": [
+                "specialty_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

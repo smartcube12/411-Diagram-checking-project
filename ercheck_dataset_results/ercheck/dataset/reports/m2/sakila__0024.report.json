@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0024",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.01032,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_film_original_language_id:end0",
+      "confidence": 0.9983,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_film_original_language_id",
+        "end": 0,
+        "value": 0
+      }
+    }
+  ]
+}

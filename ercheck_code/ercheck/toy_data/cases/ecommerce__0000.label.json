@@ -1,0 +1,18 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "ecommerce__0000",
+  "source": "ecommerce",
+  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_category_parent_cat:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    }
+  ]
+}

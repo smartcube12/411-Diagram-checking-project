@@ -1,0 +1,26 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0015",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00891,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:loan",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_loan_member_id",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_loan_member_id"
+      }
+    }
+  ]
+}

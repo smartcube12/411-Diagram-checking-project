@@ -1,0 +1,384 @@
+{
+  "format": "ercheck-diagram/1",
+  "id": "sports__0002",
+  "source": "sports",
+  "data": {
+    "type": "sqlite",
+    "path": "../dbs/sports.sqlite"
+  },
+  "entities": [
+    {
+      "name": "coach",
+      "table": "coach",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "coach_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "since",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "coach_id"
+      ]
+    },
+    {
+      "name": "game",
+      "table": "game",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "game_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "week",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "home_team",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "away_team",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "venue_id",
+          "type": "INTEGER",
+          "not_null": true
+        }
+      ],
+      "primary_key": [
+        "game_id"
+      ]
+    },
+    {
+      "name": "player",
+      "table": "player",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "player_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "jersey",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "team_id",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "jersey"
+      ]
+    },
+    {
+      "name": "team",
+      "table": "team",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "team_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "city",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "coach_id",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "home_venue",
+          "type": "INTEGER",
+          "not_null": true
+        }
+      ],
+      "primary_key": [
+        "team_id"
+      ]
+    },
+    {
+      "name": "venue",
+      "table": "venue",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "venue_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "vname",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "capacity",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "venue_id"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "R_game_venue_id",
+      "name": "game_venue_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "game",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "game",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "game_id"
+          ],
+          "ref": [
+            "game_id"
+          ]
+        },
+        {
+          "entity": "venue",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "venue_id"
+          ],
+          "ref": [
+            "venue_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_game_away_team",
+      "name": "game_away_team",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "game",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "game",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "game_id"
+          ],
+          "ref": [
+            "game_id"
+          ]
+        },
+        {
+          "entity": "team",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "away_team"
+          ],
+          "ref": [
+            "team_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_game_home_team",
+      "name": "game_home_team",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "game",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "game",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "game_id"
+          ],
+          "ref": [
+            "game_id"
+          ]
+        },
+        {
+          "entity": "team",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "home_team"
+          ],
+          "ref": [
+            "team_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_player_team_id",
+      "name": "player_team_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "player",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "player",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "jersey"
+          ],
+          "ref": [
+            "jersey"
+          ]
+        },
+        {
+          "entity": "team",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "team_id"
+          ],
+          "ref": [
+            "team_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_player_stat",
+      "name": "player_stat",
+      "kind": "junction",
+      "identifying": false,
+      "table": "player_stat",
+      "attributes": [
+        "points"
+      ],
+      "ends": [
+        {
+          "entity": "player",
+          "min": 0,
+          "max": "1",
+          "via": [
+            "player_id"
+          ],
+          "ref": [
+            "player_id"
+          ]
+        },
+        {
+          "entity": "game",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "game_id"
+          ],
+          "ref": [
+            "game_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_team_home_venue",
+      "name": "team_home_venue",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "team",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "team",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "team_id"
+          ],
+          "ref": [
+            "team_id"
+          ]
+        },
+        {
+          "entity": "venue",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "home_venue"
+          ],
+          "ref": [
+            "venue_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_team_coach_id",
+      "name": "team_coach_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "team",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "team",
+          "min": 0,
+          "max": "1",
+          "via": [
+            "team_id"
+          ],
+          "ref": [
+            "team_id"
+          ]
+        },
+        {
+          "entity": "coach",
+          "min": 0,
+          "max": "1",
+          "via": [
+            "coach_id"
+          ],
+          "ref": [
+            "coach_id"
+          ]
+        }
+      ]
+    }
+  ]
+}

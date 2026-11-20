@@ -1,0 +1,57 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0026",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00899,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:review",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:review(prod_id)->product",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_review_prod_id",
+          "name": "review_prod_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "review",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "review",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "body"
+              ],
+              "ref": [
+                "body"
+              ]
+            },
+            {
+              "entity": "product",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "prod_id"
+              ],
+              "ref": [
+                "prod_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

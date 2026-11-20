@@ -1,0 +1,63 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "chinook__0026",
+  "source": "chinook",
+  "clean_diagram": "../clean/chinook.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Track(AlbumId)->Album",
+      "original": {
+        "relationship": {
+          "id": "R_track_albumid",
+          "name": "Track_AlbumId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Track",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Track",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "TrackId"
+              ],
+              "ref": [
+                "TrackId"
+              ]
+            },
+            {
+              "entity": "Album",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "AlbumId"
+              ],
+              "ref": [
+                "AlbumId"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_track_mediatypeid",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    }
+  ]
+}

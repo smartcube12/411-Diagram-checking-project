@@ -1,0 +1,240 @@
+{
+  "results": {
+    "M1-rules": {
+      "reports_dir": "dataset/reports/m1",
+      "n_diagrams": 400,
+      "missing_reports": 0,
+      "finding": {
+        "tp": 561,
+        "fp": 0,
+        "fn": 39,
+        "precision": 1.0,
+        "recall": 0.935,
+        "f1": 0.9664082687338501
+      },
+      "localization_recall": 0.935,
+      "diagram": {
+        "tp": 295,
+        "tn": 101,
+        "fn": 4,
+        "accuracy": 0.99,
+        "precision": 1.0,
+        "recall": 0.9866220735785953,
+        "f1": 0.9932659932659933,
+        "false_alarm_rate": 0.0
+      },
+      "repair": {
+        "errors_restored": 556,
+        "errors_total": 600,
+        "restore_rate": 0.9266666666666666,
+        "exact_repair_rate": 0.8494983277591973
+      },
+      "runtime_sec": {
+        "mean": 0.1168255,
+        "median": 0.0033,
+        "total": 46.730199999999996
+      },
+      "cost_usd_total": 0.0,
+      "per_type": {
+        "CARDINALITY_TOO_STRICT": {
+          "tp": 100,
+          "fp": 0,
+          "fn": 0,
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CARDINALITY_REVERSED": {
+          "tp": 89,
+          "fp": 0,
+          "fn": 0,
+          "support": 89,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PARTICIPATION_TOO_STRICT": {
+          "tp": 90,
+          "fp": 0,
+          "fn": 4,
+          "support": 94,
+          "precision": 1.0,
+          "recall": 0.9574468085106383,
+          "f1": 0.9782608695652174
+        },
+        "INVALID_PRIMARY_KEY": {
+          "tp": 108,
+          "fp": 0,
+          "fn": 0,
+          "support": 108,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MISSING_RELATIONSHIP": {
+          "tp": 84,
+          "fp": 0,
+          "fn": 35,
+          "support": 119,
+          "precision": 1.0,
+          "recall": 0.7058823529411765,
+          "f1": 0.8275862068965517
+        },
+        "WRONG_REFERENCE": {
+          "tp": 90,
+          "fp": 0,
+          "fn": 0,
+          "support": 90,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "M2-ml": {
+      "reports_dir": "dataset/reports/m2",
+      "n_diagrams": 400,
+      "missing_reports": 0,
+      "finding": {
+        "tp": 555,
+        "fp": 126,
+        "fn": 45,
+        "precision": 0.8149779735682819,
+        "recall": 0.925,
+        "f1": 0.8665105386416861
+      },
+      "localization_recall": 0.925,
+      "diagram": {
+        "tp": 293,
+        "tn": 78,
+        "fn": 6,
+        "fp": 23,
+        "accuracy": 0.9275,
+        "precision": 0.9272151898734177,
+        "recall": 0.979933110367893,
+        "f1": 0.9528455284552845,
+        "false_alarm_rate": 0.22772277227722773
+      },
+      "repair": {
+        "errors_restored": 354,
+        "errors_total": 600,
+        "restore_rate": 0.59,
+        "exact_repair_rate": 0.19063545150501673
+      },
+      "runtime_sec": {
+        "mean": 0.0097564,
+        "median": 0.00935,
+        "total": 3.90256
+      },
+      "cost_usd_total": 0.0,
+      "per_type": {
+        "CARDINALITY_TOO_STRICT": {
+          "tp": 99,
+          "fp": 0,
+          "fn": 1,
+          "support": 100,
+          "precision": 1.0,
+          "recall": 0.99,
+          "f1": 0.9949748743718593
+        },
+        "CARDINALITY_REVERSED": {
+          "tp": 89,
+          "fp": 0,
+          "fn": 0,
+          "support": 89,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PARTICIPATION_TOO_STRICT": {
+          "tp": 91,
+          "fp": 0,
+          "fn": 3,
+          "support": 94,
+          "precision": 1.0,
+          "recall": 0.9680851063829787,
+          "f1": 0.9837837837837838
+        },
+        "INVALID_PRIMARY_KEY": {
+          "tp": 107,
+          "fp": 0,
+          "fn": 1,
+          "support": 108,
+          "precision": 1.0,
+          "recall": 0.9907407407407407,
+          "f1": 0.9953488372093023
+        },
+        "MISSING_RELATIONSHIP": {
+          "tp": 79,
+          "fp": 126,
+          "fn": 40,
+          "support": 119,
+          "precision": 0.3853658536585366,
+          "recall": 0.6638655462184874,
+          "f1": 0.4876543209876543
+        },
+        "WRONG_REFERENCE": {
+          "tp": 90,
+          "fp": 0,
+          "fn": 0,
+          "support": 90,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  },
+  "confusion": {
+    "M1-rules": {
+      "CARDINALITY_TOO_STRICT": {
+        "CARDINALITY_TOO_STRICT": 100
+      },
+      "MISSING_RELATIONSHIP": {
+        "MISSED": 35,
+        "MISSING_RELATIONSHIP": 84
+      },
+      "INVALID_PRIMARY_KEY": {
+        "INVALID_PRIMARY_KEY": 108
+      },
+      "CARDINALITY_REVERSED": {
+        "CARDINALITY_REVERSED": 89
+      },
+      "WRONG_REFERENCE": {
+        "WRONG_REFERENCE": 90
+      },
+      "PARTICIPATION_TOO_STRICT": {
+        "PARTICIPATION_TOO_STRICT": 90,
+        "MISSED": 4
+      }
+    },
+    "M2-ml": {
+      "CARDINALITY_TOO_STRICT": {
+        "CARDINALITY_TOO_STRICT": 99,
+        "MISSED": 1
+      },
+      "MISSING_RELATIONSHIP": {
+        "MISSED": 40,
+        "MISSING_RELATIONSHIP": 79
+      },
+      "INVALID_PRIMARY_KEY": {
+        "INVALID_PRIMARY_KEY": 107,
+        "MISSED": 1
+      },
+      "CARDINALITY_REVERSED": {
+        "CARDINALITY_REVERSED": 89
+      },
+      "WRONG_REFERENCE": {
+        "WRONG_REFERENCE": 90
+      },
+      "PARTICIPATION_TOO_STRICT": {
+        "PARTICIPATION_TOO_STRICT": 91,
+        "MISSED": 3
+      },
+      "NONE": {
+        "MISSING_RELATIONSHIP": 126
+      }
+    }
+  }
+}

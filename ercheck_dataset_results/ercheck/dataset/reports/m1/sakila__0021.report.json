@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0021",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.27357,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_rental_customer_id:end1",
+      "confidence": 1.0,
+      "evidence": "599 customer entities take part more than once (e.g. ('148',) in 46 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_rental_customer_id",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

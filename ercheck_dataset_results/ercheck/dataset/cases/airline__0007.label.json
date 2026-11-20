@@ -1,0 +1,40 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "airline__0007",
+  "source": "airline",
+  "clean_diagram": "../clean/airline.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_flight_origin",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_flight_aircraft",
+      "original": {
+        "entity": "aircraft",
+        "ref": [
+          "tail_no"
+        ]
+      },
+      "mutated": {
+        "entity": "airport",
+        "ref": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

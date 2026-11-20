@@ -1,0 +1,32 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0032",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.02376,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_invoiceline_trackid",
+      "confidence": 1.0,
+      "evidence": "InvoiceLine holds the foreign key (each row references one Track), but Track ('1401',) is referenced 2 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_invoiceline_trackid"
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_track_albumid:end1",
+      "confidence": 1.0,
+      "evidence": "265 Album entities take part more than once (e.g. ('141',) in 57 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_track_albumid",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

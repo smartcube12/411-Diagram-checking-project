@@ -1,0 +1,38 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "airline__0018",
+  "source": "airline",
+  "clean_diagram": "../clean/airline.diagram.json",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:pilot",
+      "original": {
+        "primary_key": [
+          "pilot_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "name"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_flight_origin",
+      "original": {
+        "entity": "airport",
+        "ref": [
+          "code"
+        ]
+      },
+      "mutated": {
+        "entity": "aircraft",
+        "ref": [
+          "tail_no"
+        ]
+      }
+    }
+  ]
+}

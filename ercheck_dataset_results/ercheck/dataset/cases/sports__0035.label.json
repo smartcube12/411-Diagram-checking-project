@@ -1,0 +1,77 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sports__0035",
+  "source": "sports",
+  "clean_diagram": "../clean/sports.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_player_team_id",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:game(venue_id)->venue",
+      "original": {
+        "relationship": {
+          "id": "R_game_venue_id",
+          "name": "game_venue_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "game",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "game",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "game_id"
+              ],
+              "ref": [
+                "game_id"
+              ]
+            },
+            {
+              "entity": "venue",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "venue_id"
+              ],
+              "ref": [
+                "venue_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:venue",
+      "original": {
+        "primary_key": [
+          "venue_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "capacity"
+        ]
+      }
+    }
+  ]
+}

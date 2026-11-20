@@ -1,0 +1,48 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "library__0036",
+  "source": "library",
+  "clean_diagram": "../clean/library.diagram.json",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:member",
+      "original": {
+        "primary_key": [
+          "member_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "name"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_member_card_member_id",
+      "original": {
+        "entity": "member",
+        "ref": [
+          "member_id"
+        ]
+      },
+      "mutated": {
+        "entity": "publisher",
+        "ref": [
+          "publisher_id"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_loan_isbn:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    }
+  ]
+}

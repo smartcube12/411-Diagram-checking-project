@@ -1,0 +1,38 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "northwind__0020",
+  "source": "northwind",
+  "clean_diagram": "../clean/northwind.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_territories_regionid",
+      "original": {
+        "entity": "Regions",
+        "ref": [
+          "RegionID"
+        ]
+      },
+      "mutated": {
+        "entity": "Orders",
+        "ref": [
+          "OrderID"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Customers",
+      "original": {
+        "primary_key": [
+          "CustomerID"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "PostalCode"
+        ]
+      }
+    }
+  ]
+}

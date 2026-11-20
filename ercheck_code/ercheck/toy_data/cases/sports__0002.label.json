@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sports__0002",
+  "source": "sports",
+  "clean_diagram": "../clean/sports.diagram.json",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:venue",
+      "original": {
+        "primary_key": [
+          "venue_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "capacity"
+        ]
+      }
+    }
+  ]
+}

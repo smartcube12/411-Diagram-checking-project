@@ -1,0 +1,36 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0033",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:address",
+      "original": {
+        "primary_key": [
+          "address_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "phone"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:language",
+      "original": {
+        "primary_key": [
+          "language_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "last_update"
+        ]
+      }
+    }
+  ]
+}

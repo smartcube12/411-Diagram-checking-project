@@ -1,0 +1,34 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "hospital__0020",
+  "source": "hospital",
+  "clean_diagram": "../clean/hospital.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_appointment_pat_id",
+      "original": {
+        "entity": "patient",
+        "ref": [
+          "pat_id"
+        ]
+      },
+      "mutated": {
+        "entity": "doctor",
+        "ref": [
+          "doc_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_appointment_doc_id:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    }
+  ]
+}

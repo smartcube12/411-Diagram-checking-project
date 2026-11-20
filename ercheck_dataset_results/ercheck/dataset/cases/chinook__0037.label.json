@@ -1,0 +1,18 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "chinook__0037",
+  "source": "chinook",
+  "clean_diagram": "../clean/chinook.diagram.json",
+  "errors": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employee_reportsto:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    }
+  ]
+}

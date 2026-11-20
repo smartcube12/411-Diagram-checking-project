@@ -1,0 +1,23 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0009",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00125,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:instructor",
+      "confidence": 0.6,
+      "evidence": "key (salary) has 4 duplicate and 0 null values in 40 rows; (inst_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "instructor",
+        "columns": [
+          "inst_id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0022",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00894,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Employees",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_employeeterritories:end1",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_employeeterritories",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "university__0011",
+  "source": "university",
+  "clean_diagram": "../clean/university.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_course_dept_id:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_student_major_dept:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:instructor(dept_id)->department",
+      "original": {
+        "relationship": {
+          "id": "R_instructor_dept_id",
+          "name": "instructor_dept_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "instructor",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "instructor",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "inst_id"
+              ],
+              "ref": [
+                "inst_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "dept_id"
+              ],
+              "ref": [
+                "dept_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

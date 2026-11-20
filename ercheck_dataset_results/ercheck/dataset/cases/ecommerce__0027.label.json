@@ -1,0 +1,40 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "ecommerce__0027",
+  "source": "ecommerce",
+  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_review_customer_id",
+      "original": {
+        "entity": "customer",
+        "ref": [
+          "customer_id"
+        ]
+      },
+      "mutated": {
+        "entity": "category",
+        "ref": [
+          "cat_id"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_order_item_order_id",
+      "original": {
+        "entity": "orders",
+        "ref": [
+          "order_id"
+        ]
+      },
+      "mutated": {
+        "entity": "address",
+        "ref": [
+          "addr_id"
+        ]
+      }
+    }
+  ]
+}

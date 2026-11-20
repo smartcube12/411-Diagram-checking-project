@@ -1,0 +1,24 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0004",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_city_country_id",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    }
+  ]
+}

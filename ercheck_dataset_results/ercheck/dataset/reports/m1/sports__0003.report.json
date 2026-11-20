@@ -1,0 +1,42 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sports__0003",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00221,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_game_venue_id",
+      "confidence": 1.0,
+      "evidence": "game holds the foreign key (each row references one venue), but venue ('2',) is referenced 29 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_game_venue_id"
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_player_team_id",
+      "confidence": 1.0,
+      "evidence": "player holds the foreign key (each row references one team), but team ('10',) is referenced 25 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_player_team_id"
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_player_stat:end0",
+      "confidence": 1.0,
+      "evidence": "308 player entities take part more than once (e.g. ('161',) in 16 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_player_stat",
+        "end": 0,
+        "value": "N"
+      }
+    }
+  ]
+}

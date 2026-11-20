@@ -1,0 +1,24 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "airline__0037",
+  "source": "airline",
+  "clean_diagram": "../clean/airline.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_flight_dest",
+      "original": {
+        "entity": "airport",
+        "ref": [
+          "code"
+        ]
+      },
+      "mutated": {
+        "entity": "aircraft",
+        "ref": [
+          "tail_no"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "university__0016",
+  "source": "university",
+  "clean_diagram": "../clean/university.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:instructor(dept_id)->department",
+      "original": {
+        "relationship": {
+          "id": "R_instructor_dept_id",
+          "name": "instructor_dept_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "instructor",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "instructor",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "inst_id"
+              ],
+              "ref": [
+                "inst_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "dept_id"
+              ],
+              "ref": [
+                "dept_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_student_major_dept",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_student_advisor_id",
+      "original": {
+        "entity": "instructor",
+        "ref": [
+          "inst_id"
+        ]
+      },
+      "mutated": {
+        "entity": "department",
+        "ref": [
+          "dept_id"
+        ]
+      }
+    }
+  ]
+}

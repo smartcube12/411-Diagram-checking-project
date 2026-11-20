@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0018",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.0015,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_works_on:end0",
+      "confidence": 1.0,
+      "evidence": "39 project entities take part more than once (e.g. ('21',) in 14 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_works_on",
+        "end": 0,
+        "value": "N"
+      }
+    }
+  ]
+}

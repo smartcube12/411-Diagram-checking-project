@@ -1,0 +1,32 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0007",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.0012,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_prereq:end0",
+      "confidence": 0.6333,
+      "evidence": "8 course entities take part more than once (e.g. ('C140',) in 4 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_prereq",
+        "end": 0,
+        "value": "N"
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_student_major_dept",
+      "confidence": 1.0,
+      "evidence": "student holds the foreign key (each row references one department), but department ('4',) is referenced 45 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_student_major_dept"
+      }
+    }
+  ]
+}

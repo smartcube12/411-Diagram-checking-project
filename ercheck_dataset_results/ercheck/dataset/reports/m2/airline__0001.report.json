@@ -1,0 +1,16 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0001",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00991,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:airport",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    }
+  ]
+}

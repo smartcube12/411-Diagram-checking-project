@@ -1,0 +1,48 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sports__0004",
+  "source": "sports",
+  "clean_diagram": "../clean/sports.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_player_team_id",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_team_home_venue:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:game",
+      "original": {
+        "primary_key": [
+          "game_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "week"
+        ]
+      }
+    }
+  ]
+}

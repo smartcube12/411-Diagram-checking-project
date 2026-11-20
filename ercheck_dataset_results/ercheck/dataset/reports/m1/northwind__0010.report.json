@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0010",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.90531,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_products_supplierid",
+      "confidence": 0.7241,
+      "evidence": "only 28% of Products.SupplierID values are keys of Categories; 100% are keys of Suppliers",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_products_supplierid",
+        "end": 1,
+        "entity": "Suppliers",
+        "ref": [
+          "SupplierID"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_territories_regionid",
+      "confidence": 1.0,
+      "evidence": "Territories holds the foreign key (each row references one Regions), but Regions ('1',) is referenced 19 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_territories_regionid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0034",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00611,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:admission",
+      "confidence": 0.952,
+      "evidence": "key (admitted) has 113 duplicate and 0 null values in 250 rows; (adm_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "admission",
+        "columns": [
+          "adm_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_appointment_pat_id",
+      "confidence": 1.0,
+      "evidence": "appointment holds the foreign key (each row references one patient), but patient ('156',) is referenced 8 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_appointment_pat_id"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "university__0023",
+  "source": "university",
+  "clean_diagram": "../clean/university.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_course_dept_id:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:student",
+      "original": {
+        "primary_key": [
+          "stud_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "name"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:instructor",
+      "original": {
+        "primary_key": [
+          "inst_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "salary"
+        ]
+      }
+    }
+  ]
+}

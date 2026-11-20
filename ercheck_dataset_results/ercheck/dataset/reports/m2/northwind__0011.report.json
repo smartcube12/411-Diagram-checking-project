@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0011",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00908,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_territories_regionid:end1",
+      "confidence": 0.9999,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_territories_regionid",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0002",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:city(country_id)->country",
+      "original": {
+        "relationship": {
+          "id": "R_city_country_id",
+          "name": "city_country_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "city",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "city",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "city_id"
+              ],
+              "ref": [
+                "city_id"
+              ]
+            },
+            {
+              "entity": "country",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "country_id"
+              ],
+              "ref": [
+                "country_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:inventory(film_id)->film",
+      "original": {
+        "relationship": {
+          "id": "R_inventory_film_id",
+          "name": "inventory_film_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "inventory",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "inventory",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "inventory_id"
+              ],
+              "ref": [
+                "inventory_id"
+              ]
+            },
+            {
+              "entity": "film",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "film_id"
+              ],
+              "ref": [
+                "film_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "hospital__0037",
+  "source": "hospital",
+  "clean_diagram": "../clean/hospital.diagram.json",
+  "errors": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_admission_ward_id_bed_no:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_admission_pat_id:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    }
+  ]
+}

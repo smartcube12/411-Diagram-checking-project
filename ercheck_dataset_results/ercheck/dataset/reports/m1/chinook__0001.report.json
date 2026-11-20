@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0001",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.02761,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_album_artistid:end1",
+      "confidence": 0.7582,
+      "evidence": "71 of 275 Artist entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_album_artistid",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

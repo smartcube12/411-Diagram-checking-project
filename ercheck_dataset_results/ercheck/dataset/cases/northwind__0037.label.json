@@ -1,0 +1,40 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "northwind__0037",
+  "source": "northwind",
+  "clean_diagram": "../clean/northwind.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_orders_shipvia",
+      "original": {
+        "entity": "Shippers",
+        "ref": [
+          "ShipperID"
+        ]
+      },
+      "mutated": {
+        "entity": "Orders",
+        "ref": [
+          "OrderID"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_employees_reportsto",
+      "original": {
+        "entity": "Employees",
+        "ref": [
+          "EmployeeID"
+        ]
+      },
+      "mutated": {
+        "entity": "Orders",
+        "ref": [
+          "OrderID"
+        ]
+      }
+    }
+  ]
+}

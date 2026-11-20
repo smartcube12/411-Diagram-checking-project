@@ -1,0 +1,405 @@
+{
+  "format": "ercheck-diagram/1",
+  "id": "hospital__0018",
+  "source": "hospital",
+  "data": {
+    "type": "sqlite",
+    "path": "../dbs/hospital.sqlite"
+  },
+  "entities": [
+    {
+      "name": "admission",
+      "table": "admission",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "adm_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "admitted",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "pat_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "ward_id",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "bed_no",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "adm_id"
+      ]
+    },
+    {
+      "name": "appointment",
+      "table": "appointment",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "appt_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "room_no",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "slot",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "pat_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "doc_id",
+          "type": "INTEGER",
+          "not_null": true
+        }
+      ],
+      "primary_key": [
+        "appt_id"
+      ]
+    },
+    {
+      "name": "bed",
+      "table": "bed",
+      "weak": true,
+      "attributes": [
+        {
+          "name": "ward_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "bed_no",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "ward_id",
+        "bed_no"
+      ]
+    },
+    {
+      "name": "doctor",
+      "table": "doctor",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "doc_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "specialty_id",
+          "type": "INTEGER",
+          "not_null": true
+        }
+      ],
+      "primary_key": [
+        "doc_id"
+      ]
+    },
+    {
+      "name": "patient",
+      "table": "patient",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "pat_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "age",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "primary_doc",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "pat_id"
+      ]
+    },
+    {
+      "name": "specialty",
+      "table": "specialty",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "specialty_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "specialty_id"
+      ]
+    },
+    {
+      "name": "ward",
+      "table": "ward",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "ward_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "wname",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "floor",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "ward_id"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "R_admission_ward_id_bed_no",
+      "name": "admission_ward_id_bed_no",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "admission",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "admission",
+          "min": 0,
+          "max": "1",
+          "via": [
+            "adm_id"
+          ],
+          "ref": [
+            "adm_id"
+          ]
+        },
+        {
+          "entity": "bed",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "ward_id",
+            "bed_no"
+          ],
+          "ref": [
+            "ward_id",
+            "bed_no"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_admission_pat_id",
+      "name": "admission_pat_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "admission",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "admission",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "adm_id"
+          ],
+          "ref": [
+            "adm_id"
+          ]
+        },
+        {
+          "entity": "patient",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "pat_id"
+          ],
+          "ref": [
+            "pat_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_appointment_pat_id",
+      "name": "appointment_pat_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "appointment",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "appointment",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "appt_id"
+          ],
+          "ref": [
+            "appt_id"
+          ]
+        },
+        {
+          "entity": "patient",
+          "min": 0,
+          "max": "1",
+          "via": [
+            "pat_id"
+          ],
+          "ref": [
+            "pat_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_bed_ward_id",
+      "name": "bed_ward_id",
+      "kind": "foreign_key",
+      "identifying": true,
+      "table": "bed",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "bed",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "ward_id",
+            "bed_no"
+          ],
+          "ref": [
+            "ward_id",
+            "bed_no"
+          ]
+        },
+        {
+          "entity": "ward",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "ward_id"
+          ],
+          "ref": [
+            "ward_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_doctor_specialty_id",
+      "name": "doctor_specialty_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "doctor",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "doctor",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "doc_id"
+          ],
+          "ref": [
+            "doc_id"
+          ]
+        },
+        {
+          "entity": "specialty",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "specialty_id"
+          ],
+          "ref": [
+            "specialty_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_patient_primary_doc",
+      "name": "patient_primary_doc",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "patient",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "patient",
+          "min": 0,
+          "max": "1",
+          "via": [
+            "pat_id"
+          ],
+          "ref": [
+            "pat_id"
+          ]
+        },
+        {
+          "entity": "doctor",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "primary_doc"
+          ],
+          "ref": [
+            "doc_id"
+          ]
+        }
+      ]
+    }
+  ]
+}

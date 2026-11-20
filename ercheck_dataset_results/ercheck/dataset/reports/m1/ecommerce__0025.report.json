@@ -1,0 +1,23 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0025",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00943,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:orders",
+      "confidence": 1.0,
+      "evidence": "key (placed) has 437 duplicate and 0 null values in 700 rows; (order_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "orders",
+        "columns": [
+          "order_id"
+        ]
+      }
+    }
+  ]
+}

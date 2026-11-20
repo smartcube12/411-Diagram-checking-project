@@ -1,0 +1,47 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0034",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00127,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:instructor",
+      "confidence": 0.6,
+      "evidence": "key (name) has 4 duplicate and 0 null values in 40 rows; (inst_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "instructor",
+        "columns": [
+          "inst_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_course_dept_id:end1",
+      "confidence": 1.0,
+      "evidence": "8 department entities take part more than once (e.g. ('5',) in 10 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_course_dept_id",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_student_advisor_id:end0",
+      "confidence": 0.5667,
+      "evidence": "20 of 300 student entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_student_advisor_id",
+        "end": 0,
+        "value": 0
+      }
+    }
+  ]
+}

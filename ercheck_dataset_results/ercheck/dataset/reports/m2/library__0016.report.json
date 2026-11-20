@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0016",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.0088,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_book_author:end1",
+      "confidence": 0.9982,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_book_author",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

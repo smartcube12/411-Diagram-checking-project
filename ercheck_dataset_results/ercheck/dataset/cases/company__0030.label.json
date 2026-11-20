@@ -1,0 +1,18 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "company__0030",
+  "source": "company",
+  "clean_diagram": "../clean/company.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_project_dept_no:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    }
+  ]
+}

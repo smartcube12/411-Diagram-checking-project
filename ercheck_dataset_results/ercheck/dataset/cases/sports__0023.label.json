@@ -1,0 +1,79 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sports__0023",
+  "source": "sports",
+  "clean_diagram": "../clean/sports.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:game(home_team)->team",
+      "original": {
+        "relationship": {
+          "id": "R_game_home_team",
+          "name": "game_home_team",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "game",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "game",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "game_id"
+              ],
+              "ref": [
+                "game_id"
+              ]
+            },
+            {
+              "entity": "team",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "home_team"
+              ],
+              "ref": [
+                "team_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_team_home_venue",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_player_team_id",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    }
+  ]
+}

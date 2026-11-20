@@ -1,0 +1,23 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0000",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 2.43395,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Orders",
+      "confidence": 0.5215,
+      "evidence": "key (OrderDate) has 350 duplicate and 0 null values in 16282 rows; (OrderID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Orders",
+        "columns": [
+          "OrderID"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0000",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.66169,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:address",
+      "confidence": 1.0,
+      "evidence": "key (address2) has 0 duplicate and 603 null values in 603 rows; (address_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "address",
+        "columns": [
+          "address_id"
+        ]
+      }
+    }
+  ]
+}

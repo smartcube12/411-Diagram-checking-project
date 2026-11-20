@@ -1,0 +1,78 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0009",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.22591,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_customer_address_id",
+      "confidence": 0.9967,
+      "evidence": "only 0% of customer.address_id values are keys of language; 100% are keys of address",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_customer_address_id",
+        "end": 1,
+        "entity": "address",
+        "ref": [
+          "address_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_payment_staff_id:end1",
+      "confidence": 1.0,
+      "evidence": "2 staff entities take part more than once (e.g. ('1',) in 8057 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_payment_staff_id",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:staff(address_id)->address",
+      "confidence": 1.0,
+      "evidence": "100% of staff.address_id values are keys of address.address_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_staff_address_id",
+          "name": "staff_address_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "staff",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "staff",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "staff_id"
+              ],
+              "ref": [
+                "staff_id"
+              ]
+            },
+            {
+              "entity": "address",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "address_id"
+              ],
+              "ref": [
+                "address_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

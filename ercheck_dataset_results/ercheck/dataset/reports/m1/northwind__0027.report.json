@@ -1,0 +1,48 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0027",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.98702,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Orders",
+      "confidence": 0.5232,
+      "evidence": "key (RequiredDate) has 377 duplicate and 0 null values in 16282 rows; (OrderID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Orders",
+        "columns": [
+          "OrderID"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Suppliers",
+      "confidence": 1.0,
+      "evidence": "key (Region) has 17 duplicate and 1 null values in 29 rows; (SupplierID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Suppliers",
+        "columns": [
+          "SupplierID"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employees_reportsto:end1",
+      "confidence": 1.0,
+      "evidence": "7 of 9 Employees entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_employees_reportsto",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

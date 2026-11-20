@@ -1,0 +1,57 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "northwind__0008",
+  "source": "northwind",
+  "clean_diagram": "../clean/northwind.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_employeeterritories:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Orders(ShipVia)->Shippers",
+      "original": {
+        "relationship": {
+          "id": "R_orders_shipvia",
+          "name": "Orders_ShipVia",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Orders",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Orders",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "OrderID"
+              ],
+              "ref": [
+                "OrderID"
+              ]
+            },
+            {
+              "entity": "Shippers",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "ShipVia"
+              ],
+              "ref": [
+                "ShipperID"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

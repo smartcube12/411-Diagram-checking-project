@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0019",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.86026,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Orders",
+      "confidence": 1.0,
+      "evidence": "key (ShipPostalCode) has 16027 duplicate and 172 null values in 16282 rows; (OrderID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Orders",
+        "columns": [
+          "OrderID"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_products_categoryid:end1",
+      "confidence": 1.0,
+      "evidence": "8 Categories entities take part more than once (e.g. ('3',) in 13 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_products_categoryid",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

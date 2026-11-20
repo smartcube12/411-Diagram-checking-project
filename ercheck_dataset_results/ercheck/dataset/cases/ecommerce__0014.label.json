@@ -1,0 +1,79 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "ecommerce__0014",
+  "source": "ecommerce",
+  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:category(parent_cat)->category",
+      "original": {
+        "relationship": {
+          "id": "R_category_parent_cat",
+          "name": "category_parent_cat",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "category",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "category",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "cat_id"
+              ],
+              "ref": [
+                "cat_id"
+              ]
+            },
+            {
+              "entity": "category",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "parent_cat"
+              ],
+              "ref": [
+                "cat_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_orders_customer_id",
+      "original": {
+        "entity": "customer",
+        "ref": [
+          "customer_id"
+        ]
+      },
+      "mutated": {
+        "entity": "product",
+        "ref": [
+          "prod_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_review_customer_id",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    }
+  ]
+}

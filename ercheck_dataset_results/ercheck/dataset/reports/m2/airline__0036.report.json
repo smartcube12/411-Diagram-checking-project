@@ -1,0 +1,16 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0036",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.01411,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_pilot_base_airport",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    }
+  ]
+}

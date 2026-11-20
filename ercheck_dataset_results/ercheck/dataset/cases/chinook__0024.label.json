@@ -1,0 +1,63 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "chinook__0024",
+  "source": "chinook",
+  "clean_diagram": "../clean/chinook.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_invoiceline_invoiceid",
+      "original": {
+        "entity": "Invoice",
+        "ref": [
+          "InvoiceId"
+        ]
+      },
+      "mutated": {
+        "entity": "Customer",
+        "ref": [
+          "CustomerId"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Album(ArtistId)->Artist",
+      "original": {
+        "relationship": {
+          "id": "R_album_artistid",
+          "name": "Album_ArtistId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Album",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Album",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "AlbumId"
+              ],
+              "ref": [
+                "AlbumId"
+              ]
+            },
+            {
+              "entity": "Artist",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "ArtistId"
+              ],
+              "ref": [
+                "ArtistId"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

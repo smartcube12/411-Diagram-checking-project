@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0019",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.0088,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_address_customer_id:end1",
+      "confidence": 0.9999,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_address_customer_id",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0029",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00881,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:book",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:publisher",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    }
+  ]
+}

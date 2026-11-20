@@ -1,0 +1,4 @@
+.llm_cache*/
+*.pkl
+__pycache__/
+.env

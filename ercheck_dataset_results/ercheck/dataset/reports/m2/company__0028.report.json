@@ -1,0 +1,63 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0028",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00877,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_laptop_emp_id:end1",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_laptop_emp_id",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:employee(dept_no)->department",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_employee_dept_no",
+          "name": "employee_dept_no",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "employee",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "employee",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "emp_id"
+              ],
+              "ref": [
+                "emp_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "dept_no"
+              ],
+              "ref": [
+                "dept_no"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

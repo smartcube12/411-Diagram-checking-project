@@ -1,0 +1,57 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0031",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.01326,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_orders_ship_addr",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:orders(customer_id)->customer",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_orders_customer_id",
+          "name": "orders_customer_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "orders",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "orders",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "order_id"
+              ],
+              "ref": [
+                "order_id"
+              ]
+            },
+            {
+              "entity": "customer",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "customer_id"
+              ],
+              "ref": [
+                "customer_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

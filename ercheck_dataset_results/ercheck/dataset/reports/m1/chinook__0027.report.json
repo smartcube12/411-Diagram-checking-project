@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0027",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.024,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Employee",
+      "confidence": 1.0,
+      "evidence": "key (State) has 7 duplicate and 0 null values in 8 rows; (EmployeeId) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Employee",
+        "columns": [
+          "EmployeeId"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_track_mediatypeid:end1",
+      "confidence": 1.0,
+      "evidence": "5 MediaType entities take part more than once (e.g. ('1',) in 3034 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_track_mediatypeid",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0017",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.22925,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:actor",
+      "confidence": 1.0,
+      "evidence": "key (last_update) has 197 duplicate and 0 null values in 200 rows; (actor_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "actor",
+        "columns": [
+          "actor_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_payment_customer_id",
+      "confidence": 1.0,
+      "evidence": "payment holds the foreign key (each row references one customer), but customer ('148',) is referenced 46 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_payment_customer_id"
+      }
+    }
+  ]
+}

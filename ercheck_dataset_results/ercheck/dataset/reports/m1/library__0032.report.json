@@ -1,0 +1,25 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0032",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00265,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_member_card_member_id",
+      "confidence": 0.925,
+      "evidence": "only 8% of member_card.member_id values are keys of publisher; 100% are keys of member",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_member_card_member_id",
+        "end": 1,
+        "entity": "member",
+        "ref": [
+          "member_id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0006",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.0026,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:employee",
+      "confidence": 1.0,
+      "evidence": "key (level) has 174 duplicate and 0 null values in 180 rows; (emp_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "employee",
+        "columns": [
+          "emp_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_employee_manager_id",
+      "confidence": 1.0,
+      "evidence": "employee holds the foreign key (each row references one employee), but employee ('30',) is referenced 5 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_employee_manager_id"
+      }
+    }
+  ]
+}

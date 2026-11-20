@@ -1,0 +1,24 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0014",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_staff_address_id",
+      "original": {
+        "entity": "address",
+        "ref": [
+          "address_id"
+        ]
+      },
+      "mutated": {
+        "entity": "store",
+        "ref": [
+          "store_id"
+        ]
+      }
+    }
+  ]
+}

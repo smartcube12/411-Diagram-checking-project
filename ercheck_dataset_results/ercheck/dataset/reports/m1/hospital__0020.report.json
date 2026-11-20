@@ -1,0 +1,37 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0020",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.0032,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_appointment_doc_id:end1",
+      "confidence": 1.0,
+      "evidence": "30 doctor entities take part more than once (e.g. ('21',) in 39 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_appointment_doc_id",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_appointment_pat_id",
+      "confidence": 0.9222,
+      "evidence": "only 8% of appointment.pat_id values are keys of doctor; 100% are keys of patient",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_appointment_pat_id",
+        "end": 1,
+        "entity": "patient",
+        "ref": [
+          "pat_id"
+        ]
+      }
+    }
+  ]
+}

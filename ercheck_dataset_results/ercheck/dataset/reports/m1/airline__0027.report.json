@@ -1,0 +1,64 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0027",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00179,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:aircraft",
+      "confidence": 1.0,
+      "evidence": "key (model) has 22 duplicate and 0 null values in 25 rows; (tail_no) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "aircraft",
+        "columns": [
+          "tail_no"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:flight(aircraft)->aircraft",
+      "confidence": 0.9,
+      "evidence": "100% of flight.aircraft values are keys of aircraft.tail_no (name match 0.8) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_flight_aircraft",
+          "name": "flight_aircraft",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "flight",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "flight",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "flight_id"
+              ],
+              "ref": [
+                "flight_id"
+              ]
+            },
+            {
+              "entity": "aircraft",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "aircraft"
+              ],
+              "ref": [
+                "tail_no"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

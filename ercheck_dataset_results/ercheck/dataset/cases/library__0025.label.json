@@ -1,0 +1,28 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "library__0025",
+  "source": "library",
+  "clean_diagram": "../clean/library.diagram.json",
+  "errors": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_loan_isbn:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_book_author:end0",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    }
+  ]
+}

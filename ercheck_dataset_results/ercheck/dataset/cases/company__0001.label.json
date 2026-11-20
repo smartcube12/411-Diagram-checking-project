@@ -1,0 +1,24 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "company__0001",
+  "source": "company",
+  "clean_diagram": "../clean/company.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_employee_manager_id",
+      "original": {
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      },
+      "mutated": {
+        "entity": "department",
+        "ref": [
+          "dept_no"
+        ]
+      }
+    }
+  ]
+}

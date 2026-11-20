@@ -1,0 +1,73 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0022",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:store(address_id)->address",
+      "original": {
+        "relationship": {
+          "id": "R_store_address_id",
+          "name": "store_address_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "store",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "store",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "store_id"
+              ],
+              "ref": [
+                "store_id"
+              ]
+            },
+            {
+              "entity": "address",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "address_id"
+              ],
+              "ref": [
+                "address_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_inventory_film_id:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_payment_rental_id",
+      "original": {
+        "entity": "rental",
+        "ref": [
+          "rental_id"
+        ]
+      },
+      "mutated": {
+        "entity": "country",
+        "ref": [
+          "country_id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sports__0001",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.01018,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:game(week)->coach",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_game_week",
+          "name": "game_week",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "game",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "game",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "game_id"
+              ],
+              "ref": [
+                "game_id"
+              ]
+            },
+            {
+              "entity": "coach",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "week"
+              ],
+              "ref": [
+                "coach_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

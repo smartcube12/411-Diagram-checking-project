@@ -1,0 +1,48 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sports__0004",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00228,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:player",
+      "confidence": 1.0,
+      "evidence": "key (jersey) has 223 duplicate and 0 null values in 320 rows; (player_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "player",
+        "columns": [
+          "player_id"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:venue",
+      "confidence": 0.5714,
+      "evidence": "key (capacity) has 1 duplicate and 0 null values in 14 rows; (venue_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "venue",
+        "columns": [
+          "venue_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_player_stat:end1",
+      "confidence": 1.0,
+      "evidence": "240 game entities take part more than once (e.g. ('144',) in 8 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_player_stat",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

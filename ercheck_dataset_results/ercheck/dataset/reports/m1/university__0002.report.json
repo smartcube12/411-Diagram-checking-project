@@ -1,0 +1,78 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0002",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00183,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_prereq:end1",
+      "confidence": 0.8833,
+      "evidence": "23 course entities take part more than once (e.g. ('C159',) in 2 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_prereq",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_student_advisor_id",
+      "confidence": 0.8,
+      "evidence": "only 20% of student.advisor_id values are keys of department; 100% are keys of instructor",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_student_advisor_id",
+        "end": 1,
+        "entity": "instructor",
+        "ref": [
+          "inst_id"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:course(dept_id)->department",
+      "confidence": 1.0,
+      "evidence": "100% of course.dept_id values are keys of department.dept_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_course_dept_id",
+          "name": "course_dept_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "course",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "course",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "course_id"
+              ],
+              "ref": [
+                "course_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "dept_id"
+              ],
+              "ref": [
+                "dept_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

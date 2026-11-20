@@ -1,0 +1,47 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "company__0002",
+  "source": "company",
+  "clean_diagram": "../clean/company.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:employee(manager_id)->employee",
+      "original": {
+        "relationship": {
+          "id": "R_employee_manager_id",
+          "name": "employee_manager_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "employee",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "employee",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "emp_id"
+              ],
+              "ref": [
+                "emp_id"
+              ]
+            },
+            {
+              "entity": "employee",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "manager_id"
+              ],
+              "ref": [
+                "emp_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

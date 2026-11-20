@@ -1,0 +1,86 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "library__0002",
+  "source": "library",
+  "clean_diagram": "../clean/library.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:book(publisher_id)->publisher",
+      "original": {
+        "relationship": {
+          "id": "R_book_publisher_id",
+          "name": "book_publisher_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "book",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "book",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "isbn"
+              ],
+              "ref": [
+                "isbn"
+              ]
+            },
+            {
+              "entity": "publisher",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "publisher_id"
+              ],
+              "ref": [
+                "publisher_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:loan(member_id)->member",
+      "original": {
+        "relationship": {
+          "id": "R_loan_member_id",
+          "name": "loan_member_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "loan",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "loan",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "loan_id"
+              ],
+              "ref": [
+                "loan_id"
+              ]
+            },
+            {
+              "entity": "member",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "member_id"
+              ],
+              "ref": [
+                "member_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

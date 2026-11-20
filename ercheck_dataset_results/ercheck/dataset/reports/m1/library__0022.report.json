@@ -1,0 +1,51 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0022",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.0035,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:loan(isbn)->book",
+      "confidence": 1.0,
+      "evidence": "100% of loan.isbn values are keys of book.isbn (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_loan_isbn",
+          "name": "loan_isbn",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "loan",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "loan",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "loan_id"
+              ],
+              "ref": [
+                "loan_id"
+              ]
+            },
+            {
+              "entity": "book",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "isbn"
+              ],
+              "ref": [
+                "isbn"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

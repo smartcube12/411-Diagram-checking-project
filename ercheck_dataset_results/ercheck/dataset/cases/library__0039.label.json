@@ -1,0 +1,73 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "library__0039",
+  "source": "library",
+  "clean_diagram": "../clean/library.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:loan(isbn)->book",
+      "original": {
+        "relationship": {
+          "id": "R_loan_isbn",
+          "name": "loan_isbn",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "loan",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "loan",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "loan_id"
+              ],
+              "ref": [
+                "loan_id"
+              ]
+            },
+            {
+              "entity": "book",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "isbn"
+              ],
+              "ref": [
+                "isbn"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_book_author:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_loan_member_id",
+      "original": {
+        "entity": "member",
+        "ref": [
+          "member_id"
+        ]
+      },
+      "mutated": {
+        "entity": "publisher",
+        "ref": [
+          "publisher_id"
+        ]
+      }
+    }
+  ]
+}

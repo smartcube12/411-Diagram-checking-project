@@ -1,0 +1,40 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0026",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00889,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Products",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employeeterritories:end0",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_employeeterritories",
+        "end": 0,
+        "value": 0
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employees_reportsto:end1",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_employees_reportsto",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

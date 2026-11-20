@@ -1,0 +1,42 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "northwind__0006",
+  "source": "northwind",
+  "clean_diagram": "../clean/northwind.diagram.json",
+  "errors": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_customercustomerdemo:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Orders",
+      "original": {
+        "primary_key": [
+          "OrderID"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "ShipAddress"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_orders_customerid:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    }
+  ]
+}

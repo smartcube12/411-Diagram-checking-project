@@ -1,0 +1,83 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sports__0003",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00984,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_player_stat:end0",
+      "confidence": 0.992,
+      "evidence": "model probability 0.99",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_player_stat",
+        "end": 0,
+        "value": "N"
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_game_venue_id",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_game_venue_id"
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_player_team_id",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_player_team_id"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:game(week)->coach",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_game_week",
+          "name": "game_week",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "game",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "game",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "game_id"
+              ],
+              "ref": [
+                "game_id"
+              ]
+            },
+            {
+              "entity": "coach",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "week"
+              ],
+              "ref": [
+                "coach_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

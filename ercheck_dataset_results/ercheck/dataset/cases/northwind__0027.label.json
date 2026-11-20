@@ -1,0 +1,46 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "northwind__0027",
+  "source": "northwind",
+  "clean_diagram": "../clean/northwind.diagram.json",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Orders",
+      "original": {
+        "primary_key": [
+          "OrderID"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "RequiredDate"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employees_reportsto:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Suppliers",
+      "original": {
+        "primary_key": [
+          "SupplierID"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "Region"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "chinook__0011",
+  "source": "chinook",
+  "clean_diagram": "../clean/chinook.diagram.json",
+  "errors": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_album_artistid:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Track",
+      "original": {
+        "primary_key": [
+          "TrackId"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "Milliseconds"
+        ]
+      }
+    }
+  ]
+}

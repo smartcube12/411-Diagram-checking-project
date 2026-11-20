@@ -1,0 +1,77 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "airline__0012",
+  "source": "airline",
+  "clean_diagram": "../clean/airline.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_flight_origin",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:aircraft",
+      "original": {
+        "primary_key": [
+          "tail_no"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "model"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:flight(dest)->airport",
+      "original": {
+        "relationship": {
+          "id": "R_flight_dest",
+          "name": "flight_dest",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "flight",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "flight",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "flight_id"
+              ],
+              "ref": [
+                "flight_id"
+              ]
+            },
+            {
+              "entity": "airport",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "dest"
+              ],
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

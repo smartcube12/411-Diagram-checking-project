@@ -1,0 +1,9 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0001",
+  "method": "M2-ml",
+  "valid": true,
+  "runtime_sec": 0.00986,
+  "cost_usd": 0.0,
+  "findings": []
+}

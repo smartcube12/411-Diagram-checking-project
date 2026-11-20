@@ -1,0 +1,63 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "northwind__0031",
+  "source": "northwind",
+  "clean_diagram": "../clean/northwind.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Employees(ReportsTo)->Employees",
+      "original": {
+        "relationship": {
+          "id": "R_employees_reportsto",
+          "name": "Employees_ReportsTo",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Employees",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Employees",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "EmployeeID"
+              ],
+              "ref": [
+                "EmployeeID"
+              ]
+            },
+            {
+              "entity": "Employees",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "ReportsTo"
+              ],
+              "ref": [
+                "EmployeeID"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_orders_customerid",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "company__0013",
+  "source": "company",
+  "clean_diagram": "../clean/company.diagram.json",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:dependent",
+      "original": {
+        "primary_key": [
+          "emp_id",
+          "dep_name"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "dep_name"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:project(dept_no)->department",
+      "original": {
+        "relationship": {
+          "id": "R_project_dept_no",
+          "name": "project_dept_no",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "project",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "project",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "proj_id"
+              ],
+              "ref": [
+                "proj_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "dept_no"
+              ],
+              "ref": [
+                "dept_no"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

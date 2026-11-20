@@ -1,0 +1,57 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "hospital__0002",
+  "source": "hospital",
+  "clean_diagram": "../clean/hospital.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_admission_pat_id:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:doctor(specialty_id)->specialty",
+      "original": {
+        "relationship": {
+          "id": "R_doctor_specialty_id",
+          "name": "doctor_specialty_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "doctor",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "doctor",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "doc_id"
+              ],
+              "ref": [
+                "doc_id"
+              ]
+            },
+            {
+              "entity": "specialty",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "specialty_id"
+              ],
+              "ref": [
+                "specialty_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

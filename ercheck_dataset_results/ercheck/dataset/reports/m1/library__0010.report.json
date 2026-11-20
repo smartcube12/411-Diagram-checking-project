@@ -1,0 +1,23 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0010",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00313,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:book",
+      "confidence": 1.0,
+      "evidence": "key (edition) has 195 duplicate and 0 null values in 200 rows; (isbn) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "book",
+        "columns": [
+          "isbn"
+        ]
+      }
+    }
+  ]
+}

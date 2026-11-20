@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0019",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.03185,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Playlist",
+      "confidence": 0.7222,
+      "evidence": "key (Name) has 4 duplicate and 0 null values in 18 rows; (PlaylistId) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Playlist",
+        "columns": [
+          "PlaylistId"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_playlisttrack:end1",
+      "confidence": 1.0,
+      "evidence": "12 Playlist entities take part more than once (e.g. ('8',) in 3290 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_playlisttrack",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

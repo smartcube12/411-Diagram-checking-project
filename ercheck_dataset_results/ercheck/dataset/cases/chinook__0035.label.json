@@ -1,0 +1,24 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "chinook__0035",
+  "source": "chinook",
+  "clean_diagram": "../clean/chinook.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_invoice_customerid",
+      "original": {
+        "entity": "Customer",
+        "ref": [
+          "CustomerId"
+        ]
+      },
+      "mutated": {
+        "entity": "Playlist",
+        "ref": [
+          "PlaylistId"
+        ]
+      }
+    }
+  ]
+}

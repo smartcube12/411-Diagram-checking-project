@@ -1,0 +1,38 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0020",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.83405,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Customers",
+      "confidence": 0.586,
+      "evidence": "key (PostalCode) has 5 duplicate and 3 null values in 93 rows; (CustomerID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Customers",
+        "columns": [
+          "CustomerID"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_territories_regionid",
+      "confidence": 1.0,
+      "evidence": "only 0% of Territories.RegionID values are keys of Orders; 100% are keys of Regions",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_territories_regionid",
+        "end": 1,
+        "entity": "Regions",
+        "ref": [
+          "RegionID"
+        ]
+      }
+    }
+  ]
+}

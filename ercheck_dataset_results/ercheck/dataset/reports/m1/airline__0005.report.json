@@ -1,0 +1,33 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0005",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00519,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:flight",
+      "confidence": 1.0,
+      "evidence": "key (gate) has 460 duplicate and 0 null values in 500 rows; (flight_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "flight",
+        "columns": [
+          "flight_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_pilot_base_airport",
+      "confidence": 1.0,
+      "evidence": "pilot holds the foreign key (each row references one airport), but airport ('MCI',) is referenced 8 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_pilot_base_airport"
+      }
+    }
+  ]
+}

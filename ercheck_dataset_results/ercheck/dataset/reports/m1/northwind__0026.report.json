@@ -1,0 +1,47 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0026",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.80559,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Products",
+      "confidence": 1.0,
+      "evidence": "key (Discontinued) has 75 duplicate and 0 null values in 77 rows; (ProductID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Products",
+        "columns": [
+          "ProductID"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employeeterritories:end0",
+      "confidence": 0.5755,
+      "evidence": "4 of 53 Territories entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_employeeterritories",
+        "end": 0,
+        "value": 0
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employees_reportsto:end1",
+      "confidence": 1.0,
+      "evidence": "7 of 9 Employees entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_employees_reportsto",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

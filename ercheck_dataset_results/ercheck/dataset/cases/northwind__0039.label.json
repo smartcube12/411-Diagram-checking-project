@@ -1,0 +1,47 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "northwind__0039",
+  "source": "northwind",
+  "clean_diagram": "../clean/northwind.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Products(CategoryID)->Categories",
+      "original": {
+        "relationship": {
+          "id": "R_products_categoryid",
+          "name": "Products_CategoryID",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Products",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Products",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "ProductID"
+              ],
+              "ref": [
+                "ProductID"
+              ]
+            },
+            {
+              "entity": "Categories",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "CategoryID"
+              ],
+              "ref": [
+                "CategoryID"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

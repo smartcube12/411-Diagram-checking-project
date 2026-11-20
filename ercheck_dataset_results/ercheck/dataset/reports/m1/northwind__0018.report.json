@@ -1,0 +1,48 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0018",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.81007,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Customers",
+      "confidence": 1.0,
+      "evidence": "key (Country) has 70 duplicate and 2 null values in 93 rows; (CustomerID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Customers",
+        "columns": [
+          "CustomerID"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Orders",
+      "confidence": 0.5215,
+      "evidence": "key (OrderDate) has 350 duplicate and 0 null values in 16282 rows; (OrderID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Orders",
+        "columns": [
+          "OrderID"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_territories_regionid:end1",
+      "confidence": 1.0,
+      "evidence": "4 Regions entities take part more than once (e.g. ('1',) in 19 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_territories_regionid",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

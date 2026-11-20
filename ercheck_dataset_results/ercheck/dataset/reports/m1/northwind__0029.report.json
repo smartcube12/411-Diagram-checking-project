@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0029",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.88116,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_territories_regionid:end1",
+      "confidence": 1.0,
+      "evidence": "4 Regions entities take part more than once (e.g. ('1',) in 19 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_territories_regionid",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

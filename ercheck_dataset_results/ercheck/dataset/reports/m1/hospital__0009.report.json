@@ -1,0 +1,47 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0009",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00346,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:bed",
+      "confidence": 1.0,
+      "evidence": "key (bed_no) has 59 duplicate and 0 null values in 69 rows; (ward_id, bed_no) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "bed",
+        "columns": [
+          "ward_id",
+          "bed_no"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:doctor",
+      "confidence": 0.6333,
+      "evidence": "key (name) has 4 duplicate and 0 null values in 30 rows; (doc_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "doctor",
+        "columns": [
+          "doc_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_appointment_pat_id",
+      "confidence": 1.0,
+      "evidence": "appointment holds the foreign key (each row references one patient), but patient ('156',) is referenced 8 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_appointment_pat_id"
+      }
+    }
+  ]
+}

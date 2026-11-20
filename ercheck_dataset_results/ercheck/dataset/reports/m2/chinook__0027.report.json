@@ -1,0 +1,28 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0027",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00811,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Employee",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_track_mediatypeid:end1",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_track_mediatypeid",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

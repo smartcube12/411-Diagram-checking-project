@@ -1,0 +1,47 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "chinook__0006",
+  "source": "chinook",
+  "clean_diagram": "../clean/chinook.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Customer(SupportRepId)->Employee",
+      "original": {
+        "relationship": {
+          "id": "R_customer_supportrepid",
+          "name": "Customer_SupportRepId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Customer",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Customer",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "CustomerId"
+              ],
+              "ref": [
+                "CustomerId"
+              ]
+            },
+            {
+              "entity": "Employee",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "SupportRepId"
+              ],
+              "ref": [
+                "EmployeeId"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

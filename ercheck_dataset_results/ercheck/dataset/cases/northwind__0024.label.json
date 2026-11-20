@@ -1,0 +1,32 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "northwind__0024",
+  "source": "northwind",
+  "clean_diagram": "../clean/northwind.diagram.json",
+  "errors": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employees_reportsto:end0",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Products",
+      "original": {
+        "primary_key": [
+          "ProductID"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "QuantityPerUnit"
+        ]
+      }
+    }
+  ]
+}

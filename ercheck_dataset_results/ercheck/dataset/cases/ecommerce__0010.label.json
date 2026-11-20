@@ -1,0 +1,86 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "ecommerce__0010",
+  "source": "ecommerce",
+  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:product(cat_id)->category",
+      "original": {
+        "relationship": {
+          "id": "R_product_cat_id",
+          "name": "product_cat_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "product",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "product",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "prod_id"
+              ],
+              "ref": [
+                "prod_id"
+              ]
+            },
+            {
+              "entity": "category",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "cat_id"
+              ],
+              "ref": [
+                "cat_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:orders(customer_id)->customer",
+      "original": {
+        "relationship": {
+          "id": "R_orders_customer_id",
+          "name": "orders_customer_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "orders",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "orders",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "order_id"
+              ],
+              "ref": [
+                "order_id"
+              ]
+            },
+            {
+              "entity": "customer",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "customer_id"
+              ],
+              "ref": [
+                "customer_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

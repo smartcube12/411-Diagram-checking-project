@@ -1,0 +1,50 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0032",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_rental_inventory_id",
+      "original": {
+        "entity": "inventory",
+        "ref": [
+          "inventory_id"
+        ]
+      },
+      "mutated": {
+        "entity": "store",
+        "ref": [
+          "store_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_inventory_film_id:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_staff_address_id",
+      "original": {
+        "entity": "address",
+        "ref": [
+          "address_id"
+        ]
+      },
+      "mutated": {
+        "entity": "store",
+        "ref": [
+          "store_id"
+        ]
+      }
+    }
+  ]
+}

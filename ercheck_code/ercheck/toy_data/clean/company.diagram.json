@@ -1,0 +1,350 @@
+{
+  "format": "ercheck-diagram/1",
+  "id": "company",
+  "source": "company",
+  "data": {
+    "type": "sqlite",
+    "path": "../dbs/company.sqlite"
+  },
+  "entities": [
+    {
+      "name": "department",
+      "table": "department",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "dept_no",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "dname",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "floor",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "dept_no"
+      ]
+    },
+    {
+      "name": "dependent",
+      "table": "dependent",
+      "weak": true,
+      "attributes": [
+        {
+          "name": "emp_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "dep_name",
+          "type": "TEXT",
+          "not_null": true
+        },
+        {
+          "name": "relation",
+          "type": "TEXT",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "emp_id",
+        "dep_name"
+      ]
+    },
+    {
+      "name": "employee",
+      "table": "employee",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "emp_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "level",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "dept_no",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "manager_id",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "emp_id"
+      ]
+    },
+    {
+      "name": "laptop",
+      "table": "laptop",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "asset_tag",
+          "type": "TEXT",
+          "not_null": true
+        },
+        {
+          "name": "model",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "emp_id",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "asset_tag"
+      ]
+    },
+    {
+      "name": "project",
+      "table": "project",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "proj_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "pname",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "budget",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "dept_no",
+          "type": "INTEGER",
+          "not_null": true
+        }
+      ],
+      "primary_key": [
+        "proj_id"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "R_dependent_emp_id",
+      "name": "dependent_emp_id",
+      "kind": "foreign_key",
+      "identifying": true,
+      "table": "dependent",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "dependent",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "emp_id",
+            "dep_name"
+          ],
+          "ref": [
+            "emp_id",
+            "dep_name"
+          ]
+        },
+        {
+          "entity": "employee",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "emp_id"
+          ],
+          "ref": [
+            "emp_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_employee_manager_id",
+      "name": "employee_manager_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "employee",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "employee",
+          "min": 0,
+          "max": "1",
+          "via": [
+            "emp_id"
+          ],
+          "ref": [
+            "emp_id"
+          ]
+        },
+        {
+          "entity": "employee",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "manager_id"
+          ],
+          "ref": [
+            "emp_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_employee_dept_no",
+      "name": "employee_dept_no",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "employee",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "employee",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "emp_id"
+          ],
+          "ref": [
+            "emp_id"
+          ]
+        },
+        {
+          "entity": "department",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "dept_no"
+          ],
+          "ref": [
+            "dept_no"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_laptop_emp_id",
+      "name": "laptop_emp_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "laptop",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "laptop",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "asset_tag"
+          ],
+          "ref": [
+            "asset_tag"
+          ]
+        },
+        {
+          "entity": "employee",
+          "min": 0,
+          "max": "1",
+          "via": [
+            "emp_id"
+          ],
+          "ref": [
+            "emp_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_project_dept_no",
+      "name": "project_dept_no",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "project",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "project",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "proj_id"
+          ],
+          "ref": [
+            "proj_id"
+          ]
+        },
+        {
+          "entity": "department",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "dept_no"
+          ],
+          "ref": [
+            "dept_no"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_works_on",
+      "name": "works_on",
+      "kind": "junction",
+      "identifying": false,
+      "table": "works_on",
+      "attributes": [
+        "hours"
+      ],
+      "ends": [
+        {
+          "entity": "project",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "proj_id"
+          ],
+          "ref": [
+            "proj_id"
+          ]
+        },
+        {
+          "entity": "employee",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "emp_id"
+          ],
+          "ref": [
+            "emp_id"
+          ]
+        }
+      ]
+    }
+  ]
+}

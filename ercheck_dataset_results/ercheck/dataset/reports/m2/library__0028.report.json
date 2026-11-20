@@ -1,0 +1,28 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0028",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00882,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_book_author:end0",
+      "confidence": 0.999,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_book_author",
+        "end": 0,
+        "value": "N"
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_member_card_member_id",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0033",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00273,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:author",
+      "confidence": 0.9,
+      "evidence": "key (born) has 32 duplicate and 0 null values in 80 rows; (author_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "author",
+        "columns": [
+          "author_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_loan_member_id",
+      "confidence": 1.0,
+      "evidence": "loan holds the foreign key (each row references one member), but member ('110',) is referenced 13 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_loan_member_id"
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_loan_isbn:end1",
+      "confidence": 0.52,
+      "evidence": "4 of 200 book entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_loan_isbn",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

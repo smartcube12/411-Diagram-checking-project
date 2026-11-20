@@ -1,0 +1,23 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0008",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.0622,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:InvoiceLine",
+      "confidence": 1.0,
+      "evidence": "key (UnitPrice) has 2238 duplicate and 0 null values in 2240 rows; (InvoiceLineId) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "InvoiceLine",
+        "columns": [
+          "InvoiceLineId"
+        ]
+      }
+    }
+  ]
+}

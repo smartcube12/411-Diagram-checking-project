@@ -1,0 +1,38 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0017",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_payment_customer_id",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:actor",
+      "original": {
+        "primary_key": [
+          "actor_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "last_update"
+        ]
+      }
+    }
+  ]
+}

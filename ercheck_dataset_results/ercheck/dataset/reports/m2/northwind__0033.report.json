@@ -1,0 +1,28 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0033",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00887,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employeeterritories:end0",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_employeeterritories",
+        "end": 0,
+        "value": 0
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_products_supplierid",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    }
+  ]
+}

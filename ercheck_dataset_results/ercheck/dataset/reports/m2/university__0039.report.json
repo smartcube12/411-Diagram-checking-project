@@ -1,0 +1,57 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0039",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.01871,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_student_advisor_id",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:course(dept_id)->department",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_course_dept_id",
+          "name": "course_dept_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "course",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "course",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "course_id"
+              ],
+              "ref": [
+                "course_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "dept_id"
+              ],
+              "ref": [
+                "dept_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

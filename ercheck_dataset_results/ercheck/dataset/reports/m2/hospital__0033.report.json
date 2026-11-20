@@ -1,0 +1,145 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0033",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00891,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:bed",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_appointment_doc_id",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:appointment(room_no)->doctor",
+      "confidence": 0.5768,
+      "evidence": "model probability 0.58",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_appointment_room_no",
+          "name": "appointment_room_no",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "appointment",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "appointment",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "appt_id"
+              ],
+              "ref": [
+                "appt_id"
+              ]
+            },
+            {
+              "entity": "doctor",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "room_no"
+              ],
+              "ref": [
+                "doc_id"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:bed(bed_no)->ward",
+      "confidence": 0.9772,
+      "evidence": "model probability 0.98",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_bed_bed_no",
+          "name": "bed_bed_no",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "bed",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "bed",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "kind"
+              ],
+              "ref": [
+                "kind"
+              ]
+            },
+            {
+              "entity": "ward",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "bed_no"
+              ],
+              "ref": [
+                "ward_id"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:ward(floor)->specialty",
+      "confidence": 0.9892,
+      "evidence": "model probability 0.99",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_ward_floor",
+          "name": "ward_floor",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "ward",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "ward",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "ward_id"
+              ],
+              "ref": [
+                "ward_id"
+              ]
+            },
+            {
+              "entity": "specialty",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "floor"
+              ],
+              "ref": [
+                "specialty_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

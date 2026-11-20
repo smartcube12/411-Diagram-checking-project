@@ -1,0 +1,38 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "library__0026",
+  "source": "library",
+  "clean_diagram": "../clean/library.diagram.json",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:book",
+      "original": {
+        "primary_key": [
+          "isbn"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "title"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_loan_member_id",
+      "original": {
+        "entity": "member",
+        "ref": [
+          "member_id"
+        ]
+      },
+      "mutated": {
+        "entity": "publisher",
+        "ref": [
+          "publisher_id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0039",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00886,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Products(CategoryID)->Categories",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_products_categoryid",
+          "name": "Products_CategoryID",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Products",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Products",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "ProductID"
+              ],
+              "ref": [
+                "ProductID"
+              ]
+            },
+            {
+              "entity": "Categories",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "CategoryID"
+              ],
+              "ref": [
+                "CategoryID"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

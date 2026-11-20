@@ -1,0 +1,75 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0027",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.009,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Orders",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Suppliers",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employees_reportsto:end1",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_employees_reportsto",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Employees(Region)->Suppliers",
+      "confidence": 0.9281,
+      "evidence": "model probability 0.93",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_employees_region",
+          "name": "Employees_Region",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Employees",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Employees",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "EmployeeID"
+              ],
+              "ref": [
+                "EmployeeID"
+              ]
+            },
+            {
+              "entity": "Suppliers",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "Region"
+              ],
+              "ref": [
+                "Region"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

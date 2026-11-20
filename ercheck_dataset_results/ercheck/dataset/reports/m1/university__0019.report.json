@@ -1,0 +1,63 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0019",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.0011,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_enrollment:end1",
+      "confidence": 0.66,
+      "evidence": "48 of 300 student entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_enrollment",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:course(dept_id)->department",
+      "confidence": 1.0,
+      "evidence": "100% of course.dept_id values are keys of department.dept_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_course_dept_id",
+          "name": "course_dept_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "course",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "course",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "course_id"
+              ],
+              "ref": [
+                "course_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "dept_id"
+              ],
+              "ref": [
+                "dept_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

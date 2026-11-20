@@ -1,0 +1,40 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "hospital__0015",
+  "source": "hospital",
+  "clean_diagram": "../clean/hospital.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_patient_primary_doc",
+      "original": {
+        "entity": "doctor",
+        "ref": [
+          "doc_id"
+        ]
+      },
+      "mutated": {
+        "entity": "specialty",
+        "ref": [
+          "specialty_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_appointment_doc_id",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    }
+  ]
+}

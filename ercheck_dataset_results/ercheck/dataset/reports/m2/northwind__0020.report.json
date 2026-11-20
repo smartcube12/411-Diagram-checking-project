@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0020",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00889,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Customers",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_territories_regionid",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    }
+  ]
+}

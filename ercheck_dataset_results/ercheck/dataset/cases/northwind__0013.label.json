@@ -1,0 +1,38 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "northwind__0013",
+  "source": "northwind",
+  "clean_diagram": "../clean/northwind.diagram.json",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Employees",
+      "original": {
+        "primary_key": [
+          "EmployeeID"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "Country"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_products_supplierid",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    }
+  ]
+}

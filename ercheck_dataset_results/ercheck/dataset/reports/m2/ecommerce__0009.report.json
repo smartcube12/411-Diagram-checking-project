@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0009",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00877,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_order_item_order_id",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_orders_ship_addr",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    }
+  ]
+}

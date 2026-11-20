@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0018",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00866,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_works_on:end0",
+      "confidence": 0.9998,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_works_on",
+        "end": 0,
+        "value": "N"
+      }
+    }
+  ]
+}

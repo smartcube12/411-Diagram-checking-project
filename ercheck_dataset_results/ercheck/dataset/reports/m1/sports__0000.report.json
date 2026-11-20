@@ -1,0 +1,32 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sports__0000",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00858,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_game_venue_id:end1",
+      "confidence": 1.0,
+      "evidence": "14 venue entities take part more than once (e.g. ('2',) in 29 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_game_venue_id",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_game_away_team",
+      "confidence": 1.0,
+      "evidence": "game holds the foreign key (each row references one team), but team ('5',) is referenced 21 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_game_away_team"
+      }
+    }
+  ]
+}

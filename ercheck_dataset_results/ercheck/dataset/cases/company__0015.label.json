@@ -1,0 +1,44 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "company__0015",
+  "source": "company",
+  "clean_diagram": "../clean/company.diagram.json",
+  "errors": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_laptop_emp_id:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employee_manager_id:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_dependent_emp_id",
+      "original": {
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      },
+      "mutated": {
+        "entity": "project",
+        "ref": [
+          "proj_id"
+        ]
+      }
+    }
+  ]
+}

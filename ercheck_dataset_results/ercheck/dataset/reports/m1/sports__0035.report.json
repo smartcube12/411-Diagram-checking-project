@@ -1,0 +1,74 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sports__0035",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00221,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:venue",
+      "confidence": 0.5714,
+      "evidence": "key (capacity) has 1 duplicate and 0 null values in 14 rows; (venue_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "venue",
+        "columns": [
+          "venue_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_player_team_id",
+      "confidence": 1.0,
+      "evidence": "player holds the foreign key (each row references one team), but team ('10',) is referenced 25 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_player_team_id"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:game(venue_id)->venue",
+      "confidence": 1.0,
+      "evidence": "100% of game.venue_id values are keys of venue.venue_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_game_venue_id",
+          "name": "game_venue_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "game",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "game",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "game_id"
+              ],
+              "ref": [
+                "game_id"
+              ]
+            },
+            {
+              "entity": "venue",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "venue_id"
+              ],
+              "ref": [
+                "venue_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

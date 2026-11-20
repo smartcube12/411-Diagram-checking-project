@@ -1,0 +1,54 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "ecommerce__0004",
+  "source": "ecommerce",
+  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:orders",
+      "original": {
+        "primary_key": [
+          "order_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "placed"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_review_prod_id",
+      "original": {
+        "entity": "product",
+        "ref": [
+          "prod_id"
+        ]
+      },
+      "mutated": {
+        "entity": "category",
+        "ref": [
+          "cat_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_order_item_order_id",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    }
+  ]
+}

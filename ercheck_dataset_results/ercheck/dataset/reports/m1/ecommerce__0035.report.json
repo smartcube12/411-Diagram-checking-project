@@ -1,0 +1,30 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0035",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.01094,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_orders_customer_id",
+      "confidence": 1.0,
+      "evidence": "orders holds the foreign key (each row references one customer), but customer ('121',) is referenced 8 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_orders_customer_id"
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_product_cat_id",
+      "confidence": 1.0,
+      "evidence": "product holds the foreign key (each row references one category), but category ('6',) is referenced 14 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_product_cat_id"
+      }
+    }
+  ]
+}

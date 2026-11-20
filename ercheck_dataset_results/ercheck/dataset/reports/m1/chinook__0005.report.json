@@ -1,0 +1,66 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0005",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.06194,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_invoiceline_invoiceid",
+      "confidence": 0.9393,
+      "evidence": "only 6% of InvoiceLine.InvoiceId values are keys of Genre; 100% are keys of Invoice",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_invoiceline_invoiceid",
+        "end": 1,
+        "entity": "Invoice",
+        "ref": [
+          "InvoiceId"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Album(ArtistId)->Artist",
+      "confidence": 1.0,
+      "evidence": "100% of Album.ArtistId values are keys of Artist.ArtistId (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_album_artistid",
+          "name": "Album_ArtistId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Album",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Album",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "AlbumId"
+              ],
+              "ref": [
+                "AlbumId"
+              ]
+            },
+            {
+              "entity": "Artist",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "ArtistId"
+              ],
+              "ref": [
+                "ArtistId"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sports__0012",
+  "source": "sports",
+  "clean_diagram": "../clean/sports.diagram.json",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:venue",
+      "original": {
+        "primary_key": [
+          "venue_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "capacity"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:game(away_team)->team",
+      "original": {
+        "relationship": {
+          "id": "R_game_away_team",
+          "name": "game_away_team",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "game",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "game",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "game_id"
+              ],
+              "ref": [
+                "game_id"
+              ]
+            },
+            {
+              "entity": "team",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "away_team"
+              ],
+              "ref": [
+                "team_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

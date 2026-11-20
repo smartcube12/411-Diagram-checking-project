@@ -1,0 +1,67 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "airline__0006",
+  "source": "airline",
+  "clean_diagram": "../clean/airline.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_flight_aircraft:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:pilot(base_airport)->airport",
+      "original": {
+        "relationship": {
+          "id": "R_pilot_base_airport",
+          "name": "pilot_base_airport",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "pilot",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "pilot",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "pilot_id"
+              ],
+              "ref": [
+                "pilot_id"
+              ]
+            },
+            {
+              "entity": "airport",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "base_airport"
+              ],
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_flight_crew:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    }
+  ]
+}

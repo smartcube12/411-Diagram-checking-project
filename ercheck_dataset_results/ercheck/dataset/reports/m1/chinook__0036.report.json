@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0036",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.04004,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:InvoiceLine",
+      "confidence": 1.0,
+      "evidence": "key (Quantity) has 2239 duplicate and 0 null values in 2240 rows; (InvoiceLineId) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "InvoiceLine",
+        "columns": [
+          "InvoiceLineId"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employee_reportsto:end1",
+      "confidence": 1.0,
+      "evidence": "5 of 8 Employee entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_employee_reportsto",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "ecommerce__0009",
+  "source": "ecommerce",
+  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_order_item_order_id",
+      "original": {
+        "entity": "orders",
+        "ref": [
+          "order_id"
+        ]
+      },
+      "mutated": {
+        "entity": "product",
+        "ref": [
+          "prod_id"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_orders_ship_addr",
+      "original": {
+        "entity": "address",
+        "ref": [
+          "addr_id"
+        ]
+      },
+      "mutated": {
+        "entity": "product",
+        "ref": [
+          "prod_id"
+        ]
+      }
+    }
+  ]
+}

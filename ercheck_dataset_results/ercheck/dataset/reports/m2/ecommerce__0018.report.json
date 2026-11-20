@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0018",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00885,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_orders_ship_addr:end1",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_orders_ship_addr",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

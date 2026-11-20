@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0007",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00877,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:orders",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_review_customer_id",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    }
+  ]
+}

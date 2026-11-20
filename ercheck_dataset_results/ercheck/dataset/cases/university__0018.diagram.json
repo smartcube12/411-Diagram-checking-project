@@ -1,0 +1,295 @@
+{
+  "format": "ercheck-diagram/1",
+  "id": "university__0018",
+  "source": "university",
+  "data": {
+    "type": "sqlite",
+    "path": "../dbs/university.sqlite"
+  },
+  "entities": [
+    {
+      "name": "course",
+      "table": "course",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "course_id",
+          "type": "TEXT",
+          "not_null": true
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "credits",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "dept_id",
+          "type": "INTEGER",
+          "not_null": true
+        }
+      ],
+      "primary_key": [
+        "course_id"
+      ]
+    },
+    {
+      "name": "department",
+      "table": "department",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "dept_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "not_null": true
+        },
+        {
+          "name": "building",
+          "type": "TEXT",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "dept_id"
+      ]
+    },
+    {
+      "name": "instructor",
+      "table": "instructor",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "inst_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "salary",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "dept_id",
+          "type": "INTEGER",
+          "not_null": true
+        }
+      ],
+      "primary_key": [
+        "inst_id"
+      ]
+    },
+    {
+      "name": "student",
+      "table": "student",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "stud_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "year",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "major_dept",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "advisor_id",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "stud_id"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "R_enrollment",
+      "name": "enrollment",
+      "kind": "junction",
+      "identifying": false,
+      "table": "enrollment",
+      "attributes": [
+        "grade"
+      ],
+      "ends": [
+        {
+          "entity": "course",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "course_id"
+          ],
+          "ref": [
+            "course_id"
+          ]
+        },
+        {
+          "entity": "student",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "stud_id"
+          ],
+          "ref": [
+            "stud_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_instructor_dept_id",
+      "name": "instructor_dept_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "instructor",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "instructor",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "inst_id"
+          ],
+          "ref": [
+            "inst_id"
+          ]
+        },
+        {
+          "entity": "department",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "dept_id"
+          ],
+          "ref": [
+            "dept_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_prereq",
+      "name": "prereq",
+      "kind": "junction",
+      "identifying": false,
+      "table": "prereq",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "course",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "prereq_id"
+          ],
+          "ref": [
+            "course_id"
+          ]
+        },
+        {
+          "entity": "course",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "course_id"
+          ],
+          "ref": [
+            "course_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_student_advisor_id",
+      "name": "student_advisor_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "student",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "student",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "stud_id"
+          ],
+          "ref": [
+            "stud_id"
+          ]
+        },
+        {
+          "entity": "instructor",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "advisor_id"
+          ],
+          "ref": [
+            "inst_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_student_major_dept",
+      "name": "student_major_dept",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "student",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "student",
+          "min": 0,
+          "max": "1",
+          "via": [
+            "stud_id"
+          ],
+          "ref": [
+            "stud_id"
+          ]
+        },
+        {
+          "entity": "department",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "major_dept"
+          ],
+          "ref": [
+            "dept_id"
+          ]
+        }
+      ]
+    }
+  ]
+}

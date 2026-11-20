@@ -1,0 +1,61 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0026",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.02486,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_track_mediatypeid",
+      "confidence": 1.0,
+      "evidence": "Track holds the foreign key (each row references one MediaType), but MediaType ('1',) is referenced 3034 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_track_mediatypeid"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Track(AlbumId)->Album",
+      "confidence": 1.0,
+      "evidence": "100% of Track.AlbumId values are keys of Album.AlbumId (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_track_albumid",
+          "name": "Track_AlbumId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Track",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Track",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "TrackId"
+              ],
+              "ref": [
+                "TrackId"
+              ]
+            },
+            {
+              "entity": "Album",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "AlbumId"
+              ],
+              "ref": [
+                "AlbumId"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

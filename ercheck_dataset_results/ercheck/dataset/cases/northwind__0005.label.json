@@ -1,0 +1,7 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "northwind__0005",
+  "source": "northwind",
+  "clean_diagram": "../clean/northwind.diagram.json",
+  "errors": []
+}

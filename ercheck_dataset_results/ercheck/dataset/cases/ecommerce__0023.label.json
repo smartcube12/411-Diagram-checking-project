@@ -1,0 +1,7 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "ecommerce__0023",
+  "source": "ecommerce",
+  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "errors": []
+}

@@ -1,0 +1,20 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0008",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00118,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_course_dept_id",
+      "confidence": 1.0,
+      "evidence": "course holds the foreign key (each row references one department), but department ('5',) is referenced 10 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_course_dept_id"
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0002",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00863,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:book(publisher_id)->publisher",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_book_publisher_id",
+          "name": "book_publisher_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "book",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "book",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "isbn"
+              ],
+              "ref": [
+                "isbn"
+              ]
+            },
+            {
+              "entity": "publisher",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "publisher_id"
+              ],
+              "ref": [
+                "publisher_id"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:loan(member_id)->member",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_loan_member_id",
+          "name": "loan_member_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "loan",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "loan",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "loan_id"
+              ],
+              "ref": [
+                "loan_id"
+              ]
+            },
+            {
+              "entity": "member",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "member_id"
+              ],
+              "ref": [
+                "member_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

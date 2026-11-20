@@ -1,0 +1,50 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0015",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.03689,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Employee",
+      "confidence": 0.625,
+      "evidence": "key (Phone) has 1 duplicate and 0 null values in 8 rows; (EmployeeId) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Employee",
+        "columns": [
+          "EmployeeId"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_invoice_customerid",
+      "confidence": 0.8644,
+      "evidence": "only 14% of Invoice.CustomerId values are keys of Employee; 100% are keys of Customer",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_invoice_customerid",
+        "end": 1,
+        "entity": "Customer",
+        "ref": [
+          "CustomerId"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_invoiceline_trackid:end1",
+      "confidence": 0.9336,
+      "evidence": "1519 of 3503 Track entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "R_invoiceline_trackid",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

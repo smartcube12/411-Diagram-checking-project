@@ -1,0 +1,47 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sports__0008",
+  "source": "sports",
+  "clean_diagram": "../clean/sports.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:player(team_id)->team",
+      "original": {
+        "relationship": {
+          "id": "R_player_team_id",
+          "name": "player_team_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "player",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "player",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "player_id"
+              ],
+              "ref": [
+                "player_id"
+              ]
+            },
+            {
+              "entity": "team",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "team_id"
+              ],
+              "ref": [
+                "team_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

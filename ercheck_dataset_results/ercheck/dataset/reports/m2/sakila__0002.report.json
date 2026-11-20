@@ -1,0 +1,92 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0002",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.01046,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:city(country_id)->country",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_city_country_id",
+          "name": "city_country_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "city",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "city",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "city_id"
+              ],
+              "ref": [
+                "city_id"
+              ]
+            },
+            {
+              "entity": "country",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "country_id"
+              ],
+              "ref": [
+                "country_id"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:inventory(film_id)->film",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_inventory_film_id",
+          "name": "inventory_film_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "inventory",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "inventory",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "inventory_id"
+              ],
+              "ref": [
+                "inventory_id"
+              ]
+            },
+            {
+              "entity": "film",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "film_id"
+              ],
+              "ref": [
+                "film_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

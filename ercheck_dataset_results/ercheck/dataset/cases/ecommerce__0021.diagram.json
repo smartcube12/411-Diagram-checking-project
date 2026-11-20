@@ -1,0 +1,521 @@
+{
+  "format": "ercheck-diagram/1",
+  "id": "ecommerce__0021",
+  "source": "ecommerce",
+  "data": {
+    "type": "sqlite",
+    "path": "../dbs/ecommerce.sqlite"
+  },
+  "entities": [
+    {
+      "name": "address",
+      "table": "address",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "addr_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "street",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "zip",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "not_null": true
+        }
+      ],
+      "primary_key": [
+        "addr_id"
+      ]
+    },
+    {
+      "name": "category",
+      "table": "category",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "cat_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "parent_cat",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "cat_id"
+      ]
+    },
+    {
+      "name": "customer",
+      "table": "customer",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "email",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "tier",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "customer_id"
+      ]
+    },
+    {
+      "name": "order_item",
+      "table": "order_item",
+      "weak": true,
+      "attributes": [
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "line_no",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "qty",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "prod_id",
+          "type": "INTEGER",
+          "not_null": true
+        }
+      ],
+      "primary_key": [
+        "order_id",
+        "line_no"
+      ]
+    },
+    {
+      "name": "orders",
+      "table": "orders",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "placed",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "ship_addr",
+          "type": "INTEGER",
+          "not_null": false
+        }
+      ],
+      "primary_key": [
+        "order_id"
+      ]
+    },
+    {
+      "name": "product",
+      "table": "product",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "prod_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "pname",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "price",
+          "type": "REAL",
+          "not_null": false
+        },
+        {
+          "name": "stock",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "cat_id",
+          "type": "INTEGER",
+          "not_null": true
+        }
+      ],
+      "primary_key": [
+        "prod_id"
+      ]
+    },
+    {
+      "name": "review",
+      "table": "review",
+      "weak": false,
+      "attributes": [
+        {
+          "name": "review_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "rating",
+          "type": "INTEGER",
+          "not_null": false
+        },
+        {
+          "name": "body",
+          "type": "TEXT",
+          "not_null": false
+        },
+        {
+          "name": "prod_id",
+          "type": "INTEGER",
+          "not_null": true
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "not_null": true
+        }
+      ],
+      "primary_key": [
+        "review_id"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "R_address_customer_id",
+      "name": "address_customer_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "address",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "address",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "addr_id"
+          ],
+          "ref": [
+            "addr_id"
+          ]
+        },
+        {
+          "entity": "customer",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "customer_id"
+          ],
+          "ref": [
+            "customer_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_category_parent_cat",
+      "name": "category_parent_cat",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "category",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "category",
+          "min": 0,
+          "max": "1",
+          "via": [
+            "cat_id"
+          ],
+          "ref": [
+            "cat_id"
+          ]
+        },
+        {
+          "entity": "category",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "parent_cat"
+          ],
+          "ref": [
+            "cat_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_order_item_prod_id",
+      "name": "order_item_prod_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "order_item",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "order_item",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "order_id",
+            "line_no"
+          ],
+          "ref": [
+            "order_id",
+            "line_no"
+          ]
+        },
+        {
+          "entity": "product",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "prod_id"
+          ],
+          "ref": [
+            "prod_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_order_item_order_id",
+      "name": "order_item_order_id",
+      "kind": "foreign_key",
+      "identifying": true,
+      "table": "order_item",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "order_item",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "order_id",
+            "line_no"
+          ],
+          "ref": [
+            "order_id",
+            "line_no"
+          ]
+        },
+        {
+          "entity": "orders",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "order_id"
+          ],
+          "ref": [
+            "order_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_orders_ship_addr",
+      "name": "orders_ship_addr",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "orders",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "orders",
+          "min": 0,
+          "max": "1",
+          "via": [
+            "order_id"
+          ],
+          "ref": [
+            "order_id"
+          ]
+        },
+        {
+          "entity": "address",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "ship_addr"
+          ],
+          "ref": [
+            "addr_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_orders_customer_id",
+      "name": "orders_customer_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "orders",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "orders",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "order_id"
+          ],
+          "ref": [
+            "order_id"
+          ]
+        },
+        {
+          "entity": "customer",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "customer_id"
+          ],
+          "ref": [
+            "customer_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_product_cat_id",
+      "name": "product_cat_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "product",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "product",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "prod_id"
+          ],
+          "ref": [
+            "prod_id"
+          ]
+        },
+        {
+          "entity": "category",
+          "min": 1,
+          "max": "N",
+          "via": [
+            "cat_id"
+          ],
+          "ref": [
+            "cat_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_review_customer_id",
+      "name": "review_customer_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "review",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "review",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "review_id"
+          ],
+          "ref": [
+            "review_id"
+          ]
+        },
+        {
+          "entity": "customer",
+          "min": 0,
+          "max": "N",
+          "via": [
+            "customer_id"
+          ],
+          "ref": [
+            "customer_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_review_prod_id",
+      "name": "review_prod_id",
+      "kind": "foreign_key",
+      "identifying": false,
+      "table": "review",
+      "attributes": [],
+      "ends": [
+        {
+          "entity": "review",
+          "min": 1,
+          "max": "1",
+          "via": [
+            "review_id"
+          ],
+          "ref": [
+            "review_id"
+          ]
+        },
+        {
+          "entity": "product",
+          "min": 0,
+          "max": "1",
+          "via": [
+            "prod_id"
+          ],
+          "ref": [
+            "prod_id"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0025",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00899,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_products_supplierid",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Orders(EmployeeID)->Employees",
+      "confidence": 0.9999,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_orders_employeeid",
+          "name": "Orders_EmployeeID",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Orders",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Orders",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "OrderID"
+              ],
+              "ref": [
+                "OrderID"
+              ]
+            },
+            {
+              "entity": "Employees",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "EmployeeID"
+              ],
+              "ref": [
+                "EmployeeID"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

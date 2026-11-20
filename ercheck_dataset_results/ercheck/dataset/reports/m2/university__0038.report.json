@@ -1,0 +1,104 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0038",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.01856,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_enrollment:end0",
+      "confidence": 0.9836,
+      "evidence": "model probability 0.98",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_enrollment",
+        "end": 0,
+        "value": "N"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:instructor(dept_id)->department",
+      "confidence": 0.9999,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_instructor_dept_id",
+          "name": "instructor_dept_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "instructor",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "instructor",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "inst_id"
+              ],
+              "ref": [
+                "inst_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "dept_id"
+              ],
+              "ref": [
+                "dept_id"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:student(major_dept)->department",
+      "confidence": 0.9944,
+      "evidence": "model probability 0.99",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_student_major_dept",
+          "name": "student_major_dept",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "student",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "student",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "stud_id"
+              ],
+              "ref": [
+                "stud_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "major_dept"
+              ],
+              "ref": [
+                "dept_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

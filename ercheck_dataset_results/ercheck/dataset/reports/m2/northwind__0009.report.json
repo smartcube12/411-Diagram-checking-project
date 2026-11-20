@@ -1,0 +1,57 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0009",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00907,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Employees",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Products(SupplierID)->Suppliers",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_products_supplierid",
+          "name": "Products_SupplierID",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Products",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Products",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "ProductID"
+              ],
+              "ref": [
+                "ProductID"
+              ]
+            },
+            {
+              "entity": "Suppliers",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "SupplierID"
+              ],
+              "ref": [
+                "SupplierID"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

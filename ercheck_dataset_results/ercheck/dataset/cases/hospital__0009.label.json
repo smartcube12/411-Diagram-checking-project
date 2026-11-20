@@ -1,0 +1,53 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "hospital__0009",
+  "source": "hospital",
+  "clean_diagram": "../clean/hospital.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_appointment_pat_id",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:bed",
+      "original": {
+        "primary_key": [
+          "ward_id",
+          "bed_no"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "bed_no"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:doctor",
+      "original": {
+        "primary_key": [
+          "doc_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "name"
+        ]
+      }
+    }
+  ]
+}

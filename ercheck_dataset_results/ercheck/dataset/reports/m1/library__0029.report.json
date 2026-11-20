@@ -1,0 +1,36 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0029",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.003,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:book",
+      "confidence": 0.54,
+      "evidence": "key (title) has 8 duplicate and 0 null values in 200 rows; (isbn) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "book",
+        "columns": [
+          "isbn"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:publisher",
+      "confidence": 1.0,
+      "evidence": "key (city) has 9 duplicate and 0 null values in 12 rows; (publisher_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "publisher",
+        "columns": [
+          "publisher_id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0008",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_inventory_film_id",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:city",
+      "original": {
+        "primary_key": [
+          "city_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "city"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:city(country_id)->country",
+      "original": {
+        "relationship": {
+          "id": "R_city_country_id",
+          "name": "city_country_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "city",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "city",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "city"
+              ],
+              "ref": [
+                "city"
+              ]
+            },
+            {
+              "entity": "country",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "country_id"
+              ],
+              "ref": [
+                "country_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

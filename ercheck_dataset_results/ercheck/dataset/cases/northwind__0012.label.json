@@ -1,0 +1,73 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "northwind__0012",
+  "source": "northwind",
+  "clean_diagram": "../clean/northwind.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_employees_reportsto",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Territories(RegionID)->Regions",
+      "original": {
+        "relationship": {
+          "id": "R_territories_regionid",
+          "name": "Territories_RegionID",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Territories",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Territories",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "TerritoryID"
+              ],
+              "ref": [
+                "TerritoryID"
+              ]
+            },
+            {
+              "entity": "Regions",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "RegionID"
+              ],
+              "ref": [
+                "RegionID"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_employeeterritories:end0",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    }
+  ]
+}

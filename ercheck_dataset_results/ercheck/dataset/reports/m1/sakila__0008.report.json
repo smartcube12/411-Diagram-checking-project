@@ -1,0 +1,74 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0008",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.22507,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:city",
+      "confidence": 0.5017,
+      "evidence": "key (city) has 1 duplicate and 0 null values in 600 rows; (city_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "city",
+        "columns": [
+          "city_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_inventory_film_id",
+      "confidence": 1.0,
+      "evidence": "inventory holds the foreign key (each row references one film), but film ('412',) is referenced 8 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_inventory_film_id"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:city(country_id)->country",
+      "confidence": 1.0,
+      "evidence": "100% of city.country_id values are keys of country.country_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_city_country_id",
+          "name": "city_country_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "city",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "city",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "city"
+              ],
+              "ref": [
+                "city"
+              ]
+            },
+            {
+              "entity": "country",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "country_id"
+              ],
+              "ref": [
+                "country_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

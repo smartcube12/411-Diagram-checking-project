@@ -1,0 +1,26 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0007",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00954,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_flight_aircraft",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_flight_origin",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_flight_origin"
+      }
+    }
+  ]
+}

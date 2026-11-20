@@ -1,0 +1,42 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "university__0003",
+  "source": "university",
+  "clean_diagram": "../clean/university.diagram.json",
+  "errors": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_prereq:end0",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_enrollment:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:course",
+      "original": {
+        "primary_key": [
+          "course_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "credits"
+        ]
+      }
+    }
+  ]
+}

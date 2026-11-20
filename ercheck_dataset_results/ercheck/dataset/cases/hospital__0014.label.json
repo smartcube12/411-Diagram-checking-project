@@ -1,0 +1,44 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "hospital__0014",
+  "source": "hospital",
+  "clean_diagram": "../clean/hospital.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_appointment_pat_id",
+      "original": {
+        "entity": "patient",
+        "ref": [
+          "pat_id"
+        ]
+      },
+      "mutated": {
+        "entity": "ward",
+        "ref": [
+          "ward_id"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_admission_ward_id_bed_no:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:R_patient_primary_doc:end0",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
+    }
+  ]
+}

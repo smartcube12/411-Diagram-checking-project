@@ -1,0 +1,51 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0018",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.00904,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:member_card(member_id)->member",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_member_card_member_id",
+          "name": "member_card_member_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "member_card",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "member_card",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "card_no"
+              ],
+              "ref": [
+                "card_no"
+              ]
+            },
+            {
+              "entity": "member",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "member_id"
+              ],
+              "ref": [
+                "member_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

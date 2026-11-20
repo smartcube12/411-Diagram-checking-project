@@ -1,0 +1,86 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "hospital__0038",
+  "source": "hospital",
+  "clean_diagram": "../clean/hospital.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:admission(pat_id)->patient",
+      "original": {
+        "relationship": {
+          "id": "R_admission_pat_id",
+          "name": "admission_pat_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "admission",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "admission",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "adm_id"
+              ],
+              "ref": [
+                "adm_id"
+              ]
+            },
+            {
+              "entity": "patient",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "pat_id"
+              ],
+              "ref": [
+                "pat_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:patient(primary_doc)->doctor",
+      "original": {
+        "relationship": {
+          "id": "R_patient_primary_doc",
+          "name": "patient_primary_doc",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "patient",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "patient",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "pat_id"
+              ],
+              "ref": [
+                "pat_id"
+              ]
+            },
+            {
+              "entity": "doctor",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "primary_doc"
+              ],
+              "ref": [
+                "doc_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

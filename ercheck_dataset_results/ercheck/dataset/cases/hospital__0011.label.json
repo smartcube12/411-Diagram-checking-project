@@ -1,0 +1,63 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "hospital__0011",
+  "source": "hospital",
+  "clean_diagram": "../clean/hospital.diagram.json",
+  "errors": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:patient(primary_doc)->doctor",
+      "original": {
+        "relationship": {
+          "id": "R_patient_primary_doc",
+          "name": "patient_primary_doc",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "patient",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "patient",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "pat_id"
+              ],
+              "ref": [
+                "pat_id"
+              ]
+            },
+            {
+              "entity": "doctor",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "primary_doc"
+              ],
+              "ref": [
+                "doc_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_appointment_pat_id",
+      "original": {
+        "entity": "patient",
+        "ref": [
+          "pat_id"
+        ]
+      },
+      "mutated": {
+        "entity": "ward",
+        "ref": [
+          "ward_id"
+        ]
+      }
+    }
+  ]
+}

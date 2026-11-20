@@ -1,0 +1,73 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "sakila__0009",
+  "source": "sakila",
+  "clean_diagram": "../clean/sakila.diagram.json",
+  "errors": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_customer_address_id",
+      "original": {
+        "entity": "address",
+        "ref": [
+          "address_id"
+        ]
+      },
+      "mutated": {
+        "entity": "language",
+        "ref": [
+          "language_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_payment_staff_id:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:staff(address_id)->address",
+      "original": {
+        "relationship": {
+          "id": "R_staff_address_id",
+          "name": "staff_address_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "staff",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "staff",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "staff_id"
+              ],
+              "ref": [
+                "staff_id"
+              ]
+            },
+            {
+              "entity": "address",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "address_id"
+              ],
+              "ref": [
+                "address_id"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    }
+  ]
+}

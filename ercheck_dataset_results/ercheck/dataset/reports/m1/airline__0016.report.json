@@ -1,0 +1,25 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0016",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.0022,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_pilot_base_airport",
+      "confidence": 1.0,
+      "evidence": "only 0% of pilot.base_airport values are keys of aircraft; 100% are keys of airport",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_pilot_base_airport",
+        "end": 1,
+        "entity": "airport",
+        "ref": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

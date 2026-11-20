@@ -1,0 +1,66 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0009",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.02746,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_album_artistid",
+      "confidence": 0.8039,
+      "evidence": "only 20% of Album.ArtistId values are keys of Customer; 100% are keys of Artist",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "R_album_artistid",
+        "end": 1,
+        "entity": "Artist",
+        "ref": [
+          "ArtistId"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:InvoiceLine(TrackId)->Track",
+      "confidence": 1.0,
+      "evidence": "100% of InvoiceLine.TrackId values are keys of Track.TrackId (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "R_invoiceline_trackid",
+          "name": "InvoiceLine_TrackId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "InvoiceLine",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "InvoiceLine",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "InvoiceLineId"
+              ],
+              "ref": [
+                "InvoiceLineId"
+              ]
+            },
+            {
+              "entity": "Track",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "TrackId"
+              ],
+              "ref": [
+                "TrackId"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

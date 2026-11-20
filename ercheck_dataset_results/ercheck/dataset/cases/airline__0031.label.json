@@ -1,0 +1,42 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "airline__0031",
+  "source": "airline",
+  "clean_diagram": "../clean/airline.diagram.json",
+  "errors": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_pilot_base_airport:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_flight_crew:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:flight",
+      "original": {
+        "primary_key": [
+          "flight_id"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "gate"
+        ]
+      }
+    }
+  ]
+}

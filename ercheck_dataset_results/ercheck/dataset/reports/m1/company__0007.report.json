@@ -1,0 +1,20 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0007",
+  "method": "M1-rules",
+  "valid": false,
+  "runtime_sec": 0.00176,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:R_employee_dept_no",
+      "confidence": 1.0,
+      "evidence": "employee holds the foreign key (each row references one department), but department ('1',) is referenced 27 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "R_employee_dept_no"
+      }
+    }
+  ]
+}

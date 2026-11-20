@@ -1,0 +1,34 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0016",
+  "method": "M2-ml",
+  "valid": false,
+  "runtime_sec": 0.0093,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:R_track_mediatypeid:end1",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_max",
+        "relationship": "R_track_mediatypeid",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_invoiceline_trackid",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:R_track_albumid",
+      "confidence": 1.0,
+      "evidence": "model probability 1.00"
+    }
+  ]
+}
