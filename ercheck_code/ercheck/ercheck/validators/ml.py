@@ -32,6 +32,7 @@ import math
 import os
 import pickle
 import sys
+from sklearn import metrics
 from collections import defaultdict
 
 from ..data import DataSource, rel_stats
@@ -164,7 +165,7 @@ def candidates(d: dict, ds: DataSource) -> list[dict]:
                 if not keys:
                     continue
                 cont = len(vals & keys) / len(vals)
-                if cont < 0.5:  # cheap pre-filter; TODO: tune
+                if cont < 0.8:  # cheap pre-filter; TODO: tuner
                     continue
                 out.append({"kind": "link", "target": target_link(c_ent["name"], [col], p["name"]),
                             "features": {
@@ -209,6 +210,23 @@ def make_fix(c: dict, etype: str, d: dict, ds: DataSource) -> dict | None:
                      {"entity": c["parent"], "min": 0, "max": "N", "via": [c["col"]], "ref": [c["key"]]}]}}
     # TODO (Teammate 2): fixes for WRONG_REFERENCE and INVALID_PRIMARY_KEY.
     # Simple option: reuse M1's helpers (RuleValidator._best_reference / _candidate_key).
+    if etype in ("WRONG_REFERENCE", "INVALID_PRIMARY_KEY"):
+        from .rules import RuleValidator
+        m2 = RuleValidator()
+        if etype == "WRONG_REFERENCE":
+            r = next(r for r in d["relationships"] if r["id"] == c["rel"])
+            st = rel_stats(ds, d, r)
+            i = min(range(2), key=lambda i: st[i]["containment"])
+            best = m2._best_reference(d, ds, r, i)
+            if best:
+                return {"op": "set_reference", "relationship": r["id"], "end": i,
+                        "entity": best["entity"], "ref": best["ref"]}
+        else:
+            e = next(e for e in d["entities"] if e["name"] == c["target"].split(":", 1)[1])
+            cols = m2._candidate_key(d, ds, e)
+            if cols:
+                return {"op": "set_primary_key", "entity": e["name"], "columns": cols}
+
     return None
 
 
@@ -224,7 +242,12 @@ def candidates_cached(d, ds, gold):
 def new_model():
     """TODO (Teammate 2): try other models here and compare."""
     from sklearn.ensemble import HistGradientBoostingClassifier
-    return HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, random_state=0)
+
+    #from sklearn.ensemble import RandomForestClassifier
+    #modhehe = RandomForestClassifier(n_estimators=100, max_depth = 5, min_samples_split=8, min_samples_leaf=40, random_state=0, l2_regularization=1.0)
+    modhehe = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, early_stopping=True, n_iter_no_change=10, random_state=0, l2_regularization=1.0)
+
+    return modhehe
 
 
 def fit(train_items) -> dict:
