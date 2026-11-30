@@ -1,0 +1,20 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0005",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00359,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:appointment_doc_id",
+      "confidence": 1.0,
+      "evidence": "appointment holds the foreign key (each row references one doctor), but doctor 21 is referenced 39 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "appointment_doc_id"
+      }
+    }
+  ]
+}

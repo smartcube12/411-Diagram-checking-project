@@ -5,36 +5,42 @@
       "n_diagrams": 400,
       "missing_reports": 0,
       "finding": {
-        "tp": 561,
+        "tp": 556,
         "fp": 0,
         "fn": 39,
         "precision": 1.0,
-        "recall": 0.935,
-        "f1": 0.9664082687338501
+        "recall": 0.934453781512605,
+        "f1": 0.9661164205039097
       },
-      "localization_recall": 0.935,
+      "localization_recall": 0.934453781512605,
       "diagram": {
-        "tp": 295,
-        "tn": 101,
+        "tp": 294,
+        "tn": 102,
         "fn": 4,
         "accuracy": 0.99,
         "precision": 1.0,
-        "recall": 0.9866220735785953,
-        "f1": 0.9932659932659933,
+        "recall": 0.9865771812080537,
+        "f1": 0.9932432432432432,
         "false_alarm_rate": 0.0
       },
       "repair": {
-        "errors_restored": 556,
-        "errors_total": 600,
-        "restore_rate": 0.9266666666666666,
-        "exact_repair_rate": 0.8494983277591973
+        "errors_restored": 551,
+        "errors_total": 595,
+        "restore_rate": 0.9260504201680673,
+        "exact_repair_rate": 0.8489932885906041
       },
       "runtime_sec": {
-        "mean": 0.1168255,
-        "median": 0.0033,
-        "total": 46.730199999999996
+        "mean": 0.13482675,
+        "median": 0.003465,
+        "total": 53.9307
       },
       "cost_usd_total": 0.0,
+      "cost_usd_per_diagram": 0.0,
+      "llm": {
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "hallucinated_findings_dropped": 0
+      },
       "per_type": {
         "CARDINALITY_TOO_STRICT": {
           "tp": 100,
@@ -46,28 +52,28 @@
           "f1": 1.0
         },
         "CARDINALITY_REVERSED": {
-          "tp": 89,
+          "tp": 90,
           "fp": 0,
           "fn": 0,
-          "support": 89,
+          "support": 90,
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0
         },
         "PARTICIPATION_TOO_STRICT": {
-          "tp": 90,
+          "tp": 88,
           "fp": 0,
           "fn": 4,
-          "support": 94,
+          "support": 92,
           "precision": 1.0,
-          "recall": 0.9574468085106383,
-          "f1": 0.9782608695652174
+          "recall": 0.9565217391304348,
+          "f1": 0.9777777777777777
         },
         "INVALID_PRIMARY_KEY": {
-          "tp": 108,
+          "tp": 106,
           "fp": 0,
           "fn": 0,
-          "support": 108,
+          "support": 106,
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0
@@ -82,10 +88,10 @@
           "f1": 0.8275862068965517
         },
         "WRONG_REFERENCE": {
-          "tp": 90,
+          "tp": 88,
           "fp": 0,
           "fn": 0,
-          "support": 90,
+          "support": 88,
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0
@@ -97,88 +103,94 @@
       "n_diagrams": 400,
       "missing_reports": 0,
       "finding": {
-        "tp": 555,
-        "fp": 126,
-        "fn": 45,
-        "precision": 0.8149779735682819,
-        "recall": 0.925,
-        "f1": 0.8665105386416861
+        "tp": 542,
+        "fp": 136,
+        "fn": 53,
+        "precision": 0.799410029498525,
+        "recall": 0.9109243697478991,
+        "f1": 0.8515318146111547
       },
-      "localization_recall": 0.925,
+      "localization_recall": 0.9109243697478991,
       "diagram": {
-        "tp": 293,
-        "tn": 78,
-        "fn": 6,
+        "tp": 291,
+        "tn": 79,
+        "fn": 7,
         "fp": 23,
-        "accuracy": 0.9275,
-        "precision": 0.9272151898734177,
-        "recall": 0.979933110367893,
-        "f1": 0.9528455284552845,
-        "false_alarm_rate": 0.22772277227722773
+        "accuracy": 0.925,
+        "precision": 0.9267515923566879,
+        "recall": 0.9765100671140939,
+        "f1": 0.9509803921568628,
+        "false_alarm_rate": 0.22549019607843138
       },
       "repair": {
-        "errors_restored": 354,
-        "errors_total": 600,
-        "restore_rate": 0.59,
-        "exact_repair_rate": 0.19063545150501673
+        "errors_restored": 533,
+        "errors_total": 595,
+        "restore_rate": 0.8957983193277311,
+        "exact_repair_rate": 0.4798657718120805
       },
       "runtime_sec": {
-        "mean": 0.0097564,
-        "median": 0.00935,
-        "total": 3.90256
+        "mean": 0.015126425,
+        "median": 0.012969999999999999,
+        "total": 6.05057
       },
       "cost_usd_total": 0.0,
+      "cost_usd_per_diagram": 0.0,
+      "llm": {
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "hallucinated_findings_dropped": 0
+      },
       "per_type": {
         "CARDINALITY_TOO_STRICT": {
-          "tp": 99,
+          "tp": 97,
           "fp": 0,
-          "fn": 1,
+          "fn": 3,
           "support": 100,
           "precision": 1.0,
-          "recall": 0.99,
-          "f1": 0.9949748743718593
+          "recall": 0.97,
+          "f1": 0.9847715736040609
         },
         "CARDINALITY_REVERSED": {
-          "tp": 89,
+          "tp": 90,
           "fp": 0,
           "fn": 0,
-          "support": 89,
+          "support": 90,
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0
         },
         "PARTICIPATION_TOO_STRICT": {
-          "tp": 91,
-          "fp": 0,
+          "tp": 89,
+          "fp": 7,
           "fn": 3,
-          "support": 94,
-          "precision": 1.0,
-          "recall": 0.9680851063829787,
-          "f1": 0.9837837837837838
+          "support": 92,
+          "precision": 0.9270833333333334,
+          "recall": 0.967391304347826,
+          "f1": 0.9468085106382979
         },
         "INVALID_PRIMARY_KEY": {
-          "tp": 107,
+          "tp": 105,
           "fp": 0,
           "fn": 1,
-          "support": 108,
+          "support": 106,
           "precision": 1.0,
-          "recall": 0.9907407407407407,
-          "f1": 0.9953488372093023
+          "recall": 0.9905660377358491,
+          "f1": 0.9952606635071091
         },
         "MISSING_RELATIONSHIP": {
-          "tp": 79,
-          "fp": 126,
-          "fn": 40,
+          "tp": 73,
+          "fp": 129,
+          "fn": 46,
           "support": 119,
-          "precision": 0.3853658536585366,
-          "recall": 0.6638655462184874,
-          "f1": 0.4876543209876543
+          "precision": 0.3613861386138614,
+          "recall": 0.6134453781512605,
+          "f1": 0.45482866043613707
         },
         "WRONG_REFERENCE": {
-          "tp": 90,
+          "tp": 88,
           "fp": 0,
           "fn": 0,
-          "support": 90,
+          "support": 88,
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0
@@ -188,52 +200,52 @@
   },
   "confusion": {
     "M1-rules": {
-      "CARDINALITY_TOO_STRICT": {
-        "CARDINALITY_TOO_STRICT": 100
-      },
       "MISSING_RELATIONSHIP": {
         "MISSED": 35,
         "MISSING_RELATIONSHIP": 84
       },
-      "INVALID_PRIMARY_KEY": {
-        "INVALID_PRIMARY_KEY": 108
+      "CARDINALITY_TOO_STRICT": {
+        "CARDINALITY_TOO_STRICT": 100
       },
-      "CARDINALITY_REVERSED": {
-        "CARDINALITY_REVERSED": 89
+      "INVALID_PRIMARY_KEY": {
+        "INVALID_PRIMARY_KEY": 106
       },
       "WRONG_REFERENCE": {
-        "WRONG_REFERENCE": 90
+        "WRONG_REFERENCE": 88
+      },
+      "CARDINALITY_REVERSED": {
+        "CARDINALITY_REVERSED": 90
       },
       "PARTICIPATION_TOO_STRICT": {
-        "PARTICIPATION_TOO_STRICT": 90,
+        "PARTICIPATION_TOO_STRICT": 88,
         "MISSED": 4
       }
     },
     "M2-ml": {
-      "CARDINALITY_TOO_STRICT": {
-        "CARDINALITY_TOO_STRICT": 99,
-        "MISSED": 1
-      },
       "MISSING_RELATIONSHIP": {
-        "MISSED": 40,
-        "MISSING_RELATIONSHIP": 79
+        "MISSED": 46,
+        "MISSING_RELATIONSHIP": 73
+      },
+      "CARDINALITY_TOO_STRICT": {
+        "CARDINALITY_TOO_STRICT": 97,
+        "MISSED": 3
       },
       "INVALID_PRIMARY_KEY": {
-        "INVALID_PRIMARY_KEY": 107,
+        "INVALID_PRIMARY_KEY": 105,
         "MISSED": 1
       },
-      "CARDINALITY_REVERSED": {
-        "CARDINALITY_REVERSED": 89
-      },
       "WRONG_REFERENCE": {
-        "WRONG_REFERENCE": 90
+        "WRONG_REFERENCE": 88
+      },
+      "CARDINALITY_REVERSED": {
+        "CARDINALITY_REVERSED": 90
       },
       "PARTICIPATION_TOO_STRICT": {
-        "PARTICIPATION_TOO_STRICT": 91,
+        "PARTICIPATION_TOO_STRICT": 89,
         "MISSED": 3
       },
       "NONE": {
-        "MISSING_RELATIONSHIP": 126
+        "MISSING_RELATIONSHIP": 129
       }
     }
   }

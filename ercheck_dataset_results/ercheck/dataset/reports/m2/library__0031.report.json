@@ -3,14 +3,21 @@
   "diagram_id": "library__0031",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00853,
+  "runtime_sec": 0.0137,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:loan",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "loan",
+        "columns": [
+          "loan_id"
+        ]
+      }
     }
   ]
 }

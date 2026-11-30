@@ -1,0 +1,38 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0026",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.30381,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:film",
+      "confidence": 1.0,
+      "evidence": "key (rental_duration) has 995 duplicate and 0 null values in 1000 rows; (film_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "film",
+        "columns": [
+          "film_id"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:payment_rental_id",
+      "confidence": 0.9627,
+      "evidence": "only 4% of payment.rental_id values are keys of city; 100% are keys of rental",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "payment_rental_id",
+        "end": 1,
+        "entity": "rental",
+        "ref": [
+          "rental_id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,9 +1,8 @@
-"""Generate small, hand-designed toy SQLite databases.
+"""Small made-up databases for testing.
 
-Each schema deliberately contains the cases that make validation non-trivial:
-self-references, 1:1 links, optional participation, weak entities, composite
-foreign keys, M:N junction tables, and small-integer "decoy" columns (year,
-rating, quantity...) whose values happen to fall inside other tables' ID ranges.
+They cover things the public sample databases mostly don't have:
+self-references, 1:1 links, weak entities, a composite foreign key, and
+columns like year or rating whose values happen to look like ids.
 """
 from __future__ import annotations
 

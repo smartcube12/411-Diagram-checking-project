@@ -3,29 +3,29 @@
   "diagram_id": "airline__0017",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00239,
+  "runtime_sec": 0.00191,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_flight_aircraft:end0",
+      "target": "rel:flight_aircraft:end0",
       "confidence": 0.548,
       "evidence": "24 of 500 flight entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_flight_aircraft",
+        "relationship": "flight_aircraft",
         "end": 0,
         "value": 0
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_flight_origin",
+      "target": "rel:flight_origin",
       "confidence": 1.0,
       "evidence": "only 0% of flight.origin values are keys of aircraft; 100% are keys of airport",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_flight_origin",
+        "relationship": "flight_origin",
         "end": 1,
         "entity": "airport",
         "ref": [
@@ -35,12 +35,12 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_pilot_base_airport",
+      "target": "rel:pilot_base_airport",
       "confidence": 1.0,
-      "evidence": "pilot holds the foreign key (each row references one airport), but airport ('MCI',) is referenced 8 times; the 1 and N sides are swapped",
+      "evidence": "pilot holds the foreign key (each row references one airport), but airport MCI is referenced 8 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_pilot_base_airport"
+        "relationship": "pilot_base_airport"
       }
     }
   ]

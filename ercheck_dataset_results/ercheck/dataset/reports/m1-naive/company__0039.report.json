@@ -1,0 +1,20 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0039",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00146,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:dependent_emp_id",
+      "confidence": 1.0,
+      "evidence": "dependent holds the foreign key (each row references one employee), but employee 100 is referenced 3 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "dependent_emp_id"
+      }
+    }
+  ]
+}

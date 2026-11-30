@@ -1,0 +1,53 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0013",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.03265,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Invoice",
+      "confidence": 1.0,
+      "evidence": "key (BillingCity) has 359 duplicate and 0 null values in 412 rows; (InvoiceId) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Invoice",
+        "columns": [
+          "InvoiceId"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:Invoice_CustomerId",
+      "confidence": 0.5763,
+      "evidence": "only 42% of Invoice.CustomerId values are keys of Genre; 100% are keys of Customer",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Invoice_CustomerId",
+        "end": 1,
+        "entity": "Customer",
+        "ref": [
+          "CustomerId"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:InvoiceLine_TrackId",
+      "confidence": 0.9929,
+      "evidence": "only 1% of InvoiceLine.TrackId values are keys of Playlist; 100% are keys of Track",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "InvoiceLine_TrackId",
+        "end": 1,
+        "entity": "Track",
+        "ref": [
+          "TrackId"
+        ]
+      }
+    }
+  ]
+}

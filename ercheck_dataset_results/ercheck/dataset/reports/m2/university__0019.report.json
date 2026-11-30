@@ -3,17 +3,17 @@
   "diagram_id": "university__0019",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00975,
+  "runtime_sec": 0.01023,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_enrollment:end1",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "target": "rel:enrollment:end1",
+      "confidence": 0.9877,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_min",
-        "relationship": "R_enrollment",
+        "relationship": "enrollment",
         "end": 1,
         "value": 0
       }
@@ -21,12 +21,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:course(dept_id)->department",
-      "confidence": 1.0,
+      "confidence": 0.997,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_course_dept_id",
+          "id": "course_dept_id",
           "name": "course_dept_id",
           "kind": "foreign_key",
           "identifying": false,

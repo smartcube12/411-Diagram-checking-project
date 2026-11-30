@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "airline__0027",
   "source": "airline",
-  "clean_diagram": "../clean/airline.diagram.json",
+  "clean_diagram": "../clean/airline.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:flight(aircraft)->aircraft",
       "original": {
         "relationship": {
-          "id": "R_flight_aircraft",
+          "id": "flight_aircraft",
           "name": "flight_aircraft",
           "kind": "foreign_key",
           "identifying": false,
@@ -48,7 +48,7 @@
       "target": "link:flight(dest)->airport",
       "original": {
         "relationship": {
-          "id": "R_flight_dest",
+          "id": "flight_dest",
           "name": "flight_dest",
           "kind": "foreign_key",
           "identifying": false,

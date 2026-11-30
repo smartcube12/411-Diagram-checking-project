@@ -2,49 +2,6 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0016",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
-  "errors": [
-    {
-      "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoiceline_trackid",
-      "original": {
-        "entity": "Track",
-        "ref": [
-          "TrackId"
-        ]
-      },
-      "mutated": {
-        "entity": "Customer",
-        "ref": [
-          "CustomerId"
-        ]
-      }
-    },
-    {
-      "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_track_mediatypeid:end1",
-      "original": {
-        "max": "N"
-      },
-      "mutated": {
-        "max": "1"
-      }
-    },
-    {
-      "type": "WRONG_REFERENCE",
-      "target": "rel:R_track_albumid",
-      "original": {
-        "entity": "Album",
-        "ref": [
-          "AlbumId"
-        ]
-      },
-      "mutated": {
-        "entity": "Customer",
-        "ref": [
-          "CustomerId"
-        ]
-      }
-    }
-  ]
+  "clean_diagram": "../clean/chinook.puml",
+  "errors": []
 }

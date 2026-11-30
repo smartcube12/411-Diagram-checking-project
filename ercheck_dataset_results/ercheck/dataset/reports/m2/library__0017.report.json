@@ -3,14 +3,23 @@
   "diagram_id": "library__0017",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00871,
+  "runtime_sec": 0.01151,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_loan_isbn",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:loan_isbn",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "loan_isbn",
+        "end": 1,
+        "entity": "book",
+        "ref": [
+          "isbn"
+        ]
+      }
     }
   ]
 }

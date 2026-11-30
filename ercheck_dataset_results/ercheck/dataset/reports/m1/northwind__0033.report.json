@@ -3,29 +3,29 @@
   "diagram_id": "northwind__0033",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.81255,
+  "runtime_sec": 0.9416,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employeeterritories:end0",
+      "target": "rel:EmployeeTerritories:end0",
       "confidence": 0.5755,
       "evidence": "4 of 53 Territories entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_employeeterritories",
+        "relationship": "EmployeeTerritories",
         "end": 0,
         "value": 0
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_products_supplierid",
+      "target": "rel:Products_SupplierID",
       "confidence": 0.8966,
       "evidence": "only 10% of Products.SupplierID values are keys of Shippers; 100% are keys of Suppliers",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_products_supplierid",
+        "relationship": "Products_SupplierID",
         "end": 1,
         "entity": "Suppliers",
         "ref": [

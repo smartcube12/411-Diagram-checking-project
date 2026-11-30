@@ -3,23 +3,30 @@
   "diagram_id": "northwind__0022",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00894,
+  "runtime_sec": 0.0179,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:Employees",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Employees",
+        "columns": [
+          "EmployeeID"
+        ]
+      }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_employeeterritories:end1",
-      "confidence": 1.0,
+      "target": "rel:EmployeeTerritories:end1",
+      "confidence": 0.9999,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_employeeterritories",
+        "relationship": "EmployeeTerritories",
         "end": 1,
         "value": "N"
       }

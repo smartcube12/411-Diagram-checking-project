@@ -3,24 +3,33 @@
   "diagram_id": "library__0013",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00893,
+  "runtime_sec": 0.01154,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_loan_isbn",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:loan_isbn",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "loan_isbn",
+        "end": 1,
+        "entity": "book",
+        "ref": [
+          "isbn"
+        ]
+      }
     },
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:book(publisher_id)->publisher",
-      "confidence": 1.0,
+      "confidence": 0.9989,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_book_publisher_id",
+          "id": "book_publisher_id",
           "name": "book_publisher_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -56,12 +65,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:member_card(member_id)->member",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "confidence": 0.992,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_member_card_member_id",
+          "id": "member_card_member_id",
           "name": "member_card_member_id",
           "kind": "foreign_key",
           "identifying": false,

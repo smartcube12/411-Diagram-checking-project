@@ -1,0 +1,51 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0025",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00215,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:flight(aircraft)->aircraft",
+      "confidence": 0.9,
+      "evidence": "100% of flight.aircraft values are keys of aircraft.tail_no (name match 0.8) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "flight_aircraft",
+          "name": "flight_aircraft",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "flight",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "flight",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "flight_id"
+              ],
+              "ref": [
+                "flight_id"
+              ]
+            },
+            {
+              "entity": "aircraft",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "aircraft"
+              ],
+              "ref": [
+                "tail_no"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

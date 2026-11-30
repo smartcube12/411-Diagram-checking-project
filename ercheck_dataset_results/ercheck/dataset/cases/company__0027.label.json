@@ -2,27 +2,50 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0027",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
-      "type": "WRONG_REFERENCE",
-      "target": "rel:R_dependent_emp_id",
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:employee(manager_id)->employee",
       "original": {
-        "entity": "employee",
-        "ref": [
-          "emp_id"
-        ]
+        "relationship": {
+          "id": "employee_manager_id",
+          "name": "employee_manager_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "employee",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "employee",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "emp_id"
+              ],
+              "ref": [
+                "emp_id"
+              ]
+            },
+            {
+              "entity": "employee",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "manager_id"
+              ],
+              "ref": [
+                "emp_id"
+              ]
+            }
+          ]
+        }
       },
-      "mutated": {
-        "entity": "department",
-        "ref": [
-          "dept_no"
-        ]
-      }
+      "mutated": null
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_laptop_emp_id:end1",
+      "target": "rel:laptop_emp_id:end1",
       "original": {
         "min": 0
       },
@@ -31,18 +54,43 @@
       }
     },
     {
-      "type": "INVALID_PRIMARY_KEY",
-      "target": "entity:department",
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:employee(dept_no)->department",
       "original": {
-        "primary_key": [
-          "dept_no"
-        ]
+        "relationship": {
+          "id": "employee_dept_no",
+          "name": "employee_dept_no",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "employee",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "employee",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "emp_id"
+              ],
+              "ref": [
+                "emp_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "dept_no"
+              ],
+              "ref": [
+                "dept_no"
+              ]
+            }
+          ]
+        }
       },
-      "mutated": {
-        "primary_key": [
-          "floor"
-        ]
-      }
+      "mutated": null
     }
   ]
 }

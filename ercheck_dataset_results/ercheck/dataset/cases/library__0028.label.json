@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "library__0028",
   "source": "library",
-  "clean_diagram": "../clean/library.diagram.json",
+  "clean_diagram": "../clean/library.puml",
   "errors": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_book_author:end0",
+      "target": "rel:book_author:end0",
       "original": {
         "max": "N"
       },
@@ -16,7 +16,7 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_member_card_member_id",
+      "target": "rel:member_card_member_id",
       "original": {
         "entity": "member",
         "ref": [

@@ -2,6 +2,6 @@
   "format": "ercheck-label/1",
   "diagram_id": "university__0002",
   "source": "university",
-  "clean_diagram": "../clean/university.diagram.json",
+  "clean_diagram": "../clean/university.puml",
   "errors": []
 }

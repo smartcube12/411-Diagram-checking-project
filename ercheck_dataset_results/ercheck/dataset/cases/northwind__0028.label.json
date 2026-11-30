@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "northwind__0028",
   "source": "northwind",
-  "clean_diagram": "../clean/northwind.diagram.json",
+  "clean_diagram": "../clean/northwind.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:Employees(ReportsTo)->Employees",
       "original": {
         "relationship": {
-          "id": "R_employees_reportsto",
+          "id": "Employees_ReportsTo",
           "name": "Employees_ReportsTo",
           "kind": "foreign_key",
           "identifying": false,
@@ -48,7 +48,7 @@
       "target": "link:Products(SupplierID)->Suppliers",
       "original": {
         "relationship": {
-          "id": "R_products_supplierid",
+          "id": "Products_SupplierID",
           "name": "Products_SupplierID",
           "kind": "foreign_key",
           "identifying": false,

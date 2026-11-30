@@ -1,0 +1,66 @@
+@startchen
+' ercheck: data=../dbs/hospital.sqlite
+' ercheck: source=hospital
+entity admission {
+  adm_id <<key>>
+  admitted
+}
+entity appointment {
+  appt_id <<key>>
+  room_no
+  slot
+}
+entity bed <<weak>> {
+  bed_key <<key>> {
+    ward_id
+    bed_no
+  }
+  kind
+}
+entity doctor {
+  doc_id <<key>>
+  name
+}
+entity patient {
+  pat_id <<key>>
+  name
+  age
+}
+entity specialty {
+  specialty_id <<key>>
+  title
+}
+entity ward {
+  ward_id <<key>>
+  wname
+  floor
+}
+relationship admission_ward_id_bed_no {
+}
+relationship admission_pat_id {
+}
+relationship appointment_doc_id {
+}
+relationship appointment_pat_id {
+}
+relationship bed_ward_id <<identifying>> {
+}
+relationship doctor_specialty_id {
+}
+relationship patient_primary_doc {
+}
+admission_ward_id_bed_no -(0,1)- admission
+admission_ward_id_bed_no =(1,N)= bed
+admission_pat_id =(1,1)= admission
+admission_pat_id =(1,N)= patient
+appointment_doc_id =(1,1)= appointment
+appointment_doc_id =(1,N)= doctor
+appointment_pat_id =(1,1)= appointment
+appointment_pat_id -(0,N)- patient
+bed_ward_id =(1,1)= bed
+bed_ward_id =(1,N)= ward
+doctor_specialty_id =(1,1)= doctor
+doctor_specialty_id =(1,N)= specialty
+patient_primary_doc -(0,1)- patient
+patient_primary_doc =(1,N)= doctor
+@endchen

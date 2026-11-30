@@ -3,29 +3,29 @@
   "diagram_id": "university__0011",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00121,
+  "runtime_sec": 0.00147,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_course_dept_id:end1",
+      "target": "rel:course_dept_id:end1",
       "confidence": 1.0,
-      "evidence": "8 department entities take part more than once (e.g. ('5',) in 10 instances) but max is 1",
+      "evidence": "8 department entities take part more than once (e.g. 5 in 10 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_course_dept_id",
+        "relationship": "course_dept_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_student_major_dept:end1",
+      "target": "rel:student_major_dept:end1",
       "confidence": 1.0,
-      "evidence": "8 department entities take part more than once (e.g. ('4',) in 45 instances) but max is 1",
+      "evidence": "8 department entities take part more than once (e.g. 4 in 45 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_student_major_dept",
+        "relationship": "student_major_dept",
         "end": 1,
         "value": "N"
       }
@@ -38,7 +38,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_instructor_dept_id",
+          "id": "instructor_dept_id",
           "name": "instructor_dept_id",
           "kind": "foreign_key",
           "identifying": false,

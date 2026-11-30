@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "hospital__0020",
   "source": "hospital",
-  "clean_diagram": "../clean/hospital.diagram.json",
+  "clean_diagram": "../clean/hospital.puml",
   "errors": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_appointment_pat_id",
+      "target": "rel:appointment_pat_id",
       "original": {
         "entity": "patient",
         "ref": [
@@ -22,7 +22,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_appointment_doc_id:end1",
+      "target": "rel:appointment_doc_id:end1",
       "original": {
         "max": "N"
       },

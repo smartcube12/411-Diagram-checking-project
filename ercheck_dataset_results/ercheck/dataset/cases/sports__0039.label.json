@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "sports__0039",
   "source": "sports",
-  "clean_diagram": "../clean/sports.diagram.json",
+  "clean_diagram": "../clean/sports.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:team(home_venue)->venue",
       "original": {
         "relationship": {
-          "id": "R_team_home_venue",
+          "id": "team_home_venue",
           "name": "team_home_venue",
           "kind": "foreign_key",
           "identifying": false,

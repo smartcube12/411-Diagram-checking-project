@@ -3,26 +3,35 @@
   "diagram_id": "sakila__0009",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01084,
+  "runtime_sec": 0.01905,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_payment_staff_id:end1",
-      "confidence": 1.0,
+      "target": "rel:payment_staff_id:end1",
+      "confidence": 0.9987,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_payment_staff_id",
+        "relationship": "payment_staff_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_customer_address_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:customer_address_id",
+      "confidence": 0.9995,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "customer_address_id",
+        "end": 1,
+        "entity": "address",
+        "ref": [
+          "address_id"
+        ]
+      }
     }
   ]
 }

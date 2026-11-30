@@ -3,7 +3,7 @@
   "diagram_id": "northwind__0026",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.80559,
+  "runtime_sec": 0.97284,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,24 +21,24 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employeeterritories:end0",
+      "target": "rel:EmployeeTerritories:end0",
       "confidence": 0.5755,
       "evidence": "4 of 53 Territories entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_employeeterritories",
+        "relationship": "EmployeeTerritories",
         "end": 0,
         "value": 0
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employees_reportsto:end1",
+      "target": "rel:Employees_ReportsTo:end1",
       "confidence": 1.0,
       "evidence": "7 of 9 Employees entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_employees_reportsto",
+        "relationship": "Employees_ReportsTo",
         "end": 1,
         "value": 0
       }

@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "sports__0008",
   "source": "sports",
-  "clean_diagram": "../clean/sports.diagram.json",
+  "clean_diagram": "../clean/sports.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:player(team_id)->team",
       "original": {
         "relationship": {
-          "id": "R_player_team_id",
+          "id": "player_team_id",
           "name": "player_team_id",
           "kind": "foreign_key",
           "identifying": false,

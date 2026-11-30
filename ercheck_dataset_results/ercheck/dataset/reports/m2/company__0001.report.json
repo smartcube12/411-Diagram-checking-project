@@ -3,14 +3,23 @@
   "diagram_id": "company__0001",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00878,
+  "runtime_sec": 0.01264,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_employee_manager_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:employee_manager_id",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "employee_manager_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
     }
   ]
 }

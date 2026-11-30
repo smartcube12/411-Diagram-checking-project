@@ -2,8 +2,34 @@
   "format": "ercheck-report/1",
   "diagram_id": "chinook__0018",
   "method": "M2-ml",
-  "valid": true,
-  "runtime_sec": 0.00899,
+  "valid": false,
+  "runtime_sec": 0.01511,
   "cost_usd": 0.0,
-  "findings": []
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Playlist",
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Playlist",
+        "columns": [
+          "PlaylistId"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:PlaylistTrack:end1",
+      "confidence": 0.9878,
+      "evidence": "model probability 0.99",
+      "fix": {
+        "op": "set_max",
+        "relationship": "PlaylistTrack",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
 }

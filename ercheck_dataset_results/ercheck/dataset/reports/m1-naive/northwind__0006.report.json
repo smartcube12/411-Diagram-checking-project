@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0006",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 1.02351,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Orders",
+      "confidence": 1.0,
+      "evidence": "key (ShipAddress) has 16193 duplicate and 0 null values in 16282 rows; (OrderID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Orders",
+        "columns": [
+          "OrderID"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:Orders_CustomerID:end1",
+      "confidence": 1.0,
+      "evidence": "93 Customers entities take part more than once (e.g. FRANS in 84 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "Orders_CustomerID",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "library__0022",
   "source": "library",
-  "clean_diagram": "../clean/library.diagram.json",
+  "clean_diagram": "../clean/library.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:loan(isbn)->book",
       "original": {
         "relationship": {
-          "id": "R_loan_isbn",
+          "id": "loan_isbn",
           "name": "loan_isbn",
           "kind": "foreign_key",
           "identifying": false,

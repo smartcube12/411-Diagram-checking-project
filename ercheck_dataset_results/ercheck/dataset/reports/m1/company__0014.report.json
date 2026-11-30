@@ -3,17 +3,17 @@
   "diagram_id": "company__0014",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00139,
+  "runtime_sec": 0.0019,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employee_manager_id:end0",
+      "target": "rel:employee_manager_id:end0",
       "confidence": 0.55,
       "evidence": "9 of 180 employee entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_employee_manager_id",
+        "relationship": "employee_manager_id",
         "end": 0,
         "value": 0
       }

@@ -3,38 +3,47 @@
   "diagram_id": "company__0015",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00943,
+  "runtime_sec": 0.01308,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employee_manager_id:end1",
-      "confidence": 1.0,
+      "target": "rel:employee_manager_id:end1",
+      "confidence": 0.9976,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_employee_manager_id",
+        "relationship": "employee_manager_id",
         "end": 1,
         "value": 0
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_laptop_emp_id:end1",
-      "confidence": 1.0,
+      "target": "rel:laptop_emp_id:end1",
+      "confidence": 0.9997,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_laptop_emp_id",
+        "relationship": "laptop_emp_id",
         "end": 1,
         "value": 0
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_dependent_emp_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:dependent_emp_id",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "dependent_emp_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
     }
   ]
 }

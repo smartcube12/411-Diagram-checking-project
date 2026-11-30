@@ -3,14 +3,35 @@
   "diagram_id": "northwind__0030",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00892,
+  "runtime_sec": 0.01354,
   "cost_usd": 0.0,
   "findings": [
     {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:Products_CategoryID:end1",
+      "confidence": 0.9042,
+      "evidence": "model probability 0.90",
+      "fix": {
+        "op": "set_min",
+        "relationship": "Products_CategoryID",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_products_categoryid",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:Products_CategoryID",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Products_CategoryID",
+        "end": 1,
+        "entity": "Categories",
+        "ref": [
+          "CategoryID"
+        ]
+      }
     }
   ]
 }

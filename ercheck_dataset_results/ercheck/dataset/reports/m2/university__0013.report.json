@@ -3,18 +3,18 @@
   "diagram_id": "university__0013",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00965,
+  "runtime_sec": 0.01102,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:course(dept_id)->department",
-      "confidence": 1.0,
+      "confidence": 0.997,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_course_dept_id",
+          "id": "course_dept_id",
           "name": "course_dept_id",
           "kind": "foreign_key",
           "identifying": false,

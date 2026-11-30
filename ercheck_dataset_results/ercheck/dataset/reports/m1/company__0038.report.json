@@ -2,8 +2,50 @@
   "format": "ercheck-report/1",
   "diagram_id": "company__0038",
   "method": "M1-rules",
-  "valid": true,
-  "runtime_sec": 0.00135,
+  "valid": false,
+  "runtime_sec": 0.00168,
   "cost_usd": 0.0,
-  "findings": []
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:dependent",
+      "confidence": 1.0,
+      "evidence": "key (dep_name) has 157 duplicate and 0 null values in 179 rows; (emp_id, dep_name) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "dependent",
+        "columns": [
+          "emp_id",
+          "dep_name"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:employee_manager_id",
+      "confidence": 0.8393,
+      "evidence": "only 16% of employee.manager_id values are keys of department; 100% are keys of employee",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "employee_manager_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:works_on:end1",
+      "confidence": 0.7111,
+      "evidence": "38 of 180 employee entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "works_on",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
 }

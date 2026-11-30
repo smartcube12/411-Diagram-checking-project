@@ -1,0 +1,23 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sports__0005",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00201,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:venue",
+      "confidence": 0.5714,
+      "evidence": "key (capacity) has 1 duplicate and 0 null values in 14 rows; (venue_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "venue",
+        "columns": [
+          "venue_id"
+        ]
+      }
+    }
+  ]
+}

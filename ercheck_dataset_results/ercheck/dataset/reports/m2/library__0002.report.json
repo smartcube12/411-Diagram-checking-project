@@ -3,18 +3,18 @@
   "diagram_id": "library__0002",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00863,
+  "runtime_sec": 0.01857,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:book(publisher_id)->publisher",
-      "confidence": 1.0,
+      "confidence": 0.9989,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_book_publisher_id",
+          "id": "book_publisher_id",
           "name": "book_publisher_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -50,12 +50,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:loan(member_id)->member",
-      "confidence": 1.0,
+      "confidence": 0.9986,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_loan_member_id",
+          "id": "loan_member_id",
           "name": "loan_member_id",
           "kind": "foreign_key",
           "identifying": false,

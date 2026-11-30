@@ -3,17 +3,17 @@
   "diagram_id": "airline__0004",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.0096,
+  "runtime_sec": 0.01205,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_flight_aircraft:end0",
-      "confidence": 1.0,
+      "target": "rel:flight_aircraft:end0",
+      "confidence": 0.9993,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_flight_aircraft",
+        "relationship": "flight_aircraft",
         "end": 0,
         "value": 0
       }

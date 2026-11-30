@@ -3,33 +3,40 @@
   "diagram_id": "sakila__0027",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01032,
+  "runtime_sec": 0.01246,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:customer",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
-    },
-    {
-      "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_city_country_id",
-      "confidence": 1.0,
+      "confidence": 0.9991,
       "evidence": "model probability 1.00",
       "fix": {
-        "op": "swap_cardinality",
-        "relationship": "R_city_country_id"
+        "op": "set_primary_key",
+        "entity": "customer",
+        "columns": [
+          "customer_id"
+        ]
       }
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_film_language_id",
-      "confidence": 1.0,
+      "target": "rel:city_country_id",
+      "confidence": 0.9996,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_film_language_id"
+        "relationship": "city_country_id"
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:film_language_id",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "film_language_id"
       }
     }
   ]

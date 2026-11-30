@@ -3,7 +3,7 @@
   "diagram_id": "library__0037",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00304,
+  "runtime_sec": 0.00253,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_loan_member_id:end1",
+      "target": "rel:loan_member_id:end1",
       "confidence": 1.0,
-      "evidence": "146 member entities take part more than once (e.g. ('110',) in 13 instances) but max is 1",
+      "evidence": "146 member entities take part more than once (e.g. 110 in 13 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_loan_member_id",
+        "relationship": "loan_member_id",
         "end": 1,
         "value": "N"
       }

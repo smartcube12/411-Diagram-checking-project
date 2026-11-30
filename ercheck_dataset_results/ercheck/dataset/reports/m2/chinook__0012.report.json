@@ -3,38 +3,47 @@
   "diagram_id": "chinook__0012",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00892,
+  "runtime_sec": 0.01588,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_album_artistid:end1",
-      "confidence": 1.0,
+      "target": "rel:Album_ArtistId:end1",
+      "confidence": 0.9973,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_album_artistid",
+        "relationship": "Album_ArtistId",
         "end": 1,
         "value": 0
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_employee_reportsto:end1",
-      "confidence": 1.0,
+      "target": "rel:Employee_ReportsTo:end1",
+      "confidence": 0.9985,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_employee_reportsto",
+        "relationship": "Employee_ReportsTo",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_track_genreid",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:Track_GenreId",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Track_GenreId",
+        "end": 1,
+        "entity": "Genre",
+        "ref": [
+          "GenreId"
+        ]
+      }
     }
   ]
 }

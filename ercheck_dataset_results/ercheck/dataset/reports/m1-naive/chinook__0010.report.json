@@ -1,0 +1,63 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0010",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.02729,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:Customer_SupportRepId:end1",
+      "confidence": 1.0,
+      "evidence": "5 of 8 Employee entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "Customer_SupportRepId",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Invoice(CustomerId)->Customer",
+      "confidence": 1.0,
+      "evidence": "100% of Invoice.CustomerId values are keys of Customer.CustomerId (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "Invoice_CustomerId",
+          "name": "Invoice_CustomerId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Invoice",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Invoice",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "InvoiceId"
+              ],
+              "ref": [
+                "InvoiceId"
+              ]
+            },
+            {
+              "entity": "Customer",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "CustomerId"
+              ],
+              "ref": [
+                "CustomerId"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "diagram_id": "library__0003",
   "method": "M2-ml",
   "valid": true,
-  "runtime_sec": 0.00855,
+  "runtime_sec": 0.01525,
   "cost_usd": 0.0,
   "findings": []
 }

@@ -3,7 +3,7 @@
   "diagram_id": "sakila__0008",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.22507,
+  "runtime_sec": 0.28727,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_inventory_film_id",
+      "target": "rel:inventory_film_id",
       "confidence": 1.0,
-      "evidence": "inventory holds the foreign key (each row references one film), but film ('412',) is referenced 8 times; the 1 and N sides are swapped",
+      "evidence": "inventory holds the foreign key (each row references one film), but film 1 is referenced 8 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_inventory_film_id"
+        "relationship": "inventory_film_id"
       }
     },
     {
@@ -37,7 +37,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_city_country_id",
+          "id": "city_country_id",
           "name": "city_country_id",
           "kind": "foreign_key",
           "identifying": false,

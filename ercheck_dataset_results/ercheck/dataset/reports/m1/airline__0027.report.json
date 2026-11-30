@@ -3,7 +3,7 @@
   "diagram_id": "airline__0027",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00179,
+  "runtime_sec": 0.00196,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -27,7 +27,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_flight_aircraft",
+          "id": "flight_aircraft",
           "name": "flight_aircraft",
           "kind": "foreign_key",
           "identifying": false,

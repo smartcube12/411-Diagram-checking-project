@@ -3,14 +3,35 @@
   "diagram_id": "airline__0016",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.0094,
+  "runtime_sec": 0.01205,
   "cost_usd": 0.0,
   "findings": [
     {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:pilot_base_airport:end1",
+      "confidence": 0.6028,
+      "evidence": "model probability 0.60",
+      "fix": {
+        "op": "set_min",
+        "relationship": "pilot_base_airport",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_pilot_base_airport",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:pilot_base_airport",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "pilot_base_airport",
+        "end": 1,
+        "entity": "airport",
+        "ref": [
+          "code"
+        ]
+      }
     }
   ]
 }

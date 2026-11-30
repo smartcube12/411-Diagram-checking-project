@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "sports__0012",
   "source": "sports",
-  "clean_diagram": "../clean/sports.diagram.json",
+  "clean_diagram": "../clean/sports.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",
@@ -23,7 +23,7 @@
       "target": "link:game(away_team)->team",
       "original": {
         "relationship": {
-          "id": "R_game_away_team",
+          "id": "game_away_team",
           "name": "game_away_team",
           "kind": "foreign_key",
           "identifying": false,

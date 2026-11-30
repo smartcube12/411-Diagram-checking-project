@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0025",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.3732,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:rental",
+      "confidence": 1.0,
+      "evidence": "key (last_update) has 15813 duplicate and 0 null values in 16044 rows; (rental_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "rental",
+        "columns": [
+          "rental_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:customer_store_id:end1",
+      "confidence": 1.0,
+      "evidence": "2 store entities take part more than once (e.g. 1 in 326 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "customer_store_id",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

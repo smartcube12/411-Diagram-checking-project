@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "university__0012",
   "source": "university",
-  "clean_diagram": "../clean/university.diagram.json",
+  "clean_diagram": "../clean/university.puml",
   "errors": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_enrollment:end1",
+      "target": "rel:enrollment:end1",
       "original": {
         "min": 0
       },

@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "airline__0011",
   "source": "airline",
-  "clean_diagram": "../clean/airline.diagram.json",
+  "clean_diagram": "../clean/airline.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",
@@ -20,7 +20,7 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_flight_aircraft:end0",
+      "target": "rel:flight_aircraft:end0",
       "original": {
         "min": 0
       },
@@ -30,7 +30,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_pilot_base_airport:end1",
+      "target": "rel:pilot_base_airport:end1",
       "original": {
         "max": "N"
       },

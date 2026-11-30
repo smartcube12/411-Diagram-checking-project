@@ -1,0 +1,25 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0000",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.01336,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:appointment_pat_id",
+      "confidence": 0.9861,
+      "evidence": "only 1% of appointment.pat_id values are keys of specialty; 100% are keys of patient",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "appointment_pat_id",
+        "end": 1,
+        "entity": "patient",
+        "ref": [
+          "pat_id"
+        ]
+      }
+    }
+  ]
+}

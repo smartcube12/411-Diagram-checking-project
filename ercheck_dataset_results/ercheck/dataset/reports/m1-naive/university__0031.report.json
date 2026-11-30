@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0031",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00176,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:prereq:end0",
+      "confidence": 0.6333,
+      "evidence": "8 course entities take part more than once (e.g. C140 in 4 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "prereq",
+        "end": 0,
+        "value": "N"
+      }
+    }
+  ]
+}

@@ -3,29 +3,29 @@
   "diagram_id": "university__0011",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00957,
+  "runtime_sec": 0.01115,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_course_dept_id:end1",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "target": "rel:course_dept_id:end1",
+      "confidence": 0.9931,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_max",
-        "relationship": "R_course_dept_id",
+        "relationship": "course_dept_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_student_major_dept:end1",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "target": "rel:student_major_dept:end1",
+      "confidence": 0.9942,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_max",
-        "relationship": "R_student_major_dept",
+        "relationship": "student_major_dept",
         "end": 1,
         "value": "N"
       }
@@ -33,12 +33,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:instructor(dept_id)->department",
-      "confidence": 0.9999,
-      "evidence": "model probability 1.00",
+      "confidence": 0.9801,
+      "evidence": "model probability 0.98",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_instructor_dept_id",
+          "id": "instructor_dept_id",
           "name": "instructor_dept_id",
           "kind": "foreign_key",
           "identifying": false,

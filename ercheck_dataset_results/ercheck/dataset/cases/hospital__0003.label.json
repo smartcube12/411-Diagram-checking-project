@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "hospital__0003",
   "source": "hospital",
-  "clean_diagram": "../clean/hospital.diagram.json",
+  "clean_diagram": "../clean/hospital.puml",
   "errors": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_appointment_doc_id:end1",
+      "target": "rel:appointment_doc_id:end1",
       "original": {
         "max": "N"
       },

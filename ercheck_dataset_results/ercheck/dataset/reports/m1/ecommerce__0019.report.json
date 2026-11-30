@@ -3,17 +3,17 @@
   "diagram_id": "ecommerce__0019",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00918,
+  "runtime_sec": 0.01051,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_address_customer_id:end1",
+      "target": "rel:address_customer_id:end1",
       "confidence": 0.828,
-      "evidence": "82 customer entities take part more than once (e.g. ('83',) in 2 instances) but max is 1",
+      "evidence": "82 customer entities take part more than once (e.g. 106 in 2 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_address_customer_id",
+        "relationship": "address_customer_id",
         "end": 1,
         "value": "N"
       }

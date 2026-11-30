@@ -3,17 +3,17 @@
   "diagram_id": "company__0000",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.0097,
+  "runtime_sec": 0.0141,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_dependent_emp_id:end1",
-      "confidence": 1.0,
+      "target": "rel:dependent_emp_id:end1",
+      "confidence": 0.9983,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_dependent_emp_id",
+        "relationship": "dependent_emp_id",
         "end": 1,
         "value": "N"
       }

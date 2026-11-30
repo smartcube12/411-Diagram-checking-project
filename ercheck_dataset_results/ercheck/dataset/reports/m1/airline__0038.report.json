@@ -3,17 +3,17 @@
   "diagram_id": "airline__0038",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00168,
+  "runtime_sec": 0.00169,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_pilot_base_airport:end1",
+      "target": "rel:pilot_base_airport:end1",
       "confidence": 1.0,
-      "evidence": "12 airport entities take part more than once (e.g. ('MCI',) in 8 instances) but max is 1",
+      "evidence": "12 airport entities take part more than once (e.g. MCI in 8 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_pilot_base_airport",
+        "relationship": "pilot_base_airport",
         "end": 1,
         "value": "N"
       }

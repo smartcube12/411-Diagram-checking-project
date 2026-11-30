@@ -3,17 +3,17 @@
   "diagram_id": "airline__0037",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00185,
+  "runtime_sec": 0.00234,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_flight_dest",
+      "target": "rel:flight_dest",
       "confidence": 1.0,
       "evidence": "only 0% of flight.dest values are keys of aircraft; 100% are keys of airport",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_flight_dest",
+        "relationship": "flight_dest",
         "end": 1,
         "entity": "airport",
         "ref": [

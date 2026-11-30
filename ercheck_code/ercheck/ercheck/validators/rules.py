@@ -1,36 +1,31 @@
-"""M1: rule-based, data-aware validator.
+"""M1: rule-based checker.
 
-It profiles the example data and compares what it sees with what the diagram
-declares:
+Compares what the diagram declares with what the data shows: the most
+instances one entity is in (max), entities that take no part (min), whether
+FK values are keys of the linked entity, whether the declared key is unique,
+and unmapped columns that look like foreign keys. Every finding comes with
+evidence and a suggested fix.
 
-  WRONG_REFERENCE           via values are mostly not keys of the declared entity
-  CARDINALITY_REVERSED      FK side declared N and referenced side declared 1,
-                            while the data shows the opposite
-  CARDINALITY_TOO_STRICT    an end declared max 1 has entities in several instances
-  PARTICIPATION_TOO_STRICT  an end declared min 1 has entities in no instance
-  INVALID_PRIMARY_KEY       declared key has duplicates or nulls
-  MISSING_RELATIONSHIP      an unmapped column whose values are all keys of another
-                            entity AND whose name points to it (inclusion
-                            dependency + name similarity)
-
-Each finding carries the evidence and a suggested fix.
-Known weaknesses (useful for the comparison with M2/M3): it cannot use meaning,
-so FK columns with unrelated names (e.g. "ReportsTo" -> Employee) are missed,
-and with small data samples true relationships look broken.
+If only a sample of each table is available, the reference and participation
+checks use one-sided binomial tests against the sampling rate f instead of
+fixed thresholds (see _ref_broken and _participation_violated). With the full
+data f = 1 and they reduce to the plain rules. NaiveRuleValidator keeps the
+fixed thresholds for comparison.
 """
 from __future__ import annotations
 
 import re
 
+from scipy.stats import binom
+
 from ..data import DataSource, rel_stats
 from ..inject import affinity, col_type
-from ..model import (finding, rel_id, target_end, target_entity, target_link, target_rel)
+from ..model import finding, rel_id, target_end, target_entity, target_link, target_rel
 from .base import Validator
 
 
 def _core(s: str) -> str:
-    s = re.sub(r"[^a-z0-9]", "", s.lower())
-    return s
+    return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
 def _singular(s: str) -> str:
@@ -51,6 +46,13 @@ def _lcs(a: str, b: str) -> int:
                 best = max(best, cur[j])
         prev = cur
     return best
+
+
+def _fmt(v) -> str:
+    """Format a key tuple for messages: ('7',) -> 7, ('3', '7') -> (3, 7)."""
+    if isinstance(v, tuple):
+        return str(v[0]) if len(v) == 1 else "(" + ", ".join(map(str, v)) + ")"
+    return str(v)
 
 
 def name_score(col: str, key: str, ent: str) -> float:
@@ -86,14 +88,16 @@ class RuleValidator(Validator):
     name = "M1-rules"
 
     def __init__(self, containment: float = 0.9, ind_containment: float = 0.95,
-                 name_threshold: float = 0.5, min_distinct: int = 2, **kw):
+                 name_threshold: float = 0.5, min_distinct: int = 2,
+                 sample_aware: bool = True, alpha: float = 0.001, **kw):
         super().__init__(**kw)
+        self.sample_aware = sample_aware
+        self.alpha = alpha
         self.containment = containment
         self.ind_containment = ind_containment
         self.name_threshold = name_threshold
         self.min_distinct = min_distinct
 
-    # ------------------------------------------------------------ main
     def check(self, d: dict, ds: DataSource) -> list[dict]:
         out = self._check_keys(d, ds)
         # an entity whose declared key is invalid is referenced through its repaired key
@@ -108,14 +112,45 @@ class RuleValidator(Validator):
         out += self._find_missing(d, ds, keys)
         return out
 
-    # ---------------------------------------------------- relationships
+    def _frac(self, ds, table):
+        return ds.fraction(table) if self.sample_aware else 1.0
+
+    def _ref_broken(self, ds, table, n_hit, n_vals):
+        """Are the values (much) less often keys of `table` than sampling explains?"""
+        if n_vals == 0:
+            return False
+        f = self._frac(ds, table)
+        if f >= 0.999:
+            return n_hit / n_vals < self.containment
+        return n_vals >= 5 and binom.cdf(n_hit, n_vals, self.containment * f) < self.alpha
+
+    def _ref_ok(self, ds, table, n_hit, n_vals, thr):
+        """Do the values look like keys of `table` (allowing for sampling)?"""
+        if n_vals == 0:
+            return False
+        f = self._frac(ds, table)
+        if f >= 0.999:
+            return n_hit / n_vals >= thr
+        return n_hit / n_vals >= 0.5 * f and binom.cdf(n_hit, n_vals, thr * f) >= self.alpha
+
+    def _participation_violated(self, ds, r, i, s):
+        if s["n_missing"] == 0:
+            return False
+        own_fk_side = r["kind"] == "foreign_key" and i == 0  # NULL foreign keys: definite
+        f = 1.0 if own_fk_side else self._frac(ds, r["table"])
+        if f >= 0.999:
+            return True
+        return binom.sf(s["n_missing"] - 1, s["n_keys"], 1 - f) < self.alpha
+
     def _check_relationship(self, d, ds, r):
         st = rel_stats(ds, d, r)
         if None in st or st[0]["instances"] == 0:
             return []
         rid = r["id"]
         for i, end in enumerate(r["ends"]):
-            if st[i]["containment"] < self.containment and not (r["kind"] == "foreign_key" and i == 0):
+            etable = next((e["table"] for e in d["entities"] if e["name"] == end["entity"]), None)
+            if (not (r["kind"] == "foreign_key" and i == 0)
+                    and self._ref_broken(ds, etable, st[i]["n_hit"], st[i]["n_vals"])):
                 fix = self._best_reference(d, ds, r, i)
                 ev = (f"only {st[i]['containment']:.0%} of {r['table']}.{'+'.join(end['via'])} "
                       f"values are keys of {end['entity']}")
@@ -133,7 +168,7 @@ class RuleValidator(Validator):
             out.append(finding(
                 "CARDINALITY_REVERSED", target_rel(rid),
                 f"{r['table']} holds the foreign key (each row references one {e1['entity']}), "
-                f"but {e1['entity']} {st[1]['worst']} is referenced {st[1]['obs_max']} times; "
+                f"but {e1['entity']} {_fmt(st[1]['worst'])} is referenced {st[1]['obs_max']} times; "
                 f"the 1 and N sides are swapped",
                 {"op": "swap_cardinality", "relationship": rid}))
         for i, end in enumerate(r["ends"]):
@@ -143,10 +178,10 @@ class RuleValidator(Validator):
                 out.append(finding(
                     "CARDINALITY_TOO_STRICT", target_end(rid, i),
                     f"{s['n_over_one']} {end['entity']} entities take part more than once "
-                    f"(e.g. {s['worst']} in {s['obs_max']} instances) but max is 1",
+                    f"(e.g. {_fmt(s['worst'])} in {s['obs_max']} instances) but max is 1",
                     {"op": "set_max", "relationship": rid, "end": i, "value": "N"},
                     min(1.0, 0.5 + s["n_over_one"] / max(1, s["n_keys"]))))
-            if end["min"] == 1 and s["n_missing"] > 0:
+            if end["min"] == 1 and self._participation_violated(ds, r, i, s):
                 out.append(finding(
                     "PARTICIPATION_TOO_STRICT", target_end(rid, i),
                     f"{s['n_missing']} of {s['n_keys']} {end['entity']} entities "
@@ -165,15 +200,16 @@ class RuleValidator(Validator):
             keys = ds.distinct(e["table"], e["primary_key"])
             if not keys or not vals:
                 continue
-            c = len(vals & keys) / len(vals)
-            # name evidence first, then fit, then the tightest key set
+            hit = len(vals & keys)
+            c = hit / len(vals)
+            # name evidence first, then fit (relative to sampling), then the tightest key set
             score = (max(name_score(v, k, e["name"]) for v, k in zip(end["via"], e["primary_key"])),
-                     c, -len(keys))
-            if c >= self.containment and (best is None or score > best[0]):
+                     c / self._frac(ds, e["table"]), -len(keys))
+            if self._ref_ok(ds, e["table"], hit, len(vals), self.containment) \
+                    and (best is None or score > best[0]):
                 best = (score, {"entity": e["name"], "ref": list(e["primary_key"]), "containment": c})
         return best[1] if best else None
 
-    # ------------------------------------------------------------ keys
     def _check_keys(self, d, ds):
         out = []
         for e in d["entities"]:
@@ -245,7 +281,6 @@ class RuleValidator(Validator):
                 return ext
         return [singles[0]] if singles else None
 
-    # ---------------------------------------------- missing relationships
     def _find_missing(self, d, ds, keys):
         mapped = set()
         for r in d["relationships"]:
@@ -275,10 +310,11 @@ class RuleValidator(Validator):
                     if s < self.name_threshold:
                         continue
                     pkeys = ds.distinct(p["table"], [k])
-                    cont = len(vals & pkeys) / len(vals)
-                    if cont < self.ind_containment:
+                    hit = len(vals & pkeys)
+                    cont = hit / len(vals)
+                    if not self._ref_ok(ds, p["table"], hit, len(vals), self.ind_containment):
                         continue
-                    score = (s, cont, -len(pkeys))
+                    score = (s, cont / self._frac(ds, p["table"]), -len(pkeys))
                     if best is None or score > best[0]:
                         best = (score, p, k, cont)
                 if best:
@@ -303,3 +339,11 @@ class RuleValidator(Validator):
             f"{cont:.0%} of {c_ent['table']}.{col} values are keys of {p['name']}.{k} "
             f"(name match {s:.1f}) but no relationship is drawn",
             {"op": "add_relationship", "relationship": rel}, round(0.5 * cont + 0.5 * s, 3))
+
+
+class NaiveRuleValidator(RuleValidator):
+    """M1 with fixed thresholds (no sampling correction), for comparison."""
+    name = "M1-naive"
+
+    def __init__(self, **kw):
+        super().__init__(sample_aware=False, **kw)

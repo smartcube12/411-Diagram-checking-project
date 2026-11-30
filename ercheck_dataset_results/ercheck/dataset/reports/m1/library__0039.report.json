@@ -3,29 +3,29 @@
   "diagram_id": "library__0039",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00272,
+  "runtime_sec": 0.00231,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_book_author:end1",
+      "target": "rel:book_author:end1",
       "confidence": 0.92,
-      "evidence": "84 book entities take part more than once (e.g. ('978-1026',) in 3 instances) but max is 1",
+      "evidence": "84 book entities take part more than once (e.g. 978-1000 in 3 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_book_author",
+        "relationship": "book_author",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_loan_member_id",
+      "target": "rel:loan_member_id",
       "confidence": 0.92,
       "evidence": "only 8% of loan.member_id values are keys of publisher; 100% are keys of member",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_loan_member_id",
+        "relationship": "loan_member_id",
         "end": 1,
         "entity": "member",
         "ref": [
@@ -41,7 +41,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_loan_isbn",
+          "id": "loan_isbn",
           "name": "loan_isbn",
           "kind": "foreign_key",
           "identifying": false,

@@ -3,17 +3,17 @@
   "diagram_id": "company__0029",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00141,
+  "runtime_sec": 0.00144,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_works_on:end1",
+      "target": "rel:project_dept_no:end1",
       "confidence": 1.0,
-      "evidence": "94 employee entities take part more than once (e.g. ('12',) in 3 instances) but max is 1",
+      "evidence": "9 department entities take part more than once (e.g. 5 in 8 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_works_on",
+        "relationship": "project_dept_no",
         "end": 1,
         "value": "N"
       }

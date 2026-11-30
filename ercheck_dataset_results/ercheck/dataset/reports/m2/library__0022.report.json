@@ -3,18 +3,18 @@
   "diagram_id": "library__0022",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00894,
+  "runtime_sec": 0.0102,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:loan(isbn)->book",
-      "confidence": 0.6003,
-      "evidence": "model probability 0.60",
+      "confidence": 0.9862,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_loan_isbn",
+          "id": "loan_isbn",
           "name": "loan_isbn",
           "kind": "foreign_key",
           "identifying": false,

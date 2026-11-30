@@ -3,40 +3,40 @@
   "diagram_id": "library__0024",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00891,
+  "runtime_sec": 0.01064,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_member_card_member_id:end1",
-      "confidence": 1.0,
+      "target": "rel:member_card_member_id:end1",
+      "confidence": 0.9997,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_member_card_member_id",
+        "relationship": "member_card_member_id",
         "end": 1,
         "value": 0
       }
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_loan_member_id",
-      "confidence": 1.0,
+      "target": "rel:loan_member_id",
+      "confidence": 0.9995,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_loan_member_id"
+        "relationship": "loan_member_id"
       }
     },
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:loan(isbn)->book",
-      "confidence": 0.6003,
-      "evidence": "model probability 0.60",
+      "confidence": 0.9862,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_loan_isbn",
+          "id": "loan_isbn",
           "name": "loan_isbn",
           "kind": "foreign_key",
           "identifying": false,

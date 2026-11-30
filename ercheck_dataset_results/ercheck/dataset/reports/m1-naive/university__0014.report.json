@@ -1,0 +1,45 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0014",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00244,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:student",
+      "confidence": 0.9633,
+      "evidence": "key (name) has 139 duplicate and 0 null values in 300 rows; (stud_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "student",
+        "columns": [
+          "stud_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:instructor_dept_id:end1",
+      "confidence": 1.0,
+      "evidence": "7 department entities take part more than once (e.g. 4 in 8 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "instructor_dept_id",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:student_major_dept",
+      "confidence": 1.0,
+      "evidence": "student holds the foreign key (each row references one department), but department 4 is referenced 42 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "student_major_dept"
+      }
+    }
+  ]
+}

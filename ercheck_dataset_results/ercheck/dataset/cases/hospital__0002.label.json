@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "hospital__0002",
   "source": "hospital",
-  "clean_diagram": "../clean/hospital.diagram.json",
+  "clean_diagram": "../clean/hospital.puml",
   "errors": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_admission_pat_id:end1",
+      "target": "rel:admission_pat_id:end1",
       "original": {
         "max": "N"
       },
@@ -19,7 +19,7 @@
       "target": "link:doctor(specialty_id)->specialty",
       "original": {
         "relationship": {
-          "id": "R_doctor_specialty_id",
+          "id": "doctor_specialty_id",
           "name": "doctor_specialty_id",
           "kind": "foreign_key",
           "identifying": false,

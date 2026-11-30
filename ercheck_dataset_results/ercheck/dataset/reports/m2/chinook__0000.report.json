@@ -3,7 +3,7 @@
   "diagram_id": "chinook__0000",
   "method": "M2-ml",
   "valid": true,
-  "runtime_sec": 0.01004,
+  "runtime_sec": 0.01253,
   "cost_usd": 0.0,
   "findings": []
 }

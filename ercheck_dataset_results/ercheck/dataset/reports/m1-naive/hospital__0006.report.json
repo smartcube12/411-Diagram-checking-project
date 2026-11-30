@@ -1,0 +1,78 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0006",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00379,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:admission_ward_id_bed_no:end0",
+      "confidence": 0.652,
+      "evidence": "38 of 250 admission entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "admission_ward_id_bed_no",
+        "end": 0,
+        "value": 0
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:appointment_doc_id",
+      "confidence": 0.8,
+      "evidence": "only 20% of appointment.doc_id values are keys of specialty; 100% are keys of doctor",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "appointment_doc_id",
+        "end": 1,
+        "entity": "doctor",
+        "ref": [
+          "doc_id"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:appointment(pat_id)->patient",
+      "confidence": 1.0,
+      "evidence": "100% of appointment.pat_id values are keys of patient.pat_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "appointment_pat_id",
+          "name": "appointment_pat_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "appointment",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "appointment",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "appt_id"
+              ],
+              "ref": [
+                "appt_id"
+              ]
+            },
+            {
+              "entity": "patient",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "pat_id"
+              ],
+              "ref": [
+                "pat_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

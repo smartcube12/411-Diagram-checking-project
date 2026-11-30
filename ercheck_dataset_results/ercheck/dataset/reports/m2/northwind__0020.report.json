@@ -3,20 +3,48 @@
   "diagram_id": "northwind__0020",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00889,
+  "runtime_sec": 0.01477,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:Customers",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Customers",
+        "columns": [
+          "CustomerID"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:Territories_RegionID:end1",
+      "confidence": 0.8976,
+      "evidence": "model probability 0.90",
+      "fix": {
+        "op": "set_min",
+        "relationship": "Territories_RegionID",
+        "end": 1,
+        "value": 0
+      }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_territories_regionid",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:Territories_RegionID",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Territories_RegionID",
+        "end": 1,
+        "entity": "Regions",
+        "ref": [
+          "RegionID"
+        ]
+      }
     }
   ]
 }

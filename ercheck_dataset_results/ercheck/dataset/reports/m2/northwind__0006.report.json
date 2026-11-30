@@ -3,35 +3,42 @@
   "diagram_id": "northwind__0006",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00903,
+  "runtime_sec": 0.02992,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:Orders",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Orders",
+        "columns": [
+          "OrderID"
+        ]
+      }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_customercustomerdemo:end1",
-      "confidence": 0.9998,
+      "target": "rel:CustomerCustomerDemo:end1",
+      "confidence": 0.9982,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_customercustomerdemo",
+        "relationship": "CustomerCustomerDemo",
         "end": 1,
         "value": 0
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_orders_customerid:end1",
-      "confidence": 0.9999,
+      "target": "rel:Orders_CustomerID:end1",
+      "confidence": 0.999,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_orders_customerid",
+        "relationship": "Orders_CustomerID",
         "end": 1,
         "value": "N"
       }

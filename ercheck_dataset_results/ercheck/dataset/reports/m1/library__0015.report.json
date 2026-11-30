@@ -3,7 +3,7 @@
   "diagram_id": "library__0015",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00786,
+  "runtime_sec": 0.00856,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_loan_member_id",
+      "target": "rel:loan_member_id",
       "confidence": 1.0,
-      "evidence": "loan holds the foreign key (each row references one member), but member ('60',) is referenced 12 times; the 1 and N sides are swapped",
+      "evidence": "loan holds the foreign key (each row references one member), but member 110 is referenced 12 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_loan_member_id"
+        "relationship": "loan_member_id"
       }
     }
   ]

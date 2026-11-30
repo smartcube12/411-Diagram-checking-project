@@ -3,7 +3,7 @@
   "diagram_id": "sakila__0005",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.16987,
+  "runtime_sec": 0.31406,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -14,7 +14,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_customer_store_id",
+          "id": "customer_store_id",
           "name": "customer_store_id",
           "kind": "foreign_key",
           "identifying": false,

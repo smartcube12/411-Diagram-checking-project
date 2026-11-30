@@ -1,0 +1,56 @@
+@startchen
+' ercheck: data=../dbs/sports.sqlite
+' ercheck: source=sports
+entity coach {
+  coach_id <<key>>
+  name
+  since
+}
+entity game {
+  game_id <<key>>
+  week
+}
+entity player {
+  player_id <<key>>
+  name
+  jersey
+}
+entity team {
+  team_id <<key>>
+  city
+}
+entity venue {
+  venue_id <<key>>
+  vname
+  capacity
+}
+relationship game_venue_id {
+}
+relationship game_away_team {
+}
+relationship game_home_team {
+}
+relationship player_team_id {
+}
+relationship player_stat {
+  points
+}
+relationship team_home_venue {
+}
+relationship team_coach_id {
+}
+game_venue_id =(1,1)= game
+game_venue_id =(1,N)= venue
+game_away_team =(1,1)= game
+game_away_team =(1,N)= team
+game_home_team =(1,1)= game
+game_home_team =(1,1)= team
+player_team_id -(0,1)- player
+player_team_id =(1,N)= team
+player_stat -(0,N)- player
+player_stat =(1,N)= game
+team_home_venue =(1,1)= team
+team_home_venue -(0,N)- venue
+team_coach_id -(0,1)- team
+team_coach_id -(0,1)- coach
+@endchen

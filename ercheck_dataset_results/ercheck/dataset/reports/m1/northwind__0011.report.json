@@ -3,17 +3,17 @@
   "diagram_id": "northwind__0011",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.7618,
+  "runtime_sec": 0.98567,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_territories_regionid:end1",
+      "target": "rel:Territories_RegionID:end1",
       "confidence": 1.0,
-      "evidence": "4 Regions entities take part more than once (e.g. ('1',) in 19 instances) but max is 1",
+      "evidence": "4 Regions entities take part more than once (e.g. 1 in 19 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_territories_regionid",
+        "relationship": "Territories_RegionID",
         "end": 1,
         "value": "N"
       }

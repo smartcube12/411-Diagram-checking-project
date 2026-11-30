@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0009",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_album_artistid",
+      "target": "rel:Album_ArtistId",
       "original": {
         "entity": "Artist",
         "ref": [
@@ -25,7 +25,7 @@
       "target": "link:InvoiceLine(TrackId)->Track",
       "original": {
         "relationship": {
-          "id": "R_invoiceline_trackid",
+          "id": "InvoiceLine_TrackId",
           "name": "InvoiceLine_TrackId",
           "kind": "foreign_key",
           "identifying": false,

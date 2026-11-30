@@ -1,0 +1,73 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0012",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.9047,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:EmployeeTerritories:end0",
+      "confidence": 0.5755,
+      "evidence": "4 of 53 Territories entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "EmployeeTerritories",
+        "end": 0,
+        "value": 0
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:Employees_ReportsTo",
+      "confidence": 1.0,
+      "evidence": "Employees holds the foreign key (each row references one Employees), but Employees 2 is referenced 5 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "Employees_ReportsTo"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Territories(RegionID)->Regions",
+      "confidence": 1.0,
+      "evidence": "100% of Territories.RegionID values are keys of Regions.RegionID (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "Territories_RegionID",
+          "name": "Territories_RegionID",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Territories",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Territories",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "TerritoryID"
+              ],
+              "ref": [
+                "TerritoryID"
+              ]
+            },
+            {
+              "entity": "Regions",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "RegionID"
+              ],
+              "ref": [
+                "RegionID"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

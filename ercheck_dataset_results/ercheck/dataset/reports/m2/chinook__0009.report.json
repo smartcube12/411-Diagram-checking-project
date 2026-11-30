@@ -3,54 +3,22 @@
   "diagram_id": "chinook__0009",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01031,
+  "runtime_sec": 0.01261,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_album_artistid",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
-    },
-    {
-      "type": "MISSING_RELATIONSHIP",
-      "target": "link:InvoiceLine(TrackId)->Track",
-      "confidence": 0.9736,
-      "evidence": "model probability 0.97",
+      "target": "rel:Album_ArtistId",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
       "fix": {
-        "op": "add_relationship",
-        "relationship": {
-          "id": "R_invoiceline_trackid",
-          "name": "InvoiceLine_TrackId",
-          "kind": "foreign_key",
-          "identifying": false,
-          "table": "InvoiceLine",
-          "attributes": [],
-          "ends": [
-            {
-              "entity": "InvoiceLine",
-              "min": 0,
-              "max": "1",
-              "via": [
-                "InvoiceLineId"
-              ],
-              "ref": [
-                "InvoiceLineId"
-              ]
-            },
-            {
-              "entity": "Track",
-              "min": 0,
-              "max": "N",
-              "via": [
-                "TrackId"
-              ],
-              "ref": [
-                "TrackId"
-              ]
-            }
-          ]
-        }
+        "op": "set_reference",
+        "relationship": "Album_ArtistId",
+        "end": 1,
+        "entity": "Artist",
+        "ref": [
+          "ArtistId"
+        ]
       }
     }
   ]

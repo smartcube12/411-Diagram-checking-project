@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "library__0036",
   "source": "library",
-  "clean_diagram": "../clean/library.diagram.json",
+  "clean_diagram": "../clean/library.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",
@@ -20,7 +20,7 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_member_card_member_id",
+      "target": "rel:member_card_member_id",
       "original": {
         "entity": "member",
         "ref": [
@@ -36,7 +36,7 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_loan_isbn:end1",
+      "target": "rel:loan_isbn:end1",
       "original": {
         "min": 0
       },

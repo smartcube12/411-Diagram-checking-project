@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0024",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.94422,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Products",
+      "confidence": 0.5909,
+      "evidence": "key (QuantityPerUnit) has 7 duplicate and 0 null values in 77 rows; (ProductID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Products",
+        "columns": [
+          "ProductID"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:Employees_ReportsTo:end0",
+      "confidence": 0.6111,
+      "evidence": "1 of 9 Employees entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "Employees_ReportsTo",
+        "end": 0,
+        "value": 0
+      }
+    }
+  ]
+}

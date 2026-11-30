@@ -3,7 +3,7 @@
   "diagram_id": "company__0021",
   "method": "M2-ml",
   "valid": true,
-  "runtime_sec": 0.00856,
+  "runtime_sec": 0.01299,
   "cost_usd": 0.0,
   "findings": []
 }

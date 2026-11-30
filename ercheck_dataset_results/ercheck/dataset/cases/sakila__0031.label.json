@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "sakila__0031",
   "source": "sakila",
-  "clean_diagram": "../clean/sakila.diagram.json",
+  "clean_diagram": "../clean/sakila.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:rental(inventory_id)->inventory",
       "original": {
         "relationship": {
-          "id": "R_rental_inventory_id",
+          "id": "rental_inventory_id",
           "name": "rental_inventory_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -45,7 +45,7 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_rental_customer_id",
+      "target": "rel:rental_customer_id",
       "original": {
         "max": [
           "1",

@@ -3,17 +3,17 @@
   "diagram_id": "university__0038",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01856,
+  "runtime_sec": 0.00905,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_enrollment:end0",
-      "confidence": 0.9836,
-      "evidence": "model probability 0.98",
+      "target": "rel:enrollment:end0",
+      "confidence": 0.9291,
+      "evidence": "model probability 0.93",
       "fix": {
         "op": "set_max",
-        "relationship": "R_enrollment",
+        "relationship": "enrollment",
         "end": 0,
         "value": "N"
       }
@@ -21,12 +21,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:instructor(dept_id)->department",
-      "confidence": 0.9999,
-      "evidence": "model probability 1.00",
+      "confidence": 0.9801,
+      "evidence": "model probability 0.98",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_instructor_dept_id",
+          "id": "instructor_dept_id",
           "name": "instructor_dept_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -62,12 +62,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:student(major_dept)->department",
-      "confidence": 0.9944,
-      "evidence": "model probability 0.99",
+      "confidence": 0.8941,
+      "evidence": "model probability 0.89",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_student_major_dept",
+          "id": "student_major_dept",
           "name": "student_major_dept",
           "kind": "foreign_key",
           "identifying": false,

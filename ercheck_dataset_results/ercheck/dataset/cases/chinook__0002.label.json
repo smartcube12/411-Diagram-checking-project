@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0002",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",

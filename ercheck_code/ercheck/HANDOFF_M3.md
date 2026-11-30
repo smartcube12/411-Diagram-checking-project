@@ -1,5 +1,17 @@
 # Handoff: M3, the LLM method, and the combined method (Teammate 3)
 
+
+> **Update 11/23: diagrams are now PlantUML files.** At the professor's request the
+> diagrams are no longer our own JSON format: every diagram is a standard
+> PlantUML Chen ER diagram (`*.puml`, see `FORMATS.md` §1), which any PlantUML
+> viewer draws. Your code still receives the same Python dict from
+> `load_diagram()`, so the only change is the file name (`<id>.puml` instead of
+> `<id>.diagram.json`); relationship ids are now their diagram names (e.g.
+> `Track_AlbumId`). Use the new zip; if you already changed files, copy your
+> edits into `ercheck/validators/{ml,llm}.py` of the new version.
+> For M3 this is good news: the prompt now contains the PlantUML diagram itself,
+> which reads like a real ER diagram to the model.
+
 ## Your job in one sentence
 Build a validator that sends each diagram plus sample data to a language model
 **automatically through its API**, turns the answer into a standard report, then
@@ -16,48 +28,67 @@ With no provider set, M3 runs in **dry-run** mode: it writes the exact prompts t
 `dataset/` comes from `ercheck_dataset_results.zip`. Read `FORMATS.md` and the
 "Six error types" table in `README.md` first.
 
-## Choose a model (decide by Sat 11/21)
+## Choose a model and run everything (budget: under $10 total)
 
-| Option | Setup | Cost |
+Recommended: **Claude Haiku 5.5** (`claude-haiku-5-5`, $0.10 / $0.50 per million
+input/output tokens) for all variants, plus **Claude Sonnet 5.5**
+(`claude-sonnet-5-5`, $2 / $10) as the "strong model" comparison. Our prompts
+are 2,200–6,400 tokens. Measured estimates (`--estimate`, no API calls):
+
+| Run | Haiku 5.5 | Sonnet 5.5 |
 |---|---|---|
-| Claude | `ERCHECK_LLM_PROVIDER=anthropic`, `ANTHROPIC_API_KEY=...`, `ERCHECK_LLM_MODEL=claude-haiku-5-5` (or a stronger one) | paid, check current price |
-| OpenAI | `ERCHECK_LLM_PROVIDER=openai`, `OPENAI_API_KEY=...`, `ERCHECK_LLM_MODEL=...` | paid, check current price |
-| Free local model | install Ollama, `ollama pull llama3.1:8b`, `ERCHECK_LLM_PROVIDER=ollama`, `ERCHECK_LLM_MODEL=llama3.1:8b` | free, slower |
-
-A prompt is about 1,600–7,500 tokens (Sakila is the largest), so 400 diagrams come to about two million input
-tokens. Set `ERCHECK_PRICE_IN` / `ERCHECK_PRICE_OUT` (USD per million tokens,
-from the provider's pricing page) and every report records its cost. **Start
-with `--limit 20`.** Answers are cached in `.llm_cache/`, so reruns are free.
-Never commit or share your API key.
+| All 5 variants on the 100-case subset | about $0.30 | about $6 |
+| Base variant on all 400 cases | about $0.21 | about $4.24 |
 
 ```bash
-export ERCHECK_LLM_PROVIDER=anthropic ERCHECK_LLM_MODEL=claude-haiku-5-5 ANTHROPIC_API_KEY=sk-...
-python -m ercheck validate --method m3 --cases dataset/cases --out dataset/reports/m3 --limit 20
-python -m ercheck evaluate --cases dataset/cases --reports dataset/reports/m1 dataset/reports/m3
+export ANTHROPIC_API_KEY=sk-...          # never commit or share this
+export ERCHECK_LLM_PROVIDER=anthropic ERCHECK_LLM_MODEL=claude-haiku-5-5
+export ERCHECK_PRICE_IN=0.10 ERCHECK_PRICE_OUT=0.50
+
+# 0) check cost first (no calls)
+python -m ercheck llm-experiments --cases dataset/cases --out dataset/llm_haiku --per-source 10 --estimate
+# 1) smoke test: 2 cases per database, base variant only
+python -m ercheck llm-experiments --cases dataset/cases --out dataset/llm_haiku --per-source 2 --variants base
+# 2) all variants + both combined methods on the 100-case subset -> llm_variants.md (paper table)
+python -m ercheck llm-experiments --cases dataset/cases --out dataset/llm_haiku --per-source 10
+# 3) best variant on all 400 cases, then compare with M1 and M2
+python -m ercheck validate --method m3 --cases dataset/cases --out dataset/reports/m3
+python -m ercheck validate --method combined --cases dataset/cases --out dataset/reports/combined
+python -m ercheck evaluate --cases dataset/cases --reports dataset/reports/m1 dataset/reports/m2 dataset/reports/m3 dataset/reports/combined --out dataset/results
 ```
-(`evaluate` scores only the cases that have reports, so `--limit` runs are fine for testing.)
+Repeat step 2 with `ERCHECK_LLM_MODEL=claude-sonnet-5-5 ERCHECK_PRICE_IN=2 ERCHECK_PRICE_OUT=10`
+and `--out dataset/llm_sonnet` for the cheap-vs-strong comparison. Answers are
+cached, so rerunning never pays twice. Other providers: OpenAI
+(`ERCHECK_LLM_PROVIDER=openai`) or a free local model with Ollama
+(`ERCHECK_LLM_PROVIDER=ollama`, `ERCHECK_LLM_MODEL=llama3.1:8b`).
 
 ## What already works (starter kit, `ercheck/validators/llm.py`)
-* **Prompt:** error definitions, target format, the diagram as text, and 30
-  reproducible sample rows per table.
+* **Prompt v2 (default):** error definitions, a step-by-step checklist, one
+  worked example, the PlantUML diagram, and 30 reproducible sample rows per
+  table (with each table's total size, so the model knows it sees a sample).
+  `ERCHECK_LLM_PROMPT=v1` gives the definitions-only prompt for comparison.
 * **API calls:** Claude, OpenAI or Ollama through plain HTTP, temperature 0, retries.
 * **Parsing:** pulls the JSON answer out, **drops hallucinated findings** (an
   unknown relationship or entity; counted in each report's `dropped` field), and
   adds standard fixes.
-* **Combined method** (`--method combined`): all M1 findings plus the LLM's
-  missing-relationship findings that M1 didn't report.
+* **Combined methods** (`--method combined`, `ERCHECK_COMBINE=missing|new-objects`):
+  `missing` = all M1 findings + the LLM's missing-relationship findings M1 didn't
+  report; `new-objects` = all M1 findings + any LLM finding about an object M1
+  said nothing about.
+* **`llm-experiments`:** runs every variant and both combined methods on the
+  same balanced 100-case subset (10 per database) and writes `llm_variants.md`
+  (F1, missing-relationship F1, false alarms, hallucinations dropped, tokens, cost).
 
 ## Your tasks (this is your contribution, so own it)
 
 | # | Task | Due |
 |---|---|---|
-| 1 | Pick a provider and model; run 20 cases; read the answers in `.llm_cache/` | Sat 11/21 |
-| 2 | Improve the prompt (`DEFINITIONS`): add a worked example, ask it to check each relationship step by step. Keep notes of each version and its score (that's a paper table) | Wed 11/25 |
-| 3 | Full 400-case run with your best prompt | Sun 11/29 |
-| 4 | Variants to compare (pick 2–3): diagram as `json` vs `text` (`ERCHECK_LLM_FORMAT`); 10 / 30 / 100 sample rows (`ERCHECK_LLM_ROWS`); cheap vs strong model | Wed 12/02 |
-| 5 | Combined method: run it, then try a better strategy (e.g. let the LLM veto M1's findings when data is sampled). Report fix accuracy | Wed 12/02 |
-| 6 | Hallucination rate (sum of `dropped`) and total cost: one small table | Wed 12/02 |
-| 7 | Poster draft (Thu 12/03) and paper sections 1 (Intro), 2.3 (LLM method), your Results part, and References | Mon 12/07 |
+| 1 | Get an Anthropic API key (console.anthropic.com, add about $10 credit); run step 0 (estimate) and step 1 (smoke test); read 3–4 answers in `dataset/llm_haiku/cache/` | Wed 11/25 |
+| 2 | Step 2 with Haiku and with Sonnet: the variants table (`llm_variants.md`) | Sun 11/29 |
+| 3 | Step 3: best variant + combined method on all 400 cases; one `evaluate` with M1, M2, M3, combined | Tue 12/01 |
+| 4 | Error analysis: pick 3 cases where the LLM beat M1 (e.g. `ReportsTo` -> Employee) and 3 where it failed or made things up. These are your Discussion examples and booth stories | Wed 12/02 |
+| 5 | Optional: try one prompt improvement of your own (`DEFINITIONS` / `CHECKLIST` in `llm.py`) and add it as a variant in `llm_experiments.py` | Wed 12/02 |
+| 6 | Poster draft (Thu 12/03) and paper sections 1 (Intro), 2.3 (LLM method), your Results part, and References | Mon 12/07 |
 
 Use `ERCHECK_LLM_CACHE=.llm_cache_<variant>` per variant so they don't mix, and a
 different `--out` folder per variant.

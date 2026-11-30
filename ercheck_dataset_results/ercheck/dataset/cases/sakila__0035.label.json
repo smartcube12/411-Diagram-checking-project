@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "sakila__0035",
   "source": "sakila",
-  "clean_diagram": "../clean/sakila.diagram.json",
+  "clean_diagram": "../clean/sakila.puml",
   "errors": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_staff_address_id:end1",
+      "target": "rel:staff_address_id:end1",
       "original": {
         "min": 0
       },

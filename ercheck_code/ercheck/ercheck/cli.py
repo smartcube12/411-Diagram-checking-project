@@ -1,10 +1,9 @@
-"""ERCheck command line.  Run `python -m ercheck -h` for help."""
+"""Command line interface: python -m ercheck -h"""
 from __future__ import annotations
 
 import argparse
 import json
 import os
-import sys
 
 from .model import apply_fixes, load_diagram, save_diagram, save_json
 
@@ -12,13 +11,21 @@ METHODS = {}
 
 
 def _register():
-    from .validators.rules import RuleValidator
-    METHODS["m1"] = RuleValidator
-    from .validators.ml import MLValidator
-    METHODS["m2"] = MLValidator      # needs a trained model: see `ml-train`
-    from .validators.llm import LLMValidator, CombinedValidator
-    METHODS["m3"] = LLMValidator     # needs an API key or a local model: see HANDOFF_M3.md
-    METHODS["combined"] = CombinedValidator
+    from .validators.rules import RuleValidator, NaiveRuleValidator
+    METHODS["m1"] = RuleValidator            # sample-aware (default)
+    METHODS["m1-naive"] = NaiveRuleValidator  # fixed thresholds, for the comparison
+    # M2 and M3 are optional; everything else works without them
+    try:
+        from .validators.ml import MLValidator
+        METHODS["m2"] = MLValidator      # needs a trained model: see `ml-train`
+    except ImportError:
+        pass
+    try:
+        from .validators.llm import LLMValidator, CombinedValidator
+        METHODS["m3"] = LLMValidator     # needs an API key or a local model
+        METHODS["combined"] = CombinedValidator
+    except ImportError:
+        pass
 
 
 def cmd_make_toy(a):
@@ -41,6 +48,8 @@ def cmd_build(a):
 
 def _validator(a):
     _register()
+    if a.method not in METHODS:
+        raise SystemExit(f"unknown or unavailable method {a.method!r}; available: {', '.join(METHODS)}")
     cls = METHODS[a.method]
     return cls(sample_rows=a.sample_rows, seed=a.seed)
 
@@ -49,7 +58,7 @@ def cmd_validate(a):
     from .validators.base import run_validator
     v = _validator(a)
     if a.diagram:
-        rep = v.validate(a.diagram)
+        rep = v.validate(load_diagram(a.diagram, a.db))
         print(json.dumps(rep, indent=2))
         if a.out:
             save_json(rep, a.out)
@@ -60,7 +69,11 @@ def cmd_validate(a):
 
 def cmd_evaluate(a):
     from .evaluate import evaluate, summary_markdown
-    out = evaluate(a.cases, a.reports, a.out)
+    ids = None
+    if a.ids:
+        with open(a.ids) as f:
+            ids = {line.strip() for line in f if line.strip()}
+    out = evaluate(a.cases, a.reports, a.out, ids)
     print(summary_markdown(out))
     if a.out:
         print(f"details in {a.out}/ (metrics.json, per_type.csv, per_case.csv, summary.md)")
@@ -105,6 +118,11 @@ def cmd_plot(a):
         print(p)
 
 
+def cmd_llm_experiments(a):
+    from .llm_experiments import run
+    print(run(a.cases, a.out, a.per_source, a.variants, a.estimate))
+
+
 def cmd_ml_crossval(a):
     from .validators.ml import crossval
     crossval(a.cases, a.out, a.threshold, a.sample_rows, a.seed)
@@ -117,9 +135,21 @@ def cmd_ml_train(a):
     print(f"saved model to {a.model}  (use: ERCHECK_M2_MODEL={a.model} python -m ercheck validate --method m2 ...)")
 
 
+def cmd_render(a):
+    from .render import render
+    for p in render(a.diagram, a.out, a.report, a.method, a.repaired, a.keys_only, a.jar, a.db,
+                    a.focus):
+        print(p)
+
+
+def cmd_get_plantuml(a):
+    from .render import get_plantuml
+    print(f"downloaded {get_plantuml()}")
+
+
 def cmd_demo(a):
     v = _validator(a)
-    d = load_diagram(a.diagram)
+    d = load_diagram(a.diagram, a.db)
     rep = v.validate(d)
     print(f"\nDiagram {d['id']}: {len(d['entities'])} entities, {len(d['relationships'])} relationships")
     print(f"Method {rep['method']}  ({rep['runtime_sec'] * 1000:.1f} ms)\n")
@@ -183,9 +213,10 @@ def main(argv=None):
         s.add_argument("--sample-rows", type=int, default=None,
                        help="use at most N random rows per table (data-size experiment)")
         s.add_argument("--seed", type=int, default=0)
+        s.add_argument("--db", help="database for a diagram without an \"' ercheck: data=\" line")
         if name == "validate":
             s.add_argument("--diagram", help="a single diagram file")
-            s.add_argument("--cases", help="a folder of *.diagram.json")
+            s.add_argument("--cases", help="a folder of *.puml diagrams")
             s.add_argument("--out", help="report folder (or file with --diagram)")
             s.add_argument("--limit", type=int)
         else:
@@ -197,7 +228,16 @@ def main(argv=None):
     s.add_argument("--cases", required=True)
     s.add_argument("--reports", nargs="+", required=True, help="one folder per method")
     s.add_argument("--out", help="folder for metrics.json, csv files and summary.md")
+    s.add_argument("--ids", help="file with one diagram id per line: score only those")
     s.set_defaults(fn=cmd_evaluate)
+
+    s = sub.add_parser("llm-experiments", help="M3: run all LLM variants + combined methods on one subset")
+    s.add_argument("--cases", required=True)
+    s.add_argument("--out", required=True)
+    s.add_argument("--per-source", type=int, default=10, help="cases per database (10 x 10 DBs = 100)")
+    s.add_argument("--variants", nargs="*", help="subset of: base prompt_v1 text_format rows10 rows100")
+    s.add_argument("--estimate", action="store_true", help="no API calls: count tokens, estimate cost")
+    s.set_defaults(fn=cmd_llm_experiments)
 
     s = sub.add_parser("sweep", help="data-size experiment: run a method at several sample sizes")
     s.add_argument("--method", default="m1")
@@ -224,6 +264,22 @@ def main(argv=None):
     s.add_argument("--seed", type=int, default=0)
     s.set_defaults(fn=cmd_ml_train)
 
+    s = sub.add_parser("render", help="draw a diagram (PNG/SVG) with errors in red and fixes in green")
+    s.add_argument("diagram")
+    s.add_argument("--out", required=True, help="e.g. pics/case5.png or .svg")
+    s.add_argument("--method", help="run this method and highlight its findings (e.g. m1)")
+    s.add_argument("--report", help="or highlight the findings of an existing report file")
+    s.add_argument("--repaired", action="store_true", help="also draw the auto-repaired diagram")
+    s.add_argument("--keys-only", action="store_true", help="hide non-key attributes (large schemas)")
+    s.add_argument("--focus", action="store_true",
+                   help="draw only the entities the findings are about (compact figure)")
+    s.add_argument("--jar", help="path to plantuml.jar (default tools/plantuml.jar or $PLANTUML_JAR)")
+    s.add_argument("--db", help="database, if the diagram has no data line")
+    s.set_defaults(fn=cmd_render)
+
+    s = sub.add_parser("get-plantuml", help="download plantuml.jar into tools/ (needed only for render)")
+    s.set_defaults(fn=cmd_get_plantuml)
+
     s = sub.add_parser("plot", help="make paper/poster figures")
     s.add_argument("--metrics", help="metrics.json from evaluate")
     s.add_argument("--sweeps", nargs="*", help="sweep_<method>.csv files (one line per method)")
@@ -238,7 +294,12 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.cmd == "validate" and not a.diagram and not (a.cases and a.out):
         p.error("validate needs --diagram, or both --cases and --out")
-    a.fn(a)
+    try:
+        a.fn(a)
+    except ModuleNotFoundError as ex:  # e.g. M2/M3 module not added yet
+        if ex.name and ex.name.startswith("ercheck."):
+            raise SystemExit(f"{a.cmd}: needs {ex.name}, which is not in this copy of the project")
+        raise
 
 
 if __name__ == "__main__":

@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "hospital__0023",
   "source": "hospital",
-  "clean_diagram": "../clean/hospital.diagram.json",
+  "clean_diagram": "../clean/hospital.puml",
   "errors": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_patient_primary_doc:end0",
+      "target": "rel:patient_primary_doc:end0",
       "original": {
         "min": 0
       },

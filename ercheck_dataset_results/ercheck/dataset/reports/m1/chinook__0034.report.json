@@ -3,17 +3,22 @@
   "diagram_id": "chinook__0034",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.02424,
+  "runtime_sec": 0.0258,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_invoiceline_trackid",
-      "confidence": 1.0,
-      "evidence": "InvoiceLine holds the foreign key (each row references one Track), but Track ('1401',) is referenced 2 times; the 1 and N sides are swapped",
+      "type": "WRONG_REFERENCE",
+      "target": "rel:Invoice_CustomerId",
+      "confidence": 0.6949,
+      "evidence": "only 31% of Invoice.CustomerId values are keys of Playlist; 100% are keys of Customer",
       "fix": {
-        "op": "swap_cardinality",
-        "relationship": "R_invoiceline_trackid"
+        "op": "set_reference",
+        "relationship": "Invoice_CustomerId",
+        "end": 1,
+        "entity": "Customer",
+        "ref": [
+          "CustomerId"
+        ]
       }
     }
   ]

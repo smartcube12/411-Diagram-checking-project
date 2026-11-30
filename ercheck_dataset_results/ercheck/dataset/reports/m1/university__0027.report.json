@@ -3,17 +3,17 @@
   "diagram_id": "university__0027",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00121,
+  "runtime_sec": 0.00127,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_instructor_dept_id:end1",
+      "target": "rel:instructor_dept_id:end1",
       "confidence": 0.625,
       "evidence": "1 of 8 department entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_instructor_dept_id",
+        "relationship": "instructor_dept_id",
         "end": 1,
         "value": 0
       }

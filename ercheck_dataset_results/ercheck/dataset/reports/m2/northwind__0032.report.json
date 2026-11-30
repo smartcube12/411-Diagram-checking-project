@@ -3,29 +3,29 @@
   "diagram_id": "northwind__0032",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00894,
+  "runtime_sec": 0.01275,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_orders_employeeid:end1",
-      "confidence": 1.0,
+      "target": "rel:Orders_EmployeeID:end1",
+      "confidence": 0.999,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_orders_employeeid",
+        "relationship": "Orders_EmployeeID",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_territories_regionid:end1",
-      "confidence": 0.9999,
+      "target": "rel:Territories_RegionID:end1",
+      "confidence": 0.9987,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_territories_regionid",
+        "relationship": "Territories_RegionID",
         "end": 1,
         "value": "N"
       }
@@ -33,12 +33,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:Products(SupplierID)->Suppliers",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "confidence": 0.995,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_products_supplierid",
+          "id": "Products_SupplierID",
           "name": "Products_SupplierID",
           "kind": "foreign_key",
           "identifying": false,

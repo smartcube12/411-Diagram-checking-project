@@ -1,14 +1,8 @@
-"""Score one or more methods' reports against the injected ground truth.
+"""Score methods' reports against the answer keys.
 
-Metrics (per method):
-  * finding level: precision / recall / F1, overall and per error type
-    (a finding is correct only if both its type and its target match a label)
-  * localisation: recall when only the object (relationship/entity) must match
-  * diagram level: is the diagram valid or not? accuracy, precision, recall, F1,
-    and the false-alarm rate on clean diagrams
-  * repair: share of labelled errors restored by the method's fixes, and share
-    of erroneous diagrams repaired exactly back to the clean design
-  * runtime and cost per diagram
+A finding counts as correct only if its error type and its target both match a
+label. Also reports diagram-level accuracy, the false-alarm rate on correct
+diagrams, how many errors the suggested fixes restore, and runtime/cost.
 """
 from __future__ import annotations
 
@@ -68,11 +62,14 @@ def restored(err: dict, repaired: dict, clean: dict) -> bool:
     return False
 
 
-def evaluate(cases_dir: str, report_dirs: list[str], out_dir: str | None = None) -> dict:
+def evaluate(cases_dir: str, report_dirs: list[str], out_dir: str | None = None,
+             ids: set | None = None) -> dict:
+    """ids: score only these diagram ids (e.g. the subset an expensive method was run on)."""
     labels = {}
     for f in sorted(glob.glob(os.path.join(cases_dir, "*.label.json"))):
         lab = load_json(f)
-        labels[lab["diagram_id"]] = (lab, f)
+        if ids is None or lab["diagram_id"] in ids:
+            labels[lab["diagram_id"]] = (lab, f)
     clean_cache = {}
     results, per_case_rows, confusions = {}, [], {}
 
@@ -82,6 +79,7 @@ def evaluate(cases_dir: str, report_dirs: list[str], out_dir: str | None = None)
         tp_t, fp_t, fn_t = Counter(), Counter(), Counter()
         conf = defaultdict(Counter)
         runtimes, costs = [], []
+        llm = Counter()
         fixed_ok = fixed_total = exact_ok = exact_total = loc_hit = 0
         missing_reports = 0
         for did, (lab, lpath) in labels.items():
@@ -93,6 +91,8 @@ def evaluate(cases_dir: str, report_dirs: list[str], out_dir: str | None = None)
             method = method or rep.get("method", os.path.basename(rdir.rstrip("/")))
             runtimes.append(rep.get("runtime_sec", 0.0))
             costs.append(rep.get("cost_usd", 0.0) or 0.0)
+            for k in ("tokens_in", "tokens_out", "dropped"):
+                llm[k] += rep.get(k, 0) or 0
             gold = {(e["type"], e["target"]) for e in lab["errors"]}
             pred = {(f["type"], f["target"]) for f in rep["findings"]}
             tp, fp, fn = gold & pred, pred - gold, gold - pred
@@ -126,7 +126,7 @@ def evaluate(cases_dir: str, report_dirs: list[str], out_dir: str | None = None)
                 if cp not in clean_cache:
                     clean_cache[cp] = load_diagram(cp)
                 clean = clean_cache[cp]
-                diag = load_diagram(os.path.join(cases_dir, f"{did}.diagram.json"))
+                diag = load_diagram(os.path.join(cases_dir, f"{did}.puml"))
                 repaired = apply_fixes(diag, rep)
                 for e in lab["errors"]:
                     fixed_total += 1
@@ -163,6 +163,9 @@ def evaluate(cases_dir: str, report_dirs: list[str], out_dir: str | None = None)
                             "median": statistics.median(runtimes) if runtimes else 0.0,
                             "total": sum(runtimes)},
             "cost_usd_total": sum(costs),
+            "cost_usd_per_diagram": (sum(costs) / len(costs)) if costs else 0.0,
+            "llm": {"tokens_in": llm["tokens_in"], "tokens_out": llm["tokens_out"],
+                    "hallucinated_findings_dropped": llm["dropped"]},
             "per_type": per_type,
         }
         confusions[method] = {k: dict(v) for k, v in conf.items()}

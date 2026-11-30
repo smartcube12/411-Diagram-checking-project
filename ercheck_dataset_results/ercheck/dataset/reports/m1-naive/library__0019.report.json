@@ -1,0 +1,75 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0019",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00303,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:book_author:end0",
+      "confidence": 1.0,
+      "evidence": "71 author entities take part more than once (e.g. 14 in 9 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "book_author",
+        "end": 0,
+        "value": "N"
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:loan_member_id:end1",
+      "confidence": 1.0,
+      "evidence": "146 member entities take part more than once (e.g. 110 in 13 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "loan_member_id",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:book(publisher_id)->publisher",
+      "confidence": 1.0,
+      "evidence": "100% of book.publisher_id values are keys of publisher.publisher_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "book_publisher_id",
+          "name": "book_publisher_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "book",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "book",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "isbn"
+              ],
+              "ref": [
+                "isbn"
+              ]
+            },
+            {
+              "entity": "publisher",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "publisher_id"
+              ],
+              "ref": [
+                "publisher_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

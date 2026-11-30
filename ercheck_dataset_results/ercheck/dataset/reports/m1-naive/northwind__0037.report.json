@@ -1,0 +1,40 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0037",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.93513,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:Employees_ReportsTo",
+      "confidence": 1.0,
+      "evidence": "only 0% of Employees.ReportsTo values are keys of Orders; 100% are keys of Categories",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Employees_ReportsTo",
+        "end": 1,
+        "entity": "Categories",
+        "ref": [
+          "CategoryID"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:Orders_ShipVia",
+      "confidence": 1.0,
+      "evidence": "only 0% of Orders.ShipVia values are keys of Orders; 100% are keys of Shippers",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Orders_ShipVia",
+        "end": 1,
+        "entity": "Shippers",
+        "ref": [
+          "ShipperID"
+        ]
+      }
+    }
+  ]
+}

@@ -3,17 +3,17 @@
   "diagram_id": "sakila__0020",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.22459,
+  "runtime_sec": 0.3045,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_payment_rental_id:end0",
+      "target": "rel:payment_rental_id:end0",
       "confidence": 0.5003,
       "evidence": "5 of 16049 payment entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_payment_rental_id",
+        "relationship": "payment_rental_id",
         "end": 0,
         "value": 0
       }

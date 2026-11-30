@@ -1,0 +1,73 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0032",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00527,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:admission_ward_id_bed_no:end1",
+      "confidence": 1.0,
+      "evidence": "55 bed entities take part more than once (e.g. (1, 2) in 8 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "admission_ward_id_bed_no",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:appointment_doc_id",
+      "confidence": 1.0,
+      "evidence": "appointment holds the foreign key (each row references one doctor), but doctor 21 is referenced 39 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "appointment_doc_id"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:doctor(specialty_id)->specialty",
+      "confidence": 1.0,
+      "evidence": "100% of doctor.specialty_id values are keys of specialty.specialty_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "doctor_specialty_id",
+          "name": "doctor_specialty_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "doctor",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "doctor",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "doc_id"
+              ],
+              "ref": [
+                "doc_id"
+              ]
+            },
+            {
+              "entity": "specialty",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "specialty_id"
+              ],
+              "ref": [
+                "specialty_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

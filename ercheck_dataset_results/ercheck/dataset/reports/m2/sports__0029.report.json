@@ -3,17 +3,17 @@
   "diagram_id": "sports__0029",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01,
+  "runtime_sec": 0.00982,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_player_stat:end0",
-      "confidence": 0.992,
-      "evidence": "model probability 0.99",
+      "target": "rel:player_stat:end0",
+      "confidence": 0.9643,
+      "evidence": "model probability 0.96",
       "fix": {
         "op": "set_max",
-        "relationship": "R_player_stat",
+        "relationship": "player_stat",
         "end": 0,
         "value": "N"
       }
@@ -21,12 +21,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:game(week)->coach",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "confidence": 0.9881,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_game_week",
+          "id": "game_week",
           "name": "game_week",
           "kind": "foreign_key",
           "identifying": false,
@@ -53,6 +53,47 @@
               ],
               "ref": [
                 "coach_id"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:game(week)->team",
+      "confidence": 0.686,
+      "evidence": "model probability 0.69",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "game_week",
+          "name": "game_week",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "game",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "game",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "game_id"
+              ],
+              "ref": [
+                "game_id"
+              ]
+            },
+            {
+              "entity": "team",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "week"
+              ],
+              "ref": [
+                "team_id"
               ]
             }
           ]

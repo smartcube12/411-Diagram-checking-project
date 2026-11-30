@@ -3,17 +3,17 @@
   "diagram_id": "chinook__0010",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.02555,
+  "runtime_sec": 0.0387,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_customer_supportrepid:end1",
+      "target": "rel:Customer_SupportRepId:end1",
       "confidence": 1.0,
       "evidence": "5 of 8 Employee entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_customer_supportrepid",
+        "relationship": "Customer_SupportRepId",
         "end": 1,
         "value": 0
       }
@@ -26,7 +26,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_invoice_customerid",
+          "id": "Invoice_CustomerId",
           "name": "Invoice_CustomerId",
           "kind": "foreign_key",
           "identifying": false,

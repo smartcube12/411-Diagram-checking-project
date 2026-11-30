@@ -2,8 +2,49 @@
   "format": "ercheck-report/1",
   "diagram_id": "company__0035",
   "method": "M1-rules",
-  "valid": true,
-  "runtime_sec": 0.00129,
+  "valid": false,
+  "runtime_sec": 0.00189,
   "cost_usd": 0.0,
-  "findings": []
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:dependent_emp_id",
+      "confidence": 0.9556,
+      "evidence": "only 4% of dependent.emp_id values are keys of department; 100% are keys of employee",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "dependent_emp_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:employee_manager_id",
+      "confidence": 1.0,
+      "evidence": "employee holds the foreign key (each row references one employee), but employee 52 is referenced 8 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "employee_manager_id"
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:laptop_emp_id",
+      "confidence": 0.7733,
+      "evidence": "only 23% of laptop.emp_id values are keys of project; 100% are keys of employee",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "laptop_emp_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
+    }
+  ]
 }

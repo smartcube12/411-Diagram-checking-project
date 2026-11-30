@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0014",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",
@@ -23,7 +23,7 @@
       "target": "link:Track(MediaTypeId)->MediaType",
       "original": {
         "relationship": {
-          "id": "R_track_mediatypeid",
+          "id": "Track_MediaTypeId",
           "name": "Track_MediaTypeId",
           "kind": "foreign_key",
           "identifying": false,
@@ -62,7 +62,7 @@
       "target": "link:Album(ArtistId)->Artist",
       "original": {
         "relationship": {
-          "id": "R_album_artistid",
+          "id": "Album_ArtistId",
           "name": "Album_ArtistId",
           "kind": "foreign_key",
           "identifying": false,

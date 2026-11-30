@@ -3,7 +3,7 @@
   "diagram_id": "company__0012",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00169,
+  "runtime_sec": 0.00172,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -27,7 +27,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_laptop_emp_id",
+          "id": "laptop_emp_id",
           "name": "laptop_emp_id",
           "kind": "foreign_key",
           "identifying": false,

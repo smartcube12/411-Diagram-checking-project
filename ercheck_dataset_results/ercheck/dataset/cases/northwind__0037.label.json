@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "northwind__0037",
   "source": "northwind",
-  "clean_diagram": "../clean/northwind.diagram.json",
+  "clean_diagram": "../clean/northwind.puml",
   "errors": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_orders_shipvia",
+      "target": "rel:Orders_ShipVia",
       "original": {
         "entity": "Shippers",
         "ref": [
@@ -22,7 +22,7 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_employees_reportsto",
+      "target": "rel:Employees_ReportsTo",
       "original": {
         "entity": "Employees",
         "ref": [

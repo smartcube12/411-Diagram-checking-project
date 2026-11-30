@@ -1,8 +1,4 @@
-"""Paper / poster figures from evaluate and sweep outputs (static PNG, print-ready).
-
-Colors: validated categorical palette, fixed slot per method (never cycled),
-values written on the marks so identity never relies on color alone.
-"""
+"""Figures for the paper and poster, built from evaluate/sweep output."""
 from __future__ import annotations
 
 import csv
@@ -18,6 +14,7 @@ from .model import ERROR_TYPES  # noqa: E402
 
 SLOTS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300"]
 INK, INK2, GRID = "#1f1f1e", "#5f5e5a", "#e6e5e0"
+DISPLAY = {"M1-rules": "M1 rules (sample-aware)", "M1-naive": "M1 rules (fixed thresholds)"}
 SHORT = {"CARDINALITY_TOO_STRICT": "Cardinality too strict",
          "CARDINALITY_REVERSED": "Cardinality reversed",
          "PARTICIPATION_TOO_STRICT": "Participation too strict",
@@ -103,14 +100,11 @@ def sweep(csv_paths: list[str], path: str):
     for j, rows in enumerate(series):
         xs = [full_x if r["sample_rows"] == "full" else int(r["sample_rows"]) for r in rows]
         color = SLOTS[j % len(SLOTS)]
-        name = rows[0]["method"]
+        name = DISPLAY.get(rows[0]["method"], rows[0]["method"])
         for ax, key in zip(axes, ("finding_f1", "false_alarm_rate")):
             ys = [float(r[key]) for r in rows]
             ax.plot(xs, ys, color=color, linewidth=2, marker="o", markersize=4.5,
                     markeredgecolor="white", markeredgewidth=1, label=name)
-            if len(csv_paths) > 1:
-                ax.annotate(name, (xs[-1], ys[-1]), xytext=(4, 0), textcoords="offset points",
-                            fontsize=7, color=INK2, va="center")
     for ax, t in zip(axes, ("Finding F1 (higher is better)", "False-alarm rate on clean diagrams")):
         ax.set_xscale("log")
         ax.set_ylim(-0.03, 1.05)
@@ -122,7 +116,7 @@ def sweep(csv_paths: list[str], path: str):
         ax.minorticks_off()
         ax.set_xlabel("Rows sampled per table")
     if len(series) > 1:
-        axes[0].legend(fontsize=7, loc="upper left")
+        axes[0].legend(fontsize=7, loc="lower right")
     fig.savefig(path)
     plt.close(fig)
 

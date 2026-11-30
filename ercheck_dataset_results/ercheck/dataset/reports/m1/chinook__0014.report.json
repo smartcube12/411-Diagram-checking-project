@@ -3,7 +3,7 @@
   "diagram_id": "chinook__0014",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.04492,
+  "runtime_sec": 0.07953,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -27,7 +27,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_album_artistid",
+          "id": "Album_ArtistId",
           "name": "Album_ArtistId",
           "kind": "foreign_key",
           "identifying": false,
@@ -68,7 +68,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_track_mediatypeid",
+          "id": "Track_MediaTypeId",
           "name": "Track_MediaTypeId",
           "kind": "foreign_key",
           "identifying": false,

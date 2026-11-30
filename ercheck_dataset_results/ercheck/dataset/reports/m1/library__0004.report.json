@@ -3,27 +3,27 @@
   "diagram_id": "library__0004",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00291,
+  "runtime_sec": 0.0028,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_book_publisher_id",
+      "target": "rel:book_publisher_id",
       "confidence": 1.0,
-      "evidence": "book holds the foreign key (each row references one publisher), but publisher ('3',) is referenced 23 times; the 1 and N sides are swapped",
+      "evidence": "book holds the foreign key (each row references one publisher), but publisher 3 is referenced 23 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_book_publisher_id"
+        "relationship": "book_publisher_id"
       }
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_loan_member_id",
+      "target": "rel:loan_member_id",
       "confidence": 1.0,
-      "evidence": "loan holds the foreign key (each row references one member), but member ('110',) is referenced 13 times; the 1 and N sides are swapped",
+      "evidence": "loan holds the foreign key (each row references one member), but member 110 is referenced 13 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_loan_member_id"
+        "relationship": "loan_member_id"
       }
     }
   ]

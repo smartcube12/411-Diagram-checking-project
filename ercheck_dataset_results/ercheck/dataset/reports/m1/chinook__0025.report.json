@@ -3,57 +3,54 @@
   "diagram_id": "chinook__0025",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.0241,
+  "runtime_sec": 0.0259,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "INVALID_PRIMARY_KEY",
-      "target": "entity:Customer",
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:Track_MediaTypeId",
       "confidence": 1.0,
-      "evidence": "key (Company) has 0 duplicate and 49 null values in 59 rows; (CustomerId) is unique",
+      "evidence": "Track holds the foreign key (each row references one MediaType), but MediaType 1 is referenced 3034 times; the 1 and N sides are swapped",
       "fix": {
-        "op": "set_primary_key",
-        "entity": "Customer",
-        "columns": [
-          "CustomerId"
-        ]
+        "op": "swap_cardinality",
+        "relationship": "Track_MediaTypeId"
       }
     },
     {
       "type": "MISSING_RELATIONSHIP",
-      "target": "link:InvoiceLine(TrackId)->Track",
+      "target": "link:Track(AlbumId)->Album",
       "confidence": 1.0,
-      "evidence": "100% of InvoiceLine.TrackId values are keys of Track.TrackId (name match 1.0) but no relationship is drawn",
+      "evidence": "100% of Track.AlbumId values are keys of Album.AlbumId (name match 1.0) but no relationship is drawn",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_invoiceline_trackid",
-          "name": "InvoiceLine_TrackId",
+          "id": "Track_AlbumId",
+          "name": "Track_AlbumId",
           "kind": "foreign_key",
           "identifying": false,
-          "table": "InvoiceLine",
+          "table": "Track",
           "attributes": [],
           "ends": [
             {
-              "entity": "InvoiceLine",
+              "entity": "Track",
               "min": 1,
               "max": "1",
               "via": [
-                "InvoiceLineId"
+                "TrackId"
               ],
               "ref": [
-                "InvoiceLineId"
+                "TrackId"
               ]
             },
             {
-              "entity": "Track",
-              "min": 0,
+              "entity": "Album",
+              "min": 1,
               "max": "N",
               "via": [
-                "TrackId"
+                "AlbumId"
               ],
               "ref": [
-                "TrackId"
+                "AlbumId"
               ]
             }
           ]

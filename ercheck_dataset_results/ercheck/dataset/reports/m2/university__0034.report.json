@@ -3,35 +3,42 @@
   "diagram_id": "university__0034",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01251,
+  "runtime_sec": 0.00982,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:instructor",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "instructor",
+        "columns": [
+          "inst_id"
+        ]
+      }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_course_dept_id:end1",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "target": "rel:course_dept_id:end1",
+      "confidence": 0.9931,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_max",
-        "relationship": "R_course_dept_id",
+        "relationship": "course_dept_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_student_advisor_id:end0",
-      "confidence": 1.0,
+      "target": "rel:student_advisor_id:end0",
+      "confidence": 0.9973,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_student_advisor_id",
+        "relationship": "student_advisor_id",
         "end": 0,
         "value": 0
       }

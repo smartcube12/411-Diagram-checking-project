@@ -3,46 +3,53 @@
   "diagram_id": "university__0028",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00998,
+  "runtime_sec": 0.01025,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:course",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "course",
+        "columns": [
+          "course_id"
+        ]
+      }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_enrollment:end0",
-      "confidence": 0.9836,
-      "evidence": "model probability 0.98",
+      "target": "rel:enrollment:end0",
+      "confidence": 0.9291,
+      "evidence": "model probability 0.93",
       "fix": {
         "op": "set_max",
-        "relationship": "R_enrollment",
+        "relationship": "enrollment",
         "end": 0,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_course_dept_id",
-      "confidence": 1.0,
+      "target": "rel:course_dept_id",
+      "confidence": 0.9995,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_course_dept_id"
+        "relationship": "course_dept_id"
       }
     },
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:student(year)->course",
-      "confidence": 0.9835,
-      "evidence": "model probability 0.98",
+      "confidence": 0.5429,
+      "evidence": "model probability 0.54",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_student_year",
+          "id": "student_year",
           "name": "student_year",
           "kind": "foreign_key",
           "identifying": false,

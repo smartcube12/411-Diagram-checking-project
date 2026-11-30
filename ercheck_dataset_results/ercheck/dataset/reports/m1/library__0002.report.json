@@ -3,7 +3,7 @@
   "diagram_id": "library__0002",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00307,
+  "runtime_sec": 0.00332,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -14,7 +14,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_book_publisher_id",
+          "id": "book_publisher_id",
           "name": "book_publisher_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -55,7 +55,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_loan_member_id",
+          "id": "loan_member_id",
           "name": "loan_member_id",
           "kind": "foreign_key",
           "identifying": false,

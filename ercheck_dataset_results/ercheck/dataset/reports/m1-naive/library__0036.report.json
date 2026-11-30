@@ -1,0 +1,50 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0036",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00311,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:member",
+      "confidence": 0.8067,
+      "evidence": "key (name) has 46 duplicate and 0 null values in 150 rows; (member_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "member",
+        "columns": [
+          "member_id"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:loan_isbn:end1",
+      "confidence": 0.52,
+      "evidence": "4 of 200 book entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "loan_isbn",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:member_card_member_id",
+      "confidence": 0.925,
+      "evidence": "only 8% of member_card.member_id values are keys of publisher; 100% are keys of loan",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "member_card_member_id",
+        "end": 1,
+        "entity": "loan",
+        "ref": [
+          "loan_id"
+        ]
+      }
+    }
+  ]
+}

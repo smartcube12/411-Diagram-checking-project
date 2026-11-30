@@ -3,17 +3,17 @@
   "diagram_id": "library__0021",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.003,
+  "runtime_sec": 0.00269,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_member_card_member_id:end1",
+      "target": "rel:member_card_member_id:end1",
       "confidence": 0.7,
       "evidence": "30 of 150 member entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_member_card_member_id",
+        "relationship": "member_card_member_id",
         "end": 1,
         "value": 0
       }
@@ -26,7 +26,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_loan_member_id",
+          "id": "loan_member_id",
           "name": "loan_member_id",
           "kind": "foreign_key",
           "identifying": false,

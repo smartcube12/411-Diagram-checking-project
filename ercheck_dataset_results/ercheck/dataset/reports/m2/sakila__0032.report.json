@@ -3,32 +3,50 @@
   "diagram_id": "sakila__0032",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01015,
+  "runtime_sec": 0.04237,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_inventory_film_id:end1",
-      "confidence": 1.0,
+      "target": "rel:inventory_film_id:end1",
+      "confidence": 0.9991,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_inventory_film_id",
+        "relationship": "inventory_film_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_rental_inventory_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:rental_inventory_id",
+      "confidence": 0.9995,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "rental_inventory_id",
+        "end": 1,
+        "entity": "inventory",
+        "ref": [
+          "inventory_id"
+        ]
+      }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_staff_address_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:staff_address_id",
+      "confidence": 0.9995,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "staff_address_id",
+        "end": 1,
+        "entity": "address",
+        "ref": [
+          "address_id"
+        ]
+      }
     }
   ]
 }

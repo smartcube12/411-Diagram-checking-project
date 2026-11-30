@@ -3,17 +3,17 @@
   "diagram_id": "university__0038",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00131,
+  "runtime_sec": 0.00142,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_enrollment:end0",
+      "target": "rel:enrollment:end0",
       "confidence": 1.0,
-      "evidence": "60 course entities take part more than once (e.g. ('C149',) in 20 instances) but max is 1",
+      "evidence": "60 course entities take part more than once (e.g. C105 in 20 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_enrollment",
+        "relationship": "enrollment",
         "end": 0,
         "value": "N"
       }
@@ -26,7 +26,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_instructor_dept_id",
+          "id": "instructor_dept_id",
           "name": "instructor_dept_id",
           "kind": "foreign_key",
           "identifying": false,

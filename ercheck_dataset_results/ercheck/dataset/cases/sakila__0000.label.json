@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "sakila__0000",
   "source": "sakila",
-  "clean_diagram": "../clean/sakila.diagram.json",
+  "clean_diagram": "../clean/sakila.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",

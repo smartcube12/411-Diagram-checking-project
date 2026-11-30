@@ -1,20 +1,9 @@
-"""Convert an SQLite database into a clean ERCheck diagram.
+"""Turn a SQLite schema into a correct ER diagram.
 
-Mapping rules (reverse engineering of the relational schema):
-  * every table becomes an entity, except junction tables;
-  * a junction table (primary key = exactly the union of two foreign keys)
-    becomes an M:N relationship; its other columns become relationship attributes;
-  * every other foreign key becomes a binary foreign_key relationship;
-  * a table whose primary key strictly contains a foreign key is a weak entity,
-    and that relationship is identifying.
-
-Cardinalities are then calibrated against the data so the clean diagram is
-consistent with it (the "reference design"): an end gets max N only when
-some entity really takes part in several instances, and min 1 only when every
-entity takes part. Injected errors are measured against this reference.
-
-Works on a single .sqlite/.db file or a Spider-style folder
-(database/<db_id>/<db_id>.sqlite).
+Tables become entities, junction tables (key made of two foreign keys) become
+M:N relationships, and the remaining foreign keys become 1:N or 1:1
+relationships. min/max on each end is then set from what the data shows.
+Also works on a Spider-style folder (database/<db>/<db>.sqlite).
 """
 from __future__ import annotations
 
@@ -23,45 +12,58 @@ import os
 import sys
 
 from .data import DataSource, rel_stats
-from .model import DIAGRAM_FORMAT, rel_id, save_diagram, set_data_path
+from .model import save_diagram
+from .plantuml import ident
 
 
 def _resolve(name: str, lookup: dict) -> str | None:
     return lookup.get(name.lower()) if name else None
 
 
-def convert_db(db_path: str, source: str | None = None, warn=print) -> dict:
-    ds = DataSource(db_path)
-    source = source or os.path.splitext(os.path.basename(db_path))[0]
-    tables = ds.tables()
-    lookup = {t.lower(): t for t in tables}
+def resolved_foreign_keys(ds: DataSource, tables: list[str], warn=None) -> dict:
+    """Declared foreign keys with table/column names resolved (case-insensitive).
 
+    Invalid declarations (unknown table or column, which Spider has) are skipped.
+    Returns {table: [{"parent": table, "from": [cols], "to": [cols]}, ...]}.
+    """
+    warn = warn or (lambda m: None)
+    lookup = {t.lower(): t for t in tables}
     cols = {t: ds.columns(t) for t in tables}
     colnames = {t: {c[0].lower(): c[0] for c in cols[t]} for t in tables}
     pk = {t: [c[0] for c in sorted((c for c in cols[t] if c[3] > 0), key=lambda c: c[3])]
           for t in tables}
-
-    # ---- collect valid foreign keys
     fks = {}
     for t in tables:
         good = []
         for fk in ds.foreign_keys(t):
             parent = _resolve(fk["parent"], lookup)
             if parent is None:
-                warn(f"  [{source}] skip FK {t}{fk['from']}: unknown table {fk['parent']}")
+                warn(f"skip FK {t}{fk['from']}: unknown table {fk['parent']}")
                 continue
             frm = [colnames[t].get(c.lower()) for c in fk["from"]]
             to = fk["to"] if all(fk["to"]) else pk[parent]
             to = [colnames[parent].get(str(c).lower()) for c in to]
             if None in frm or None in to or len(frm) != len(to) or not to:
-                warn(f"  [{source}] skip FK {t}{fk['from']}->{parent}{fk['to']}: bad columns")
+                warn(f"skip FK {t}{fk['from']}->{parent}{fk['to']}: bad columns")
                 continue
             if frm in [g["from"] for g in good]:
                 continue
             good.append({"parent": parent, "from": frm, "to": to})
         fks[t] = good
+    return fks
 
-    # ---- junction tables
+
+def convert_db(db_path: str, source: str | None = None, warn=print) -> dict:
+    ds = DataSource(db_path)
+    source = source or os.path.splitext(os.path.basename(db_path))[0]
+    tables = ds.tables()
+
+    cols = {t: ds.columns(t) for t in tables}
+    pk = {t: [c[0] for c in sorted((c for c in cols[t] if c[3] > 0), key=lambda c: c[3])]
+          for t in tables}
+
+    fks = resolved_foreign_keys(ds, tables, lambda m: warn(f"  [{source}] {m}"))
+
     junction = {}
     for t in tables:
         if len(fks[t]) == 2 and pk[t]:
@@ -92,7 +94,7 @@ def convert_db(db_path: str, source: str | None = None, warn=print) -> dict:
                 continue
             used = set(a["from"]) | set(b["from"])
             rels.append({
-                "id": rel_id(t),
+                "id": ident(t),
                 "name": t,
                 "kind": "junction",
                 "identifying": False,
@@ -109,8 +111,8 @@ def convert_db(db_path: str, source: str | None = None, warn=print) -> dict:
             if fk["parent"] not in names:
                 continue
             rels.append({
-                "id": rel_id(t, fk["from"]),
-                "name": f"{t}_{'_'.join(fk['from'])}",
+                "id": ident(f"{t}_{'_'.join(fk['from'])}"),
+                "name": ident(f"{t}_{'_'.join(fk['from'])}"),
                 "kind": "foreign_key",
                 "identifying": set(fk["from"]) < set(pk[t]),
                 "table": t,
@@ -121,7 +123,7 @@ def convert_db(db_path: str, source: str | None = None, warn=print) -> dict:
                 ],
             })
 
-    d = {"format": DIAGRAM_FORMAT, "id": source, "source": source,
+    d = {"id": source, "source": source,
          "data": {"type": "sqlite", "path": os.path.abspath(db_path)},
          "entities": entities, "relationships": rels}
     calibrate(ds, d)
@@ -165,8 +167,7 @@ def convert_all(path: str, out_dir: str, min_relationships: int = 1) -> list[str
         if len(d["relationships"]) < min_relationships:
             print(f"  skip {d['source']}: fewer than {min_relationships} relationships", file=sys.stderr)
             continue
-        out = os.path.join(out_dir, f"{d['source']}.diagram.json")
-        set_data_path(d, db, out)
+        out = os.path.join(out_dir, f"{d['source']}.puml")
         save_diagram(d, out)
         written.append(out)
         print(f"  {d['source']}: {len(d['entities'])} entities, {len(d['relationships'])} relationships")

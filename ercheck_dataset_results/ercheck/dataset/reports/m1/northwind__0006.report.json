@@ -3,7 +3,7 @@
   "diagram_id": "northwind__0006",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.94782,
+  "runtime_sec": 0.97293,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_orders_customerid:end1",
+      "target": "rel:Orders_CustomerID:end1",
       "confidence": 1.0,
-      "evidence": "93 Customers entities take part more than once (e.g. ('FRANS',) in 84 instances) but max is 1",
+      "evidence": "93 Customers entities take part more than once (e.g. FRANS in 84 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_orders_customerid",
+        "relationship": "Orders_CustomerID",
         "end": 1,
         "value": "N"
       }

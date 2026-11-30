@@ -3,17 +3,17 @@
   "diagram_id": "company__0005",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00872,
+  "runtime_sec": 0.01233,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_laptop_emp_id:end1",
-      "confidence": 1.0,
+      "target": "rel:laptop_emp_id:end1",
+      "confidence": 0.9997,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_laptop_emp_id",
+        "relationship": "laptop_emp_id",
         "end": 1,
         "value": 0
       }

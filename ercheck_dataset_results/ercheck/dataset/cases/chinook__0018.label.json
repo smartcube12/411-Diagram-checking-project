@@ -2,6 +2,31 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0018",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
-  "errors": []
+  "clean_diagram": "../clean/chinook.puml",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Playlist",
+      "original": {
+        "primary_key": [
+          "PlaylistId"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "Name"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:PlaylistTrack:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    }
+  ]
 }

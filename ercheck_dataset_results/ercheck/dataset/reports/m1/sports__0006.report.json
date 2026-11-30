@@ -3,17 +3,17 @@
   "diagram_id": "sports__0006",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00187,
+  "runtime_sec": 0.00207,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_game_home_team:end1",
+      "target": "rel:game_home_team:end1",
       "confidence": 1.0,
-      "evidence": "16 team entities take part more than once (e.g. ('11',) in 23 instances) but max is 1",
+      "evidence": "16 team entities take part more than once (e.g. 11 in 23 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_game_home_team",
+        "relationship": "game_home_team",
         "end": 1,
         "value": "N"
       }

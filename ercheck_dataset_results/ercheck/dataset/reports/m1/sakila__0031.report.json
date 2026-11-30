@@ -3,17 +3,17 @@
   "diagram_id": "sakila__0031",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.23876,
+  "runtime_sec": 0.35169,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_rental_customer_id",
+      "target": "rel:rental_customer_id",
       "confidence": 1.0,
-      "evidence": "rental holds the foreign key (each row references one customer), but customer ('148',) is referenced 46 times; the 1 and N sides are swapped",
+      "evidence": "rental holds the foreign key (each row references one customer), but customer 148 is referenced 46 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_rental_customer_id"
+        "relationship": "rental_customer_id"
       }
     },
     {
@@ -24,7 +24,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_rental_inventory_id",
+          "id": "rental_inventory_id",
           "name": "rental_inventory_id",
           "kind": "foreign_key",
           "identifying": false,

@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "ecommerce__0024",
   "source": "ecommerce",
-  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "clean_diagram": "../clean/ecommerce.puml",
   "errors": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_category_parent_cat:end1",
+      "target": "rel:category_parent_cat:end1",
       "original": {
         "min": 0
       },
@@ -16,7 +16,7 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_address_customer_id",
+      "target": "rel:address_customer_id",
       "original": {
         "entity": "customer",
         "ref": [
@@ -32,7 +32,7 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_orders_customer_id:end1",
+      "target": "rel:orders_customer_id:end1",
       "original": {
         "min": 0
       },

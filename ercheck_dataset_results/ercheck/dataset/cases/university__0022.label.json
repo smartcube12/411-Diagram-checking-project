@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "university__0022",
   "source": "university",
-  "clean_diagram": "../clean/university.diagram.json",
+  "clean_diagram": "../clean/university.puml",
   "errors": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_student_major_dept:end0",
+      "target": "rel:student_major_dept:end0",
       "original": {
         "min": 0
       },

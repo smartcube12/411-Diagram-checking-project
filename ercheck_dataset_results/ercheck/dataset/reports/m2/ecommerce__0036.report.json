@@ -3,35 +3,42 @@
   "diagram_id": "ecommerce__0036",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.0097,
+  "runtime_sec": 0.01605,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:address",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "address",
+        "columns": [
+          "addr_id"
+        ]
+      }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_order_item_prod_id:end1",
-      "confidence": 1.0,
+      "target": "rel:order_item_prod_id:end1",
+      "confidence": 0.9991,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_order_item_prod_id",
+        "relationship": "order_item_prod_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_orders_ship_addr:end0",
-      "confidence": 1.0,
+      "target": "rel:orders_ship_addr:end0",
+      "confidence": 0.9998,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_orders_ship_addr",
+        "relationship": "orders_ship_addr",
         "end": 0,
         "value": 0
       }

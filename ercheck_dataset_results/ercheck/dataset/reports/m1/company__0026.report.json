@@ -3,7 +3,7 @@
   "diagram_id": "company__0026",
   "method": "M1-rules",
   "valid": true,
-  "runtime_sec": 0.0014,
+  "runtime_sec": 0.0019,
   "cost_usd": 0.0,
   "findings": []
 }

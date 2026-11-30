@@ -3,7 +3,7 @@
   "diagram_id": "sports__0005",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00208,
+  "runtime_sec": 0.0021,
   "cost_usd": 0.0,
   "findings": [
     {

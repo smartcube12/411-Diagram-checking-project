@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0018",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_works_on:end0",
+      "target": "rel:works_on:end0",
       "original": {
         "max": "N"
       },

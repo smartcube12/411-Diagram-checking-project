@@ -3,7 +3,7 @@
   "diagram_id": "library__0036",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00317,
+  "runtime_sec": 0.00285,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,24 +21,24 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_loan_isbn:end1",
+      "target": "rel:loan_isbn:end1",
       "confidence": 0.52,
       "evidence": "4 of 200 book entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_loan_isbn",
+        "relationship": "loan_isbn",
         "end": 1,
         "value": 0
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_member_card_member_id",
+      "target": "rel:member_card_member_id",
       "confidence": 0.925,
       "evidence": "only 8% of member_card.member_id values are keys of publisher; 100% are keys of loan",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_member_card_member_id",
+        "relationship": "member_card_member_id",
         "end": 1,
         "entity": "loan",
         "ref": [

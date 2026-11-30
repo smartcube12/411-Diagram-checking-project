@@ -1,0 +1,25 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0034",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.02994,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:Invoice_CustomerId",
+      "confidence": 0.6949,
+      "evidence": "only 31% of Invoice.CustomerId values are keys of Playlist; 100% are keys of Customer",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Invoice_CustomerId",
+        "end": 1,
+        "entity": "Customer",
+        "ref": [
+          "CustomerId"
+        ]
+      }
+    }
+  ]
+}

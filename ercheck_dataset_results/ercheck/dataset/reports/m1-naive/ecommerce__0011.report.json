@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0011",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.01135,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:review_customer_id:end1",
+      "confidence": 0.696,
+      "evidence": "49 of 250 customer entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "review_customer_id",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

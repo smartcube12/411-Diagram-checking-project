@@ -3,18 +3,18 @@
   "diagram_id": "northwind__0038",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00891,
+  "runtime_sec": 0.01273,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:Territories(RegionID)->Regions",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "confidence": 0.9673,
+      "evidence": "model probability 0.97",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_territories_regionid",
+          "id": "Territories_RegionID",
           "name": "Territories_RegionID",
           "kind": "foreign_key",
           "identifying": false,

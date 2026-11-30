@@ -3,27 +3,27 @@
   "diagram_id": "library__0024",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.003,
+  "runtime_sec": 0.00234,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_loan_member_id",
+      "target": "rel:loan_member_id",
       "confidence": 1.0,
-      "evidence": "loan holds the foreign key (each row references one member), but member ('110',) is referenced 13 times; the 1 and N sides are swapped",
+      "evidence": "loan holds the foreign key (each row references one member), but member 110 is referenced 13 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_loan_member_id"
+        "relationship": "loan_member_id"
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_member_card_member_id:end1",
+      "target": "rel:member_card_member_id:end1",
       "confidence": 0.7,
       "evidence": "30 of 150 member entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_member_card_member_id",
+        "relationship": "member_card_member_id",
         "end": 1,
         "value": 0
       }
@@ -36,7 +36,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_loan_isbn",
+          "id": "loan_isbn",
           "name": "loan_isbn",
           "kind": "foreign_key",
           "identifying": false,

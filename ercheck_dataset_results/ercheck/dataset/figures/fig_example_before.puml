@@ -1,0 +1,24 @@
+@startchen
+' data: /home/claude/ercheck/dataset/dbs/chinook.sqlite
+' ercheck: source=chinook
+entity Album #FFCDD2 {
+  AlbumId <<key>>
+  ArtistId
+}
+entity Artist #FFCDD2 {
+  ArtistId <<key>>
+}
+entity Genre {
+  GenreId <<key>>
+}
+entity Invoice {
+  InvoiceId <<key>>
+}
+entity InvoiceLine {
+  InvoiceLineId <<key>>
+}
+relationship InvoiceLine_InvoiceId #FFCDD2 {
+}
+InvoiceLine_InvoiceId =(1,1)= InvoiceLine #red
+InvoiceLine_InvoiceId =(1,N)= Genre #red
+@endchen

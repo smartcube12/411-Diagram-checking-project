@@ -1,0 +1,49 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0035",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.01063,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:appointment",
+      "confidence": 1.0,
+      "evidence": "key (room_no) has 870 duplicate and 0 null values in 900 rows; (appt_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "appointment",
+        "columns": [
+          "appt_id"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:bed",
+      "confidence": 1.0,
+      "evidence": "key (kind) has 67 duplicate and 0 null values in 69 rows; (ward_id, bed_no) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "bed",
+        "columns": [
+          "ward_id",
+          "bed_no"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:admission_ward_id_bed_no:end1",
+      "confidence": 1.0,
+      "evidence": "55 bed entities take part more than once (e.g. (1, 2) in 8 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "admission_ward_id_bed_no",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

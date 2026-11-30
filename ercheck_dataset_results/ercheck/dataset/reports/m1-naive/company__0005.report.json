@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0005",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00153,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:laptop_emp_id:end1",
+      "confidence": 0.6667,
+      "evidence": "30 of 180 employee entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "laptop_emp_id",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

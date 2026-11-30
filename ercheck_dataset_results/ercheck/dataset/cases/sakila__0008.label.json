@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "sakila__0008",
   "source": "sakila",
-  "clean_diagram": "../clean/sakila.diagram.json",
+  "clean_diagram": "../clean/sakila.puml",
   "errors": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_inventory_film_id",
+      "target": "rel:inventory_film_id",
       "original": {
         "max": [
           "1",
@@ -39,7 +39,7 @@
       "target": "link:city(country_id)->country",
       "original": {
         "relationship": {
-          "id": "R_city_country_id",
+          "id": "city_country_id",
           "name": "city_country_id",
           "kind": "foreign_key",
           "identifying": false,

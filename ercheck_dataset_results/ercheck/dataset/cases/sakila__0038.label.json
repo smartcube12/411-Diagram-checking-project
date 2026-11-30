@@ -2,6 +2,6 @@
   "format": "ercheck-label/1",
   "diagram_id": "sakila__0038",
   "source": "sakila",
-  "clean_diagram": "../clean/sakila.diagram.json",
+  "clean_diagram": "../clean/sakila.puml",
   "errors": []
 }

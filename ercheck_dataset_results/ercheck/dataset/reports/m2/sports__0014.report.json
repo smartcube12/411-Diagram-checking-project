@@ -3,29 +3,29 @@
   "diagram_id": "sports__0014",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01049,
+  "runtime_sec": 0.00877,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_player_team_id:end1",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "target": "rel:player_team_id:end1",
+      "confidence": 0.9911,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_max",
-        "relationship": "R_player_team_id",
+        "relationship": "player_team_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_player_stat:end0",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "target": "rel:player_stat:end0",
+      "confidence": 0.9767,
+      "evidence": "model probability 0.98",
       "fix": {
         "op": "set_min",
-        "relationship": "R_player_stat",
+        "relationship": "player_stat",
         "end": 0,
         "value": 0
       }
@@ -33,12 +33,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:game(week)->coach",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "confidence": 0.9881,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_game_week",
+          "id": "game_week",
           "name": "game_week",
           "kind": "foreign_key",
           "identifying": false,
@@ -73,13 +73,54 @@
     },
     {
       "type": "MISSING_RELATIONSHIP",
-      "target": "link:game(away_team)->coach",
-      "confidence": 0.9986,
-      "evidence": "model probability 1.00",
+      "target": "link:game(week)->team",
+      "confidence": 0.686,
+      "evidence": "model probability 0.69",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_game_away_team",
+          "id": "game_week",
+          "name": "game_week",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "game",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "game",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "game_id"
+              ],
+              "ref": [
+                "game_id"
+              ]
+            },
+            {
+              "entity": "team",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "week"
+              ],
+              "ref": [
+                "team_id"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:game(away_team)->coach",
+      "confidence": 0.9611,
+      "evidence": "model probability 0.96",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "game_away_team",
           "name": "game_away_team",
           "kind": "foreign_key",
           "identifying": false,
@@ -115,12 +156,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:game(away_team)->team",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "confidence": 0.9881,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_game_away_team",
+          "id": "game_away_team",
           "name": "game_away_team",
           "kind": "foreign_key",
           "identifying": false,
@@ -147,6 +188,47 @@
               ],
               "ref": [
                 "team_id"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:game(away_team)->venue",
+      "confidence": 0.7643,
+      "evidence": "model probability 0.76",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "game_away_team",
+          "name": "game_away_team",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "game",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "game",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "game_id"
+              ],
+              "ref": [
+                "game_id"
+              ]
+            },
+            {
+              "entity": "venue",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "away_team"
+              ],
+              "ref": [
+                "venue_id"
               ]
             }
           ]

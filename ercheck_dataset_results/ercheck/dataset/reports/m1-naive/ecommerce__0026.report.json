@@ -1,0 +1,64 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0026",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.05058,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:review",
+      "confidence": 1.0,
+      "evidence": "key (body) has 399 duplicate and 0 null values in 400 rows; (review_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "review",
+        "columns": [
+          "review_id"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:review(prod_id)->product",
+      "confidence": 1.0,
+      "evidence": "100% of review.prod_id values are keys of product.prod_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "review_prod_id",
+          "name": "review_prod_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "review",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "review",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "body"
+              ],
+              "ref": [
+                "body"
+              ]
+            },
+            {
+              "entity": "product",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "prod_id"
+              ],
+              "ref": [
+                "prod_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

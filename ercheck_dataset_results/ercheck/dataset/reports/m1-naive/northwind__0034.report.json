@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0034",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.8385,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:Employees_ReportsTo",
+      "confidence": 1.0,
+      "evidence": "Employees holds the foreign key (each row references one Employees), but Employees 2 is referenced 5 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "Employees_ReportsTo"
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:Products_CategoryID",
+      "confidence": 1.0,
+      "evidence": "only 0% of Products.CategoryID values are keys of Orders; 100% are keys of Categories",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Products_CategoryID",
+        "end": 1,
+        "entity": "Categories",
+        "ref": [
+          "CategoryID"
+        ]
+      }
+    }
+  ]
+}

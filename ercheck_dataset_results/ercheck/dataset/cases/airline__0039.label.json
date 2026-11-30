@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "airline__0039",
   "source": "airline",
-  "clean_diagram": "../clean/airline.diagram.json",
+  "clean_diagram": "../clean/airline.puml",
   "errors": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_flight_aircraft",
+      "target": "rel:flight_aircraft",
       "original": {
         "max": [
           "1",
@@ -25,7 +25,7 @@
       "target": "link:pilot(base_airport)->airport",
       "original": {
         "relationship": {
-          "id": "R_pilot_base_airport",
+          "id": "pilot_base_airport",
           "name": "pilot_base_airport",
           "kind": "foreign_key",
           "identifying": false,
@@ -64,7 +64,7 @@
       "target": "link:flight(origin)->airport",
       "original": {
         "relationship": {
-          "id": "R_flight_origin",
+          "id": "flight_origin",
           "name": "flight_origin",
           "kind": "foreign_key",
           "identifying": false,

@@ -3,7 +3,7 @@
   "diagram_id": "hospital__0039",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00404,
+  "runtime_sec": 0.0045,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_admission_pat_id",
+      "target": "rel:admission_pat_id",
       "confidence": 0.9319,
       "evidence": "only 7% of admission.pat_id values are keys of doctor; 100% are keys of appointment",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_admission_pat_id",
+        "relationship": "admission_pat_id",
         "end": 1,
         "entity": "appointment",
         "ref": [
@@ -36,12 +36,12 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_bed_ward_id:end1",
+      "target": "rel:bed_ward_id:end1",
       "confidence": 1.0,
-      "evidence": "10 ward entities take part more than once (e.g. ('10',) in 10 instances) but max is 1",
+      "evidence": "10 ward entities take part more than once (e.g. 10 in 10 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_bed_ward_id",
+        "relationship": "bed_ward_id",
         "end": 1,
         "value": "N"
       }

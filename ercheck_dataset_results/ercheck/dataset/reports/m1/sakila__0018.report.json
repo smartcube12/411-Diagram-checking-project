@@ -3,7 +3,7 @@
   "diagram_id": "sakila__0018",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.22639,
+  "runtime_sec": 0.23067,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -14,7 +14,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_rental_inventory_id",
+          "id": "rental_inventory_id",
           "name": "rental_inventory_id",
           "kind": "foreign_key",
           "identifying": false,

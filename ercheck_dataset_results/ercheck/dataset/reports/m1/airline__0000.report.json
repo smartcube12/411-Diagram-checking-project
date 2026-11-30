@@ -3,17 +3,17 @@
   "diagram_id": "airline__0000",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.01235,
+  "runtime_sec": 0.00842,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_flight_origin:end1",
+      "target": "rel:flight_origin:end1",
       "confidence": 1.0,
-      "evidence": "12 airport entities take part more than once (e.g. ('JFK',) in 56 instances) but max is 1",
+      "evidence": "12 airport entities take part more than once (e.g. JFK in 56 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_flight_origin",
+        "relationship": "flight_origin",
         "end": 1,
         "value": "N"
       }

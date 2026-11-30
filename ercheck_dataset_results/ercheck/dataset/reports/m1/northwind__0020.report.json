@@ -3,7 +3,7 @@
   "diagram_id": "northwind__0020",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.83405,
+  "runtime_sec": 0.95159,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_territories_regionid",
+      "target": "rel:Territories_RegionID",
       "confidence": 1.0,
       "evidence": "only 0% of Territories.RegionID values are keys of Orders; 100% are keys of Regions",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_territories_regionid",
+        "relationship": "Territories_RegionID",
         "end": 1,
         "entity": "Regions",
         "ref": [

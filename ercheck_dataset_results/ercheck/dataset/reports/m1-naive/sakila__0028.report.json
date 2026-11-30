@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0028",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.32311,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:inventory_film_id:end1",
+      "confidence": 1.0,
+      "evidence": "958 film entities take part more than once (e.g. 1 in 8 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "inventory_film_id",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "sakila__0006",
   "source": "sakila",
-  "clean_diagram": "../clean/sakila.diagram.json",
+  "clean_diagram": "../clean/sakila.puml",
   "errors": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_rental_customer_id",
+      "target": "rel:rental_customer_id",
       "original": {
         "entity": "customer",
         "ref": [
@@ -22,7 +22,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_payment_staff_id:end1",
+      "target": "rel:payment_staff_id:end1",
       "original": {
         "max": "N"
       },
@@ -35,7 +35,7 @@
       "target": "link:payment(customer_id)->customer",
       "original": {
         "relationship": {
-          "id": "R_payment_customer_id",
+          "id": "payment_customer_id",
           "name": "payment_customer_id",
           "kind": "foreign_key",
           "identifying": false,

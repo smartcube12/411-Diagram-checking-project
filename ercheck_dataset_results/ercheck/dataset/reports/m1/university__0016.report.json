@@ -3,17 +3,17 @@
   "diagram_id": "university__0016",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00121,
+  "runtime_sec": 0.00144,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_student_advisor_id",
+      "target": "rel:student_advisor_id",
       "confidence": 0.8,
       "evidence": "only 20% of student.advisor_id values are keys of department; 100% are keys of instructor",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_student_advisor_id",
+        "relationship": "student_advisor_id",
         "end": 1,
         "entity": "instructor",
         "ref": [
@@ -23,12 +23,12 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_student_major_dept",
+      "target": "rel:student_major_dept",
       "confidence": 1.0,
-      "evidence": "student holds the foreign key (each row references one department), but department ('4',) is referenced 45 times; the 1 and N sides are swapped",
+      "evidence": "student holds the foreign key (each row references one department), but department 4 is referenced 45 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_student_major_dept"
+        "relationship": "student_major_dept"
       }
     },
     {
@@ -39,7 +39,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_instructor_dept_id",
+          "id": "instructor_dept_id",
           "name": "instructor_dept_id",
           "kind": "foreign_key",
           "identifying": false,

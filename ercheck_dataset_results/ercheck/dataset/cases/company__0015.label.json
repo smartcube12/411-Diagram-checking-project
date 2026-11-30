@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0015",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_laptop_emp_id:end1",
+      "target": "rel:laptop_emp_id:end1",
       "original": {
         "min": 0
       },
@@ -16,7 +16,7 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employee_manager_id:end1",
+      "target": "rel:employee_manager_id:end1",
       "original": {
         "min": 0
       },
@@ -26,7 +26,7 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_dependent_emp_id",
+      "target": "rel:dependent_emp_id",
       "original": {
         "entity": "employee",
         "ref": [

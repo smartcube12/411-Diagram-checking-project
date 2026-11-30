@@ -2,66 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0021",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
-      "type": "MISSING_RELATIONSHIP",
-      "target": "link:Track(MediaTypeId)->MediaType",
-      "original": {
-        "relationship": {
-          "id": "R_track_mediatypeid",
-          "name": "Track_MediaTypeId",
-          "kind": "foreign_key",
-          "identifying": false,
-          "table": "Track",
-          "attributes": [],
-          "ends": [
-            {
-              "entity": "Track",
-              "min": 1,
-              "max": "1",
-              "via": [
-                "TrackId"
-              ],
-              "ref": [
-                "TrackId"
-              ]
-            },
-            {
-              "entity": "MediaType",
-              "min": 1,
-              "max": "N",
-              "via": [
-                "MediaTypeId"
-              ],
-              "ref": [
-                "MediaTypeId"
-              ]
-            }
-          ]
-        }
-      },
-      "mutated": null
-    },
-    {
-      "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoice_customerid",
-      "original": {
-        "entity": "Customer",
-        "ref": [
-          "CustomerId"
-        ]
-      },
-      "mutated": {
-        "entity": "Employee",
-        "ref": [
-          "EmployeeId"
-        ]
-      }
-    },
-    {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_invoiceline_invoiceid",
+      "target": "rel:Track_AlbumId",
       "original": {
         "max": [
           "1",

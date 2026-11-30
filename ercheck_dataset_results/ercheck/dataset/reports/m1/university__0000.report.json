@@ -3,29 +3,29 @@
   "diagram_id": "university__0000",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00526,
+  "runtime_sec": 0.00511,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_instructor_dept_id:end1",
+      "target": "rel:instructor_dept_id:end1",
       "confidence": 0.625,
       "evidence": "1 of 8 department entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_instructor_dept_id",
+        "relationship": "instructor_dept_id",
         "end": 1,
         "value": 0
       }
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_student_major_dept",
+      "target": "rel:student_major_dept",
       "confidence": 1.0,
-      "evidence": "student holds the foreign key (each row references one department), but department ('4',) is referenced 45 times; the 1 and N sides are swapped",
+      "evidence": "student holds the foreign key (each row references one department), but department 4 is referenced 45 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_student_major_dept"
+        "relationship": "student_major_dept"
       }
     }
   ]

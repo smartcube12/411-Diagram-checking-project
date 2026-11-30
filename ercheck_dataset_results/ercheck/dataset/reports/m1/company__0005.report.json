@@ -3,17 +3,17 @@
   "diagram_id": "company__0005",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00247,
+  "runtime_sec": 0.00239,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_laptop_emp_id:end1",
+      "target": "rel:laptop_emp_id:end1",
       "confidence": 0.6667,
       "evidence": "30 of 180 employee entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_laptop_emp_id",
+        "relationship": "laptop_emp_id",
         "end": 1,
         "value": 0
       }

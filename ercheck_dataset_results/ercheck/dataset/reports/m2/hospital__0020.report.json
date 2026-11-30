@@ -3,77 +3,45 @@
   "diagram_id": "hospital__0020",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.0091,
+  "runtime_sec": 0.01003,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_appointment_doc_id:end1",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "target": "rel:appointment_doc_id:end1",
+      "confidence": 0.9884,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_max",
-        "relationship": "R_appointment_doc_id",
+        "relationship": "appointment_doc_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_appointment_pat_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
-    },
-    {
-      "type": "MISSING_RELATIONSHIP",
-      "target": "link:appointment(room_no)->doctor",
-      "confidence": 0.5768,
-      "evidence": "model probability 0.58",
+      "target": "rel:appointment_pat_id",
+      "confidence": 0.9995,
+      "evidence": "model probability 1.00",
       "fix": {
-        "op": "add_relationship",
-        "relationship": {
-          "id": "R_appointment_room_no",
-          "name": "appointment_room_no",
-          "kind": "foreign_key",
-          "identifying": false,
-          "table": "appointment",
-          "attributes": [],
-          "ends": [
-            {
-              "entity": "appointment",
-              "min": 0,
-              "max": "1",
-              "via": [
-                "appt_id"
-              ],
-              "ref": [
-                "appt_id"
-              ]
-            },
-            {
-              "entity": "doctor",
-              "min": 0,
-              "max": "N",
-              "via": [
-                "room_no"
-              ],
-              "ref": [
-                "doc_id"
-              ]
-            }
-          ]
-        }
+        "op": "set_reference",
+        "relationship": "appointment_pat_id",
+        "end": 1,
+        "entity": "patient",
+        "ref": [
+          "pat_id"
+        ]
       }
     },
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:ward(floor)->specialty",
-      "confidence": 0.9892,
-      "evidence": "model probability 0.99",
+      "confidence": 0.818,
+      "evidence": "model probability 0.82",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_ward_floor",
+          "id": "ward_floor",
           "name": "ward_floor",
           "kind": "foreign_key",
           "identifying": false,

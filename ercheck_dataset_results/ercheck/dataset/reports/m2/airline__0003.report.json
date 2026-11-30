@@ -3,38 +3,47 @@
   "diagram_id": "airline__0003",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00962,
+  "runtime_sec": 0.01276,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_flight_aircraft:end0",
-      "confidence": 1.0,
+      "target": "rel:flight_aircraft:end0",
+      "confidence": 0.9993,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_flight_aircraft",
+        "relationship": "flight_aircraft",
         "end": 0,
         "value": 0
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_flight_crew:end1",
-      "confidence": 0.9998,
-      "evidence": "model probability 1.00",
+      "target": "rel:flight_crew:end1",
+      "confidence": 0.857,
+      "evidence": "model probability 0.86",
       "fix": {
         "op": "set_max",
-        "relationship": "R_flight_crew",
+        "relationship": "flight_crew",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_flight_dest",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:flight_dest",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "flight_dest",
+        "end": 1,
+        "entity": "airport",
+        "ref": [
+          "code"
+        ]
+      }
     }
   ]
 }

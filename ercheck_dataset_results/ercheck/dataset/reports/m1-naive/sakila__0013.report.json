@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0013",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.41205,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:rental",
+      "confidence": 0.5143,
+      "evidence": "key (rental_date) has 229 duplicate and 0 null values in 16044 rows; (rental_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "rental",
+        "columns": [
+          "rental_id"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:film_language_id:end1",
+      "confidence": 1.0,
+      "evidence": "5 of 6 language entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "film_language_id",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

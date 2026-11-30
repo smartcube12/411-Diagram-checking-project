@@ -3,17 +3,17 @@
   "diagram_id": "ecommerce__0029",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01355,
+  "runtime_sec": 0.01991,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_review_customer_id:end1",
-      "confidence": 1.0,
+      "target": "rel:review_customer_id:end1",
+      "confidence": 0.9983,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_review_customer_id",
+        "relationship": "review_customer_id",
         "end": 1,
         "value": "N"
       }
@@ -21,12 +21,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:product(cat_id)->category",
-      "confidence": 1.0,
+      "confidence": 0.9995,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_product_cat_id",
+          "id": "product_cat_id",
           "name": "product_cat_id",
           "kind": "foreign_key",
           "identifying": false,

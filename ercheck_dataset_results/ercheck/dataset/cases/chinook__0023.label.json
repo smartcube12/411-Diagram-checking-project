@@ -2,95 +2,56 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0023",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
-      "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_track_mediatypeid",
+      "type": "WRONG_REFERENCE",
+      "target": "rel:InvoiceLine_InvoiceId",
       "original": {
-        "max": [
-          "1",
-          "N"
+        "entity": "Invoice",
+        "ref": [
+          "InvoiceId"
         ]
       },
       "mutated": {
-        "max": [
-          "N",
-          "1"
+        "entity": "Customer",
+        "ref": [
+          "CustomerId"
         ]
       }
     },
     {
       "type": "MISSING_RELATIONSHIP",
-      "target": "link:InvoiceLine(InvoiceId)->Invoice",
+      "target": "link:Album(ArtistId)->Artist",
       "original": {
         "relationship": {
-          "id": "R_invoiceline_invoiceid",
-          "name": "InvoiceLine_InvoiceId",
+          "id": "Album_ArtistId",
+          "name": "Album_ArtistId",
           "kind": "foreign_key",
           "identifying": false,
-          "table": "InvoiceLine",
+          "table": "Album",
           "attributes": [],
           "ends": [
             {
-              "entity": "InvoiceLine",
+              "entity": "Album",
               "min": 1,
               "max": "1",
               "via": [
-                "InvoiceLineId"
+                "AlbumId"
               ],
               "ref": [
-                "InvoiceLineId"
+                "AlbumId"
               ]
             },
             {
-              "entity": "Invoice",
-              "min": 1,
-              "max": "N",
-              "via": [
-                "InvoiceId"
-              ],
-              "ref": [
-                "InvoiceId"
-              ]
-            }
-          ]
-        }
-      },
-      "mutated": null
-    },
-    {
-      "type": "MISSING_RELATIONSHIP",
-      "target": "link:Employee(ReportsTo)->Employee",
-      "original": {
-        "relationship": {
-          "id": "R_employee_reportsto",
-          "name": "Employee_ReportsTo",
-          "kind": "foreign_key",
-          "identifying": false,
-          "table": "Employee",
-          "attributes": [],
-          "ends": [
-            {
-              "entity": "Employee",
-              "min": 0,
-              "max": "1",
-              "via": [
-                "EmployeeId"
-              ],
-              "ref": [
-                "EmployeeId"
-              ]
-            },
-            {
-              "entity": "Employee",
+              "entity": "Artist",
               "min": 0,
               "max": "N",
               "via": [
-                "ReportsTo"
+                "ArtistId"
               ],
               "ref": [
-                "EmployeeId"
+                "ArtistId"
               ]
             }
           ]

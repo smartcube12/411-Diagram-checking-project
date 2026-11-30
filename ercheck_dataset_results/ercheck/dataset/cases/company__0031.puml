@@ -1,0 +1,55 @@
+@startchen
+' ercheck: data=../dbs/company.sqlite
+' ercheck: source=company
+entity department {
+  dept_no <<key>>
+  dname
+  floor
+}
+entity dependent <<weak>> {
+  dependent_key <<key>> {
+    emp_id
+    dep_name
+  }
+  relation
+}
+entity employee {
+  emp_id <<key>>
+  name
+  level
+}
+entity laptop {
+  asset_tag <<key>>
+  model
+}
+entity project {
+  proj_id <<key>>
+  pname
+  budget
+}
+relationship dependent_emp_id <<identifying>> {
+}
+relationship employee_manager_id {
+}
+relationship employee_dept_no {
+}
+relationship laptop_emp_id {
+}
+relationship project_dept_no {
+}
+relationship works_on {
+  hours
+}
+dependent_emp_id =(1,1)= dependent
+dependent_emp_id -(0,N)- employee
+employee_manager_id -(0,1)- employee
+employee_manager_id =(1,N)= employee
+employee_dept_no =(1,N)= employee
+employee_dept_no =(1,1)= department
+laptop_emp_id =(1,1)= laptop
+laptop_emp_id -(0,1)- employee
+project_dept_no =(1,1)= project
+project_dept_no =(1,N)= department
+works_on =(1,N)= project
+works_on -(0,N)- employee
+@endchen

@@ -1,0 +1,33 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0007",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.99995,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Customers",
+      "confidence": 1.0,
+      "evidence": "key (Country) has 70 duplicate and 2 null values in 93 rows; (CustomerID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Customers",
+        "columns": [
+          "CustomerID"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:Products_CategoryID",
+      "confidence": 1.0,
+      "evidence": "Products holds the foreign key (each row references one Categories), but Categories 3 is referenced 13 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "Products_CategoryID"
+      }
+    }
+  ]
+}

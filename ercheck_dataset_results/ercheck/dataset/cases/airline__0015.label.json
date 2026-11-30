@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "airline__0015",
   "source": "airline",
-  "clean_diagram": "../clean/airline.diagram.json",
+  "clean_diagram": "../clean/airline.puml",
   "errors": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_flight_aircraft:end0",
+      "target": "rel:flight_aircraft:end0",
       "original": {
         "min": 0
       },
@@ -16,7 +16,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_flight_dest:end1",
+      "target": "rel:flight_dest:end1",
       "original": {
         "max": "N"
       },
@@ -26,7 +26,7 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_flight_origin",
+      "target": "rel:flight_origin",
       "original": {
         "max": [
           "1",

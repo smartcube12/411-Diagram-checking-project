@@ -3,17 +3,17 @@
   "diagram_id": "chinook__0007",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.04486,
+  "runtime_sec": 0.02843,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_album_artistid:end1",
+      "target": "rel:Album_ArtistId:end1",
       "confidence": 0.7036,
-      "evidence": "56 Artist entities take part more than once (e.g. ('90',) in 21 instances) but max is 1",
+      "evidence": "56 Artist entities take part more than once (e.g. 90 in 21 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_album_artistid",
+        "relationship": "Album_ArtistId",
         "end": 1,
         "value": "N"
       }

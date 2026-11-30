@@ -1,0 +1,51 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0018",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00291,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:member_card(member_id)->member",
+      "confidence": 1.0,
+      "evidence": "100% of member_card.member_id values are keys of member.member_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "member_card_member_id",
+          "name": "member_card_member_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "member_card",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "member_card",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "card_no"
+              ],
+              "ref": [
+                "card_no"
+              ]
+            },
+            {
+              "entity": "member",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "member_id"
+              ],
+              "ref": [
+                "member_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

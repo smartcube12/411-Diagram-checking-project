@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0004",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:laptop(emp_id)->employee",
       "original": {
         "relationship": {
-          "id": "R_laptop_emp_id",
+          "id": "laptop_emp_id",
           "name": "laptop_emp_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -48,7 +48,7 @@
       "target": "link:employee(dept_no)->department",
       "original": {
         "relationship": {
-          "id": "R_employee_dept_no",
+          "id": "employee_dept_no",
           "name": "employee_dept_no",
           "kind": "foreign_key",
           "identifying": false,
@@ -87,7 +87,7 @@
       "target": "link:project(dept_no)->department",
       "original": {
         "relationship": {
-          "id": "R_project_dept_no",
+          "id": "project_dept_no",
           "name": "project_dept_no",
           "kind": "foreign_key",
           "identifying": false,

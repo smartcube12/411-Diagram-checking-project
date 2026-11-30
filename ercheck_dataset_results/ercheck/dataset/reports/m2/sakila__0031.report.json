@@ -3,28 +3,28 @@
   "diagram_id": "sakila__0031",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01021,
+  "runtime_sec": 0.01192,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_rental_customer_id",
-      "confidence": 1.0,
+      "target": "rel:rental_customer_id",
+      "confidence": 0.9996,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_rental_customer_id"
+        "relationship": "rental_customer_id"
       }
     },
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:rental(inventory_id)->inventory",
-      "confidence": 1.0,
+      "confidence": 0.9978,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_rental_inventory_id",
+          "id": "rental_inventory_id",
           "name": "rental_inventory_id",
           "kind": "foreign_key",
           "identifying": false,

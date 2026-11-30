@@ -1,0 +1,51 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0038",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.94743,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Territories(RegionID)->Regions",
+      "confidence": 1.0,
+      "evidence": "100% of Territories.RegionID values are keys of Regions.RegionID (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "Territories_RegionID",
+          "name": "Territories_RegionID",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Territories",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Territories",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "TerritoryID"
+              ],
+              "ref": [
+                "TerritoryID"
+              ]
+            },
+            {
+              "entity": "Regions",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "RegionID"
+              ],
+              "ref": [
+                "RegionID"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

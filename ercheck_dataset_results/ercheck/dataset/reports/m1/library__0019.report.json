@@ -3,29 +3,29 @@
   "diagram_id": "library__0019",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00276,
+  "runtime_sec": 0.00231,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_book_author:end0",
+      "target": "rel:book_author:end0",
       "confidence": 1.0,
-      "evidence": "71 author entities take part more than once (e.g. ('14',) in 9 instances) but max is 1",
+      "evidence": "71 author entities take part more than once (e.g. 14 in 9 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_book_author",
+        "relationship": "book_author",
         "end": 0,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_loan_member_id:end1",
+      "target": "rel:loan_member_id:end1",
       "confidence": 1.0,
-      "evidence": "146 member entities take part more than once (e.g. ('110',) in 13 instances) but max is 1",
+      "evidence": "146 member entities take part more than once (e.g. 110 in 13 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_loan_member_id",
+        "relationship": "loan_member_id",
         "end": 1,
         "value": "N"
       }
@@ -38,7 +38,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_book_publisher_id",
+          "id": "book_publisher_id",
           "name": "book_publisher_id",
           "kind": "foreign_key",
           "identifying": false,

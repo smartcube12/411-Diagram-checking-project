@@ -37,7 +37,7 @@ from collections import defaultdict
 
 from ..data import DataSource, rel_stats
 from ..inject import affinity, col_type
-from ..model import (finding, load_diagram, load_json, rel_id, save_json,
+from ..model import (diagram_files, label_path, finding, load_diagram, load_json, rel_id, save_json,
                      target_end, target_entity, target_link, target_rel, new_report)
 from .base import Validator
 from .rules import key_name_score, name_score
@@ -307,13 +307,12 @@ def crossval(cases_dir: str, out_dir: str, threshold: float = 0.5, sample_rows=N
 
 
 def collect_all(cases_dir, sample_rows=None, seed=0):
-    from glob import glob
     from ..model import data_path
     cache, items = {}, []
-    files = sorted(glob(os.path.join(cases_dir, "*.diagram.json")))
+    files = diagram_files(cases_dir)
     for i, f in enumerate(files, 1):
         d = load_diagram(f)
-        lab = load_json(f.replace(".diagram.json", ".label.json"))
+        lab = load_json(label_path(f))
         gold = {e["target"]: e["type"] for e in lab["errors"]}
         p = data_path(d)
         if p not in cache:

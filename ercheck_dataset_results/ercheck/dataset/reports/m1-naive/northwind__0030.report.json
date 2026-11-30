@@ -1,0 +1,25 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0030",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.93302,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:Products_CategoryID",
+      "confidence": 1.0,
+      "evidence": "only 0% of Products.CategoryID values are keys of Orders; 100% are keys of Categories",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Products_CategoryID",
+        "end": 1,
+        "entity": "Categories",
+        "ref": [
+          "CategoryID"
+        ]
+      }
+    }
+  ]
+}

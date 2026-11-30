@@ -3,19 +3,48 @@
   "diagram_id": "company__0030",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00138,
+  "runtime_sec": 0.00159,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_project_dept_no:end1",
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:project(dept_no)->department",
       "confidence": 1.0,
-      "evidence": "9 department entities take part more than once (e.g. ('5',) in 8 instances) but max is 1",
+      "evidence": "100% of project.dept_no values are keys of department.dept_no (name match 1.0) but no relationship is drawn",
       "fix": {
-        "op": "set_max",
-        "relationship": "R_project_dept_no",
-        "end": 1,
-        "value": "N"
+        "op": "add_relationship",
+        "relationship": {
+          "id": "project_dept_no",
+          "name": "project_dept_no",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "project",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "project",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "proj_id"
+              ],
+              "ref": [
+                "proj_id"
+              ]
+            },
+            {
+              "entity": "department",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "dept_no"
+              ],
+              "ref": [
+                "dept_no"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

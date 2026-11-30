@@ -3,17 +3,17 @@
   "diagram_id": "university__0036",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00111,
+  "runtime_sec": 0.00126,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_instructor_dept_id",
+      "target": "rel:instructor_dept_id",
       "confidence": 1.0,
-      "evidence": "instructor holds the foreign key (each row references one department), but department ('4',) is referenced 8 times; the 1 and N sides are swapped",
+      "evidence": "instructor holds the foreign key (each row references one department), but department 4 is referenced 8 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_instructor_dept_id"
+        "relationship": "instructor_dept_id"
       }
     }
   ]

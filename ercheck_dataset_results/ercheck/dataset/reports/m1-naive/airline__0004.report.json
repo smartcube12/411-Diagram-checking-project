@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0004",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00203,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:flight_aircraft:end0",
+      "confidence": 0.548,
+      "evidence": "24 of 500 flight entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "flight_aircraft",
+        "end": 0,
+        "value": 0
+      }
+    }
+  ]
+}

@@ -3,29 +3,43 @@
   "diagram_id": "northwind__0027",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.009,
+  "runtime_sec": 0.03589,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:Orders",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Orders",
+        "columns": [
+          "OrderID"
+        ]
+      }
     },
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:Suppliers",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Suppliers",
+        "columns": [
+          "SupplierID"
+        ]
+      }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employees_reportsto:end1",
-      "confidence": 1.0,
+      "target": "rel:Employees_ReportsTo:end1",
+      "confidence": 0.9982,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_employees_reportsto",
+        "relationship": "Employees_ReportsTo",
         "end": 1,
         "value": 0
       }
@@ -33,12 +47,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:Employees(Region)->Suppliers",
-      "confidence": 0.9281,
-      "evidence": "model probability 0.93",
+      "confidence": 0.9716,
+      "evidence": "model probability 0.97",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_employees_region",
+          "id": "Employees_Region",
           "name": "Employees_Region",
           "kind": "foreign_key",
           "identifying": false,

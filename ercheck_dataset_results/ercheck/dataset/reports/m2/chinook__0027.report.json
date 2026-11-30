@@ -3,25 +3,29 @@
   "diagram_id": "chinook__0027",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00811,
+  "runtime_sec": 0.01531,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "INVALID_PRIMARY_KEY",
-      "target": "entity:Employee",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
-    },
-    {
-      "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_track_mediatypeid:end1",
-      "confidence": 1.0,
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:Employee_ReportsTo:end1",
+      "confidence": 0.9997,
       "evidence": "model probability 1.00",
       "fix": {
-        "op": "set_max",
-        "relationship": "R_track_mediatypeid",
+        "op": "set_min",
+        "relationship": "Employee_ReportsTo",
         "end": 1,
-        "value": "N"
+        "value": 0
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:Track_GenreId",
+      "confidence": 0.9995,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "Track_GenreId"
       }
     }
   ]

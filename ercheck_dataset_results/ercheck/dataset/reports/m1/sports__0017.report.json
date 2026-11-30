@@ -3,17 +3,17 @@
   "diagram_id": "sports__0017",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00204,
+  "runtime_sec": 0.09935,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_player_team_id:end0",
+      "target": "rel:player_team_id:end0",
       "confidence": 0.5188,
       "evidence": "6 of 320 player entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_player_team_id",
+        "relationship": "player_team_id",
         "end": 0,
         "value": 0
       }

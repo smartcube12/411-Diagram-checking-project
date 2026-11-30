@@ -6,6 +6,14 @@ and suggests a **fix** for each one. It also builds labelled test sets by
 injecting known errors into real database designs, and scores any validation
 method against them.
 
+## Team and contributions
+
+| Member | Section | Main files |
+|---|---|---|
+| [Your name] | Data pipeline, M1 rule-based validator (sample-aware), evaluation, figures, diagram rendering | `plantuml.py`, `convert.py`, `toy.py`, `inject.py`, `data.py`, `model.py`, `validators/base.py`, `validators/rules.py`, `evaluate.py`, `plots.py`, `render.py`, `cli.py`, `tests/`, `dataset/` |
+| [Teammate 2] | M2 machine-learning validator | `validators/ml.py` |
+| [Teammate 3] | M3 LLM validator and combined method | `validators/llm.py`, `llm_experiments.py` |
+
 ```
 SQLite DB ──convert──> clean ER diagram ──build-dataset──> diagrams with injected errors + labels
                                                               │
@@ -15,7 +23,7 @@ SQLite DB ──convert──> clean ER diagram ──build-dataset──> diagr
 ## Requirements
 
 * Python 3.9 or newer (standard library only for everything except plots)
-* `matplotlib` for `plot`, `scikit-learn` for M2, `pytest` for the tests: `pip install -r requirements.txt`
+* `scipy` (M1's statistical tests), `matplotlib` (`plot`), `scikit-learn` (M2) and `pytest`: `pip install -r requirements.txt`
 
 No installation step: run commands from this folder with `python -m ercheck ...`.
 
@@ -32,18 +40,18 @@ This makes the 7 toy databases, converts them to diagrams, injects errors into
 Check one diagram in human-readable form:
 
 ```bash
-python -m ercheck demo toy_data/cases/library__0003.diagram.json --repaired fixed.json
+python -m ercheck demo toy_data/cases/library__0003.puml --repaired fixed.puml
 ```
 
-Expected output (a finding, its evidence, and the fix applied to `fixed.json`):
+Expected output (a finding, its evidence, and the fix applied to `fixed.puml`):
 
 ```
 Diagram library__0003: 6 entities, 5 relationships
-Method M1-rules  (15.1 ms)
+Method M1-rules  (14.4 ms)
 
-  [1] CARDINALITY_TOO_STRICT  @ rel:R_book_author:end1  (confidence 0.92)
-      evidence: 84 book entities take part more than once (e.g. ('978-1033',) in 3 instances) but max is 1
-      fix:      {"op": "set_max", "relationship": "R_book_author", "end": 1, "value": "N"}
+  [1] CARDINALITY_TOO_STRICT  @ rel:book_author:end1  (confidence 0.92)
+      evidence: 84 book entities take part more than once (e.g. 978-1000 in 3 instances) but max is 1
+      fix:      {"op": "set_max", "relationship": "book_author", "end": 1, "value": "N"}
 ```
 
 ## Commands
@@ -54,8 +62,11 @@ Method M1-rules  (15.1 ms)
 | `convert INPUT` | SQLite file / folder / Spider `database/` folder → clean diagrams | `--out DIR`, `--min-relationships` |
 | `build-dataset` | inject labelled errors into clean diagrams | `--clean DIR --out DIR`, `--per-db 40`, `--max-errors 3`, `--clean-ratio 0.2`, `--seed` |
 | `validate` | run a method on one diagram or a folder of cases | `--method m1`, `--diagram FILE` or `--cases DIR --out DIR`, `--sample-rows N`, `--limit` |
-| `demo FILE` | readable report for one diagram | `--method`, `--repaired OUT`, `--sample-rows` |
+| `demo FILE` | readable report for one diagram | `--method`, `--repaired OUT.puml`, `--sample-rows`, `--db` |
+| `render FILE` | draw a diagram (PNG/SVG), findings in red, fixes in green | `--out pic.png`, `--method m1`, `--repaired`, `--keys-only`, `--focus` |
+| `get-plantuml` | download `tools/plantuml.jar` (only `render` needs it; requires Java) | |
 | `evaluate` | score report folders against the labels | `--cases DIR --reports DIR [DIR ...] --out DIR` |
+| `llm-experiments` | run all LLM variants + combined methods on one 100-case subset; `--estimate` for cost without API calls | `--cases`, `--out`, `--per-source 10`, `--variants`, `--estimate` |
 | `sweep` | data-size experiment: run a method at several sample sizes | `--method`, `--cases`, `--out`, `--sizes 10 25 50 100 250 1000 0` (0 = all rows) |
 | `plot` | make the paper/poster figures | `--metrics metrics.json`, `--sweeps sweep_*.csv ...`, `--out DIR` |
 | `quickstart` | toy data end to end | `--out`, `--per-db` |
@@ -68,7 +79,8 @@ python -m ercheck build-dataset --clean dataset/clean --out dataset --per-db 40
 python -m ercheck validate --method m1 --cases dataset/cases --out dataset/reports/m1
 python -m ercheck evaluate --cases dataset/cases --reports dataset/reports/m1 --out dataset/results
 python -m ercheck sweep --method m1 --cases dataset/cases --out dataset/sweep
-python -m ercheck plot --metrics dataset/results/metrics.json --sweeps dataset/sweep/sweep_m1.csv --out dataset/figures
+python -m ercheck sweep --method m1-naive --cases dataset/cases --out dataset/sweep
+python -m ercheck plot --metrics dataset/results/metrics.json --sweeps dataset/sweep/sweep_m1-naive.csv dataset/sweep/sweep_m1.csv --out dataset/figures
 ```
 
 To compare methods, pass several report folders:
@@ -89,9 +101,12 @@ python -m ercheck convert spider/database --out dataset/clean --min-relationship
 
 All formats are specified in **[FORMATS.md](FORMATS.md)**. In short:
 
-* **Input:** a diagram JSON (entities, keys, relationships with (min, max)
-  cardinality per end, and how each end maps to table columns) plus the SQLite
-  file it points to.
+* **Input:** an ER diagram in **PlantUML Chen notation** (`.puml`, a standard
+  diagram language: open it in any PlantUML viewer to see the drawing) and the
+  SQLite database it describes. Hand-drawn PlantUML diagrams work too:
+  `python -m ercheck demo my_diagram.puml --db my.sqlite`.
+  The diagram is linked to the tables by the standard ER-to-relational mapping
+  rules (FORMATS.md §1); no extra file is needed.
 * **Output:** a report JSON: `valid` true/false plus a list of findings, each
   with an error `type`, a `target` (which relationship/entity), `evidence`, a
   `confidence` and an optional `fix`.
@@ -109,6 +124,19 @@ All formats are specified in **[FORMATS.md](FORMATS.md)**. In short:
 
 The injector only creates an error when the data actually reveals it, and the
 diagram stays well-formed and self-consistent (no symbol or format errors).
+Every injected diagram is re-read from its `.puml` file and kept only if it
+reads back as exactly the intended design.
+
+### Pictures for the poster and paper
+
+```bash
+python -m ercheck get-plantuml          # once (needs Java)
+python -m ercheck render dataset/cases/chinook__0005.puml --method m1 --repaired --keys-only --out pics/chinook5.png
+```
+gives `pics/chinook5_before.png` (findings in red) and `pics/chinook5_after.png`
+(repaired diagram, changes in green). Add `--focus` to draw only the entities
+the findings are about (attributes they mention stay visible), which gives a
+compact figure for a paper or slide.
 
 ## Data
 
@@ -118,6 +146,15 @@ diagram stays well-formed and self-consistent (no symbol or format errors).
 | Northwind (trading company) | real sample DB | 10 | 10 |
 | Sakila (DVD rental) | real sample DB | 14 | 20 |
 | university, library, hospital, ecommerce, airline, sports, company | toy, hand-designed | 4–7 each | 5–9 each |
+
+From the 10 correct diagrams, `build-dataset` creates **400 test diagrams**
+(40 per database; 102 correct, 298 with 1–3 injected errors; **595 errors** in
+total). Per-database counts are in `dataset/dataset_stats.md`.
+
+The SQLite files of the public databases were taken from these repositories:
+Chinook (github.com/lerocha/chinook-database), Northwind
+(github.com/jpwhite3/northwind-SQLite3), Sakila (github.com/bradleygrant/sakila-sqlite3).
+They are included in `dataset/dbs/` so no download is needed.
 
 The toy schemas deliberately include self-references, 1:1 links, weak entities,
 a composite foreign key, M:N junction tables, and small-number columns (year,
@@ -133,16 +170,32 @@ entity's keys and have a matching name (inclusion dependency + name similarity).
 Parameters: `containment` (0.9), `ind_containment` (0.95), `name_threshold` (0.5),
 `min_distinct` (2) in `ercheck/validators/rules.py`.
 
-**Known weaknesses** (the comparison with M2/M3 is built around them):
+**Sample-aware mode (default).** With only a sample of each table, correct
+references look partly broken and entities that do take part may show no
+instances. M1 knows each table's full size, so it tests whether what it sees is
+significantly worse than sampling alone explains (one-sided binomial tests,
+alpha = 0.001) instead of using fixed thresholds. With complete data the tests
+reduce to the plain rules, so full-data results are unchanged.
 
-1. It cannot use meaning: references whose column names don't match the table
-   (`ReportsTo` → Employee, `manager_id` → employee, `dest` → airport) are missed.
-2. It needs complete data: with sampled tables, valid references point at
-   unsampled rows and the rules raise false alarms (see `fig_sample_size.png`).
+| Rows per table | M1 fixed thresholds: F1 / false alarms | M1 sample-aware: F1 / false alarms |
+|---|---|---|
+| 25 | 0.21 / 100% | 0.83 / 0% |
+| 100 | 0.30 / 100% | 0.91 / 0% |
+| 1000 | 0.67 / 49% | 0.95 / 0% |
+| all | 0.97 / 0% | 0.97 / 0% |
 
-## M2 (machine learning) and M3 (LLM): starter kits
+`--method m1-naive` runs the fixed-threshold version for this comparison.
 
-Working baselines are included; see **HANDOFF_M2.md** and **HANDOFF_M3.md**.
+**Remaining weakness** (where M3 should help): rules cannot use meaning, so
+references whose column names don't match the table (`ReportsTo` -> Employee,
+`manager_id` -> employee, `dest` -> airport) are missed.
+
+## M2 (machine learning) and M3 (LLM)
+
+These methods are in `ercheck/validators/ml.py` and `ercheck/validators/llm.py`
+(see the team table). They use the same diagrams, data and report format, so
+`evaluate` compares all methods in one table. If a module is not present, the
+other commands still work.
 
 ```bash
 python -m ercheck ml-crossval --cases dataset/cases --out dataset/reports/m2     # M2, leave-one-database-out
@@ -163,7 +216,7 @@ class LLMValidator(Validator):
     name = "M3-llm"
     def check(self, diagram, ds):           # ds: DataSource (ds.conn is a sqlite3 connection)
         ...                                  # build prompt, call the model, parse the answer
-        return [finding("CARDINALITY_TOO_STRICT", "rel:R_track_albumid:end1",
+        return [finding("CARDINALITY_TOO_STRICT", "rel:Track_AlbumId:end1",
                         "evidence text", fix={...}, confidence=0.8)]
 ```
 
@@ -174,7 +227,7 @@ Option B: write report JSON files your own way (any language), one per case,
 into `dataset/reports/<method>/`. `evaluate` only reads files.
 
 Rules for a fair comparison: the label files are the answers, so a method may
-only read `*.diagram.json` files and the database; ML training must split by
+only read `*.puml` diagrams and the database; ML training must split by
 `source` (whole databases), never by case.
 
 ## Tests
@@ -190,6 +243,5 @@ ercheck/          the package (model, data, convert, toy, inject, validators/{ru
 toy_data/         toy databases, their clean diagrams, and a small labelled case set
 tests/            end-to-end tests
 FORMATS.md        shared file formats
-HANDOFF_M2.md     Teammate 2's starting guide (ML)
-HANDOFF_M3.md     Teammate 3's starting guide (LLM + combined)
+dataset/          the 10 databases, clean diagrams, 400 test cases, M1 reports, results, figures
 ```

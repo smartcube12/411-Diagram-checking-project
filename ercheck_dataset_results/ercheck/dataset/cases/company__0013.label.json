@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0013",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",
@@ -24,7 +24,7 @@
       "target": "link:project(dept_no)->department",
       "original": {
         "relationship": {
-          "id": "R_project_dept_no",
+          "id": "project_dept_no",
           "name": "project_dept_no",
           "kind": "foreign_key",
           "identifying": false,

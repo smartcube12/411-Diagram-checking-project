@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "ecommerce__0018",
   "source": "ecommerce",
-  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "clean_diagram": "../clean/ecommerce.puml",
   "errors": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_orders_ship_addr:end1",
+      "target": "rel:orders_ship_addr:end1",
       "original": {
         "min": 0
       },

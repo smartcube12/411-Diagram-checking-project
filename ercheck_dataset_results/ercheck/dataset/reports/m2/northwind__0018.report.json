@@ -3,29 +3,43 @@
   "diagram_id": "northwind__0018",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00886,
+  "runtime_sec": 0.03295,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:Customers",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Customers",
+        "columns": [
+          "CustomerID"
+        ]
+      }
     },
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:Orders",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Orders",
+        "columns": [
+          "OrderID"
+        ]
+      }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_territories_regionid:end1",
-      "confidence": 0.9999,
+      "target": "rel:Territories_RegionID:end1",
+      "confidence": 0.9987,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_territories_regionid",
+        "relationship": "Territories_RegionID",
         "end": 1,
         "value": "N"
       }
@@ -33,12 +47,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:Employees(Country)->Customers",
-      "confidence": 0.5571,
-      "evidence": "model probability 0.56",
+      "confidence": 0.9576,
+      "evidence": "model probability 0.96",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_employees_country",
+          "id": "Employees_Country",
           "name": "Employees_Country",
           "kind": "foreign_key",
           "identifying": false,
@@ -62,6 +76,47 @@
               "max": "N",
               "via": [
                 "Country"
+              ],
+              "ref": [
+                "Country"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Orders(ShipCountry)->Customers",
+      "confidence": 0.5565,
+      "evidence": "model probability 0.56",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "Orders_ShipCountry",
+          "name": "Orders_ShipCountry",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Orders",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Orders",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "OrderDate"
+              ],
+              "ref": [
+                "OrderDate"
+              ]
+            },
+            {
+              "entity": "Customers",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "ShipCountry"
               ],
               "ref": [
                 "Country"

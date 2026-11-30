@@ -1,0 +1,48 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0004",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.01229,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:orders",
+      "confidence": 1.0,
+      "evidence": "key (placed) has 437 duplicate and 0 null values in 700 rows; (order_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "orders",
+        "columns": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:order_item_order_id",
+      "confidence": 1.0,
+      "evidence": "order_item holds the foreign key (each row references one orders), but orders 104 is referenced 5 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "order_item_order_id"
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:review_prod_id",
+      "confidence": 0.8803,
+      "evidence": "only 12% of review.prod_id values are keys of category; 100% are keys of product",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "review_prod_id",
+        "end": 1,
+        "entity": "product",
+        "ref": [
+          "prod_id"
+        ]
+      }
+    }
+  ]
+}

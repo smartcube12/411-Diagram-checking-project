@@ -3,32 +3,48 @@
   "diagram_id": "ecommerce__0005",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.0095,
+  "runtime_sec": 0.01749,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:address",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "address",
+        "columns": [
+          "addr_id"
+        ]
+      }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_order_item_prod_id:end1",
-      "confidence": 1.0,
+      "target": "rel:order_item_prod_id:end1",
+      "confidence": 0.9991,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_order_item_prod_id",
+        "relationship": "order_item_prod_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_review_customer_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:review_customer_id",
+      "confidence": 0.9995,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "review_customer_id",
+        "end": 1,
+        "entity": "customer",
+        "ref": [
+          "customer_id"
+        ]
+      }
     }
   ]
 }

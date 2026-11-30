@@ -3,7 +3,7 @@
   "diagram_id": "ecommerce__0032",
   "method": "M2-ml",
   "valid": true,
-  "runtime_sec": 0.01203,
+  "runtime_sec": 0.0179,
   "cost_usd": 0.0,
   "findings": []
 }

@@ -3,7 +3,7 @@
   "diagram_id": "library__0035",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00345,
+  "runtime_sec": 0.00305,
   "cost_usd": 0.0,
   "findings": [
     {

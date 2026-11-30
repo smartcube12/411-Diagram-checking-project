@@ -1,0 +1,39 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0033",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00581,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:bed",
+      "confidence": 1.0,
+      "evidence": "key (kind) has 67 duplicate and 0 null values in 69 rows; (ward_id, bed_no) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "bed",
+        "columns": [
+          "ward_id",
+          "bed_no"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:appointment_doc_id",
+      "confidence": 0.8,
+      "evidence": "only 20% of appointment.doc_id values are keys of specialty; 100% are keys of doctor",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "appointment_doc_id",
+        "end": 1,
+        "entity": "doctor",
+        "ref": [
+          "doc_id"
+        ]
+      }
+    }
+  ]
+}

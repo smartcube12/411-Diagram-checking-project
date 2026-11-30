@@ -3,7 +3,7 @@
   "diagram_id": "ecommerce__0005",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.01044,
+  "runtime_sec": 0.01184,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,24 +21,24 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_order_item_prod_id:end1",
+      "target": "rel:order_item_prod_id:end1",
       "confidence": 1.0,
-      "evidence": "120 product entities take part more than once (e.g. ('97',) in 28 instances) but max is 1",
+      "evidence": "120 product entities take part more than once (e.g. 97 in 28 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_order_item_prod_id",
+        "relationship": "order_item_prod_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_review_customer_id",
+      "target": "rel:review_customer_id",
       "confidence": 0.5274,
       "evidence": "only 47% of review.customer_id values are keys of product; 100% are keys of customer",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_review_customer_id",
+        "relationship": "review_customer_id",
         "end": 1,
         "entity": "customer",
         "ref": [

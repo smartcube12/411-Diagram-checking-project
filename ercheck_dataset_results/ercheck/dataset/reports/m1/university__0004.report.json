@@ -3,7 +3,7 @@
   "diagram_id": "university__0004",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00143,
+  "runtime_sec": 0.00146,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,24 +21,24 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_course_dept_id:end1",
+      "target": "rel:course_dept_id:end1",
       "confidence": 1.0,
-      "evidence": "8 department entities take part more than once (e.g. ('2',) in 4 instances) but max is 1",
+      "evidence": "8 department entities take part more than once (e.g. 2 in 4 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_course_dept_id",
+        "relationship": "course_dept_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_instructor_dept_id",
+      "target": "rel:instructor_dept_id",
       "confidence": 1.0,
-      "evidence": "instructor holds the foreign key (each row references one department), but department ('4',) is referenced 8 times; the 1 and N sides are swapped",
+      "evidence": "instructor holds the foreign key (each row references one department), but department 4 is referenced 8 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_instructor_dept_id"
+        "relationship": "instructor_dept_id"
       }
     }
   ]

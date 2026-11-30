@@ -3,17 +3,17 @@
   "diagram_id": "sakila__0028",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01045,
+  "runtime_sec": 0.01153,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_inventory_film_id:end1",
-      "confidence": 1.0,
+      "target": "rel:inventory_film_id:end1",
+      "confidence": 0.9991,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_inventory_film_id",
+        "relationship": "inventory_film_id",
         "end": 1,
         "value": "N"
       }

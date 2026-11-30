@@ -3,35 +3,42 @@
   "diagram_id": "airline__0031",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01407,
+  "runtime_sec": 0.0132,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:flight",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "flight",
+        "columns": [
+          "flight_id"
+        ]
+      }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_flight_crew:end1",
-      "confidence": 0.9998,
-      "evidence": "model probability 1.00",
+      "target": "rel:flight_crew:end1",
+      "confidence": 0.857,
+      "evidence": "model probability 0.86",
       "fix": {
         "op": "set_max",
-        "relationship": "R_flight_crew",
+        "relationship": "flight_crew",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_pilot_base_airport:end1",
-      "confidence": 1.0,
+      "target": "rel:pilot_base_airport:end1",
+      "confidence": 0.9993,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_pilot_base_airport",
+        "relationship": "pilot_base_airport",
         "end": 1,
         "value": "N"
       }

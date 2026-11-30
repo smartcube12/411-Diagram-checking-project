@@ -3,7 +3,7 @@
   "diagram_id": "hospital__0035",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00992,
+  "runtime_sec": 0.00835,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -35,12 +35,12 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_admission_ward_id_bed_no:end1",
+      "target": "rel:admission_ward_id_bed_no:end1",
       "confidence": 1.0,
-      "evidence": "55 bed entities take part more than once (e.g. ('1', '2') in 8 instances) but max is 1",
+      "evidence": "55 bed entities take part more than once (e.g. (1, 2) in 8 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_admission_ward_id_bed_no",
+        "relationship": "admission_ward_id_bed_no",
         "end": 1,
         "value": "N"
       }

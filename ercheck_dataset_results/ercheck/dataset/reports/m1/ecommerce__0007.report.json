@@ -3,7 +3,7 @@
   "diagram_id": "ecommerce__0007",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.01039,
+  "runtime_sec": 0.01658,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_review_customer_id",
+      "target": "rel:review_customer_id",
       "confidence": 0.5274,
       "evidence": "only 47% of review.customer_id values are keys of product; 100% are keys of customer",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_review_customer_id",
+        "relationship": "review_customer_id",
         "end": 1,
         "entity": "customer",
         "ref": [

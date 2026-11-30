@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0024",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00129,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:student_advisor_id:end1",
+      "confidence": 1.0,
+      "evidence": "40 instructor entities take part more than once (e.g. 32 in 15 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "student_advisor_id",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

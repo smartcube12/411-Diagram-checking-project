@@ -1,0 +1,36 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0002",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.03495,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Customer",
+      "confidence": 0.5169,
+      "evidence": "key (Phone) has 0 duplicate and 1 null values in 59 rows; (CustomerId) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Customer",
+        "columns": [
+          "CustomerId"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Invoice",
+      "confidence": 1.0,
+      "evidence": "key (Total) has 389 duplicate and 0 null values in 412 rows; (InvoiceId) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Invoice",
+        "columns": [
+          "InvoiceId"
+        ]
+      }
+    }
+  ]
+}

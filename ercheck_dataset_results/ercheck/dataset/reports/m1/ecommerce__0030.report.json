@@ -3,39 +3,39 @@
   "diagram_id": "ecommerce__0030",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.0086,
+  "runtime_sec": 0.00948,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_address_customer_id",
+      "target": "rel:address_customer_id",
       "confidence": 1.0,
-      "evidence": "address holds the foreign key (each row references one customer), but customer ('83',) is referenced 2 times; the 1 and N sides are swapped",
+      "evidence": "address holds the foreign key (each row references one customer), but customer 106 is referenced 2 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_address_customer_id"
+        "relationship": "address_customer_id"
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_orders_ship_addr:end1",
+      "target": "rel:orders_ship_addr:end1",
       "confidence": 0.6687,
       "evidence": "56 of 332 address entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_orders_ship_addr",
+        "relationship": "orders_ship_addr",
         "end": 1,
         "value": 0
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_review_customer_id",
+      "target": "rel:review_customer_id",
       "confidence": 0.5274,
       "evidence": "only 47% of review.customer_id values are keys of product; 100% are keys of customer",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_review_customer_id",
+        "relationship": "review_customer_id",
         "end": 1,
         "entity": "customer",
         "ref": [

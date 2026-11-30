@@ -3,24 +3,33 @@
   "diagram_id": "company__0019",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00864,
+  "runtime_sec": 0.01403,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_dependent_emp_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:dependent_emp_id",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "dependent_emp_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
     },
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:employee(dept_no)->department",
-      "confidence": 1.0,
+      "confidence": 0.9966,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_employee_dept_no",
+          "id": "employee_dept_no",
           "name": "employee_dept_no",
           "kind": "foreign_key",
           "identifying": false,

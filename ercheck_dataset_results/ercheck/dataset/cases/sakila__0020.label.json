@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "sakila__0020",
   "source": "sakila",
-  "clean_diagram": "../clean/sakila.diagram.json",
+  "clean_diagram": "../clean/sakila.puml",
   "errors": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_payment_rental_id:end0",
+      "target": "rel:payment_rental_id:end0",
       "original": {
         "min": 0
       },

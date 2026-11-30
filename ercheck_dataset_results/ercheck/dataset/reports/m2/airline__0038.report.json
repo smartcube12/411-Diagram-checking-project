@@ -3,17 +3,17 @@
   "diagram_id": "airline__0038",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01409,
+  "runtime_sec": 0.01627,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_pilot_base_airport:end1",
-      "confidence": 1.0,
+      "target": "rel:pilot_base_airport:end1",
+      "confidence": 0.9993,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_pilot_base_airport",
+        "relationship": "pilot_base_airport",
         "end": 1,
         "value": "N"
       }

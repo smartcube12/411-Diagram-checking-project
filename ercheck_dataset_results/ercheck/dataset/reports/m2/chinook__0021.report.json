@@ -3,64 +3,17 @@
   "diagram_id": "chinook__0021",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01074,
+  "runtime_sec": 0.01443,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoice_customerid",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
-    },
-    {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_invoiceline_invoiceid",
-      "confidence": 1.0,
+      "target": "rel:Track_AlbumId",
+      "confidence": 0.9995,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_invoiceline_invoiceid"
-      }
-    },
-    {
-      "type": "MISSING_RELATIONSHIP",
-      "target": "link:Track(MediaTypeId)->MediaType",
-      "confidence": 0.9973,
-      "evidence": "model probability 1.00",
-      "fix": {
-        "op": "add_relationship",
-        "relationship": {
-          "id": "R_track_mediatypeid",
-          "name": "Track_MediaTypeId",
-          "kind": "foreign_key",
-          "identifying": false,
-          "table": "Track",
-          "attributes": [],
-          "ends": [
-            {
-              "entity": "Track",
-              "min": 0,
-              "max": "1",
-              "via": [
-                "TrackId"
-              ],
-              "ref": [
-                "TrackId"
-              ]
-            },
-            {
-              "entity": "MediaType",
-              "min": 0,
-              "max": "N",
-              "via": [
-                "MediaTypeId"
-              ],
-              "ref": [
-                "MediaTypeId"
-              ]
-            }
-          ]
-        }
+        "relationship": "Track_AlbumId"
       }
     }
   ]

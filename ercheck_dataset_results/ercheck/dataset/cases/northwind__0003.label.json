@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "northwind__0003",
   "source": "northwind",
-  "clean_diagram": "../clean/northwind.diagram.json",
+  "clean_diagram": "../clean/northwind.puml",
   "errors": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employees_reportsto:end0",
+      "target": "rel:Employees_ReportsTo:end0",
       "original": {
         "min": 0
       },
@@ -16,7 +16,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_orders_customerid:end1",
+      "target": "rel:Orders_CustomerID:end1",
       "original": {
         "max": "N"
       },

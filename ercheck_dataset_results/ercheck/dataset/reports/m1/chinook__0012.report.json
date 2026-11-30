@@ -3,41 +3,41 @@
   "diagram_id": "chinook__0012",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.02856,
+  "runtime_sec": 0.04253,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_album_artistid:end1",
+      "target": "rel:Album_ArtistId:end1",
       "confidence": 0.7582,
       "evidence": "71 of 275 Artist entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_album_artistid",
+        "relationship": "Album_ArtistId",
         "end": 1,
         "value": 0
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_employee_reportsto:end1",
+      "target": "rel:Employee_ReportsTo:end1",
       "confidence": 0.875,
-      "evidence": "3 Employee entities take part more than once (e.g. ('2',) in 3 instances) but max is 1",
+      "evidence": "3 Employee entities take part more than once (e.g. 2 in 3 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_employee_reportsto",
+        "relationship": "Employee_ReportsTo",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_track_genreid",
+      "target": "rel:Track_GenreId",
       "confidence": 0.8,
       "evidence": "only 20% of Track.GenreId values are keys of MediaType; 100% are keys of Genre",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_track_genreid",
+        "relationship": "Track_GenreId",
         "end": 1,
         "entity": "Genre",
         "ref": [

@@ -3,24 +3,33 @@
   "diagram_id": "northwind__0025",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00899,
+  "runtime_sec": 0.01609,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_products_supplierid",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:Products_SupplierID",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Products_SupplierID",
+        "end": 1,
+        "entity": "Suppliers",
+        "ref": [
+          "SupplierID"
+        ]
+      }
     },
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:Orders(EmployeeID)->Employees",
-      "confidence": 0.9999,
-      "evidence": "model probability 1.00",
+      "confidence": 0.9539,
+      "evidence": "model probability 0.95",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_orders_employeeid",
+          "id": "Orders_EmployeeID",
           "name": "Orders_EmployeeID",
           "kind": "foreign_key",
           "identifying": false,

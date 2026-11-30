@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0027",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00132,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:instructor_dept_id:end1",
+      "confidence": 0.625,
+      "evidence": "1 of 8 department entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "instructor_dept_id",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

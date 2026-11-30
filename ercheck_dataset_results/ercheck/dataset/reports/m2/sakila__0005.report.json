@@ -2,8 +2,50 @@
   "format": "ercheck-report/1",
   "diagram_id": "sakila__0005",
   "method": "M2-ml",
-  "valid": true,
-  "runtime_sec": 0.01018,
+  "valid": false,
+  "runtime_sec": 0.01776,
   "cost_usd": 0.0,
-  "findings": []
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:customer(store_id)->store",
+      "confidence": 0.7818,
+      "evidence": "model probability 0.78",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "customer_store_id",
+          "name": "customer_store_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "customer",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "customer",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "customer_id"
+              ],
+              "ref": [
+                "customer_id"
+              ]
+            },
+            {
+              "entity": "store",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "store_id"
+              ],
+              "ref": [
+                "store_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

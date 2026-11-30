@@ -1,0 +1,38 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0018",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00226,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:pilot",
+      "confidence": 0.6167,
+      "evidence": "key (name) has 7 duplicate and 0 null values in 60 rows; (pilot_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "pilot",
+        "columns": [
+          "pilot_id"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:flight_origin",
+      "confidence": 1.0,
+      "evidence": "only 0% of flight.origin values are keys of aircraft; 100% are keys of airport",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "flight_origin",
+        "end": 1,
+        "entity": "airport",
+        "ref": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

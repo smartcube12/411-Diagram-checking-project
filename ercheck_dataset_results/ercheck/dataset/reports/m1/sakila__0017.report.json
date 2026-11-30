@@ -3,7 +3,7 @@
   "diagram_id": "sakila__0017",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.22925,
+  "runtime_sec": 0.30088,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_payment_customer_id",
+      "target": "rel:payment_customer_id",
       "confidence": 1.0,
-      "evidence": "payment holds the foreign key (each row references one customer), but customer ('148',) is referenced 46 times; the 1 and N sides are swapped",
+      "evidence": "payment holds the foreign key (each row references one customer), but customer 148 is referenced 46 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_payment_customer_id"
+        "relationship": "payment_customer_id"
       }
     }
   ]

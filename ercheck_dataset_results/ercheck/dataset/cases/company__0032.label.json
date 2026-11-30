@@ -2,32 +2,38 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0032",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
-      "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_employee_dept_no",
+      "type": "WRONG_REFERENCE",
+      "target": "rel:dependent_emp_id",
       "original": {
-        "max": [
-          "1",
-          "N"
+        "entity": "employee",
+        "ref": [
+          "emp_id"
         ]
       },
       "mutated": {
-        "max": [
-          "N",
-          "1"
+        "entity": "department",
+        "ref": [
+          "dept_no"
         ]
       }
     },
     {
-      "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employee_manager_id:end1",
+      "type": "WRONG_REFERENCE",
+      "target": "rel:laptop_emp_id",
       "original": {
-        "min": 0
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
       },
       "mutated": {
-        "min": 1
+        "entity": "project",
+        "ref": [
+          "proj_id"
+        ]
       }
     }
   ]

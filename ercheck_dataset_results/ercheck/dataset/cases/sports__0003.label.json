@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "sports__0003",
   "source": "sports",
-  "clean_diagram": "../clean/sports.diagram.json",
+  "clean_diagram": "../clean/sports.puml",
   "errors": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_player_team_id",
+      "target": "rel:player_team_id",
       "original": {
         "max": [
           "1",
@@ -22,7 +22,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_player_stat:end0",
+      "target": "rel:player_stat:end0",
       "original": {
         "max": "N"
       },
@@ -32,7 +32,7 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_game_venue_id",
+      "target": "rel:game_venue_id",
       "original": {
         "max": [
           "1",

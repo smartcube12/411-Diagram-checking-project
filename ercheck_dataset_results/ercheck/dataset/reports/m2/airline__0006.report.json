@@ -3,29 +3,29 @@
   "diagram_id": "airline__0006",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00957,
+  "runtime_sec": 0.01165,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_flight_aircraft:end1",
-      "confidence": 1.0,
+      "target": "rel:flight_aircraft:end1",
+      "confidence": 0.9986,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_flight_aircraft",
+        "relationship": "flight_aircraft",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_flight_crew:end1",
-      "confidence": 0.9998,
-      "evidence": "model probability 1.00",
+      "target": "rel:flight_crew:end1",
+      "confidence": 0.857,
+      "evidence": "model probability 0.86",
       "fix": {
         "op": "set_max",
-        "relationship": "R_flight_crew",
+        "relationship": "flight_crew",
         "end": 1,
         "value": "N"
       }

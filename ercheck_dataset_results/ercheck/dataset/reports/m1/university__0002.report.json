@@ -3,29 +3,29 @@
   "diagram_id": "university__0002",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00183,
+  "runtime_sec": 0.0019,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_prereq:end1",
+      "target": "rel:prereq:end1",
       "confidence": 0.8833,
-      "evidence": "23 course entities take part more than once (e.g. ('C159',) in 2 instances) but max is 1",
+      "evidence": "23 course entities take part more than once (e.g. C100 in 2 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_prereq",
+        "relationship": "prereq",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_student_advisor_id",
+      "target": "rel:student_advisor_id",
       "confidence": 0.8,
       "evidence": "only 20% of student.advisor_id values are keys of department; 100% are keys of instructor",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_student_advisor_id",
+        "relationship": "student_advisor_id",
         "end": 1,
         "entity": "instructor",
         "ref": [
@@ -41,7 +41,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_course_dept_id",
+          "id": "course_dept_id",
           "name": "course_dept_id",
           "kind": "foreign_key",
           "identifying": false,

@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0016",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00305,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:book_author:end1",
+      "confidence": 0.92,
+      "evidence": "84 book entities take part more than once (e.g. 978-1000 in 3 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "book_author",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

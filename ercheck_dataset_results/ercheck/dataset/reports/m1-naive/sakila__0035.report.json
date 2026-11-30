@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0035",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.29137,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:staff_address_id:end1",
+      "confidence": 1.0,
+      "evidence": "601 of 603 address entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "staff_address_id",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

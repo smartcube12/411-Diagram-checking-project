@@ -3,29 +3,29 @@
   "diagram_id": "hospital__0008",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.0032,
+  "runtime_sec": 0.00342,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_admission_ward_id_bed_no:end0",
+      "target": "rel:admission_ward_id_bed_no:end0",
       "confidence": 0.652,
       "evidence": "38 of 250 admission entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_admission_ward_id_bed_no",
+        "relationship": "admission_ward_id_bed_no",
         "end": 0,
         "value": 0
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_appointment_doc_id",
+      "target": "rel:appointment_doc_id",
       "confidence": 0.6667,
       "evidence": "only 33% of appointment.doc_id values are keys of ward; 100% are keys of doctor",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_appointment_doc_id",
+        "relationship": "appointment_doc_id",
         "end": 1,
         "entity": "doctor",
         "ref": [
@@ -35,12 +35,12 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_patient_primary_doc:end0",
+      "target": "rel:patient_primary_doc:end0",
       "confidence": 0.53,
       "evidence": "12 of 400 patient entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_patient_primary_doc",
+        "relationship": "patient_primary_doc",
         "end": 0,
         "value": 0
       }

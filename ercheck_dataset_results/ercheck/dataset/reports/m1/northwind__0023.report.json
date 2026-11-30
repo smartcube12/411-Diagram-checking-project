@@ -3,17 +3,17 @@
   "diagram_id": "northwind__0023",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.75709,
+  "runtime_sec": 0.93165,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employeeterritories:end0",
+      "target": "rel:EmployeeTerritories:end0",
       "confidence": 0.5755,
       "evidence": "4 of 53 Territories entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_employeeterritories",
+        "relationship": "EmployeeTerritories",
         "end": 0,
         "value": 0
       }
@@ -26,7 +26,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_territories_regionid",
+          "id": "Territories_RegionID",
           "name": "Territories_RegionID",
           "kind": "foreign_key",
           "identifying": false,

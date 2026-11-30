@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "airline__0009",
   "source": "airline",
-  "clean_diagram": "../clean/airline.diagram.json",
+  "clean_diagram": "../clean/airline.puml",
   "errors": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_pilot_base_airport",
+      "target": "rel:pilot_base_airport",
       "original": {
         "max": [
           "1",

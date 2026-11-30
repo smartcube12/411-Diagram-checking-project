@@ -12,7 +12,8 @@ Configuration (environment variables):
     ANTHROPIC_API_KEY / OPENAI_API_KEY   your key (never commit it!)
     ERCHECK_LLM_BASE_URL   for openai-compatible servers (ollama default http://localhost:11434/v1)
     ERCHECK_LLM_ROWS       sample rows per table shown in the prompt   (default 30)
-    ERCHECK_LLM_FORMAT     json | text: how the diagram is written in the prompt (default text)
+    ERCHECK_LLM_FORMAT     plantuml | text: how the diagram is written in the prompt (default plantuml:
+                           the diagram file itself; text adds which table columns each end maps to)
     ERCHECK_PRICE_IN / ERCHECK_PRICE_OUT  USD per million input/output tokens (look up current prices)
     ERCHECK_LLM_CACHE      folder for cached answers (default .llm_cache); reruns are free
 
@@ -26,7 +27,7 @@ you can read exactly what the model would see before spending money.
 TODO (Teammate 3) - your contribution:
   * improve the prompt (definitions, a worked example, step-by-step instructions)
   * compare models (a cheap one vs a strong one; a free local one)
-  * compare prompt variants: diagram as JSON vs text, 10 vs 30 vs 100 sample rows
+  * compare prompt variants: PlantUML diagram vs text with column mapping, 10 vs 30 vs 100 sample rows
   * measure hallucination rate (report["dropped"]) and cost per diagram
   * finish the combined method (CombinedValidator) and its fix accuracy
 """
@@ -48,9 +49,13 @@ from .base import Validator
 
 DEFINITIONS = """\
 You check an ER diagram against sample data from the database it describes.
-Cardinality uses (min,max) "look-here" notation: each relationship end says how many
-relationship instances ONE entity of that end takes part in. min 0 = partial, 1 = total;
-max 1 or N.
+The diagram is PlantUML Chen notation. Each line "R -(min,max)- E" connects relationship R
+to entity E. (min,max) is "look-here" notation: how many instances of R ONE entity E takes
+part in. min 0 = partial (single line -), 1 = total (double line =); max 1 or N.
+end0 is the FIRST line for a relationship in the diagram, end1 the second.
+Entities map to tables of the same name. A relationship named after a table is an M:N
+relationship stored in that table; a relationship named <Table>_<column> is stored as that
+foreign-key column. <<key>> marks the primary key.
 
 Report only these error types:
 - CARDINALITY_TOO_STRICT: an end has max 1, but the data shows an entity taking part several times.
@@ -76,6 +81,61 @@ Optional fixes: {"op":"set_reference","entity":"<correct entity>","ref":["<its k
 """
 
 
+# v2 adds a step-by-step checklist and one worked example (v1 = definitions only)
+CHECKLIST = """\
+Work through these checks silently, then output only the JSON:
+1. For each relationship and each of its two lines, find the most instances one entity of
+   that line takes part in (count in the sample data). More than one but max is 1 -> error.
+2. Look for entities that take part in no instance. If min is 1 -> error. The sample may not
+   contain every row (compare "showing" with "rows total"): for participation and
+   reference problems, report only when the evidence is strong despite the sampling.
+3. Check that each entity's <<key>> has no duplicate or empty values.
+4. Check that each relationship's foreign-key values are keys of the entity it connects to.
+5. Look for attributes that hold another entity's keys (by meaning and by values): they
+   should have been drawn as relationships.
+"""
+
+EXAMPLE = """\
+EXAMPLE (a different database, for illustration only)
+DIAGRAM
+@startchen
+entity Dept {
+  dept_id <<key>>
+}
+entity Emp {
+  emp_id <<key>>
+  name
+  boss_id
+}
+relationship Emp_dept_id {
+}
+Emp_dept_id =(1,1)= Emp
+Emp_dept_id =(1,1)= Dept
+@endchen
+SAMPLE DATA
+TABLE Dept (3 rows total, showing 3)
+dept_id
+1
+2
+3
+TABLE Emp (5 rows total, showing 5)
+emp_id,name,dept_id,boss_id
+1,Ann,1,
+2,Bo,1,1
+3,Cy,2,1
+4,Di,2,2
+5,Ed,,2
+ANSWER
+{"findings": [
+ {"type": "CARDINALITY_TOO_STRICT", "target": "rel:Emp_dept_id:end1", "evidence": "Dept 1 has employees 1 and 2", "confidence": 0.95},
+ {"type": "PARTICIPATION_TOO_STRICT", "target": "rel:Emp_dept_id:end1", "evidence": "Dept 3 has no employees", "confidence": 0.9},
+ {"type": "PARTICIPATION_TOO_STRICT", "target": "rel:Emp_dept_id:end0", "evidence": "Ed has no department", "confidence": 0.95},
+ {"type": "MISSING_RELATIONSHIP", "target": "link:Emp(boss_id)->Emp", "evidence": "boss_id holds emp_id values (the manager)", "confidence": 0.85}
+]}
+END OF EXAMPLE
+"""
+
+
 # ------------------------------------------------------------- prompt
 def diagram_text(d: dict) -> str:
     lines = ["ENTITIES"]
@@ -94,9 +154,10 @@ def diagram_text(d: dict) -> str:
     return "\n".join(lines)
 
 
-def diagram_json(d: dict) -> str:
-    keep = {k: d[k] for k in ("entities", "relationships")}
-    return json.dumps(keep, separators=(",", ":"))
+def diagram_plantuml(d: dict) -> str:
+    from ..plantuml import write_plantuml
+    text = d.get("_text") or write_plantuml(d)
+    return "\n".join(l for l in text.splitlines() if not l.strip().startswith("'"))
 
 
 def sample_text(d: dict, ds, rows: int) -> str:
@@ -120,9 +181,10 @@ def sample_text(d: dict, ds, rows: int) -> str:
     return "\n".join(out)
 
 
-def build_prompt(d: dict, ds, rows: int, fmt: str) -> str:
-    diag = diagram_json(d) if fmt == "json" else diagram_text(d)
-    return f"{DEFINITIONS}\nDIAGRAM\n{diag}\n\nSAMPLE DATA\n{sample_text(d, ds, rows)}\n"
+def build_prompt(d: dict, ds, rows: int, fmt: str, version: str = "v2") -> str:
+    diag = diagram_text(d) if fmt == "text" else diagram_plantuml(d)
+    head = DEFINITIONS if version == "v1" else f"{DEFINITIONS}\n{CHECKLIST}\n{EXAMPLE}"
+    return f"{head}\nYOUR TASK\nDIAGRAM\n{diag}\n\nSAMPLE DATA\n{sample_text(d, ds, rows)}\n"
 
 
 # ---------------------------------------------------------- providers
@@ -231,23 +293,26 @@ def default_fix(d: dict, etype: str, target: str, llm_fix: dict | None) -> dict 
 class LLMValidator(Validator):
     name = "M3-llm"
 
-    def __init__(self, **kw):
+    def __init__(self, provider=None, model=None, rows=None, fmt=None, prompt=None, cache=None,
+                 tag: str = "", **kw):
         super().__init__(**kw)
         env = os.environ.get
-        self.provider = env("ERCHECK_LLM_PROVIDER", "dry-run")
-        self.model = env("ERCHECK_LLM_MODEL", "")
-        self.rows = int(env("ERCHECK_LLM_ROWS", "30"))
-        self.fmt = env("ERCHECK_LLM_FORMAT", "text")
+        self.provider = provider or env("ERCHECK_LLM_PROVIDER", "dry-run")
+        self.model = model or env("ERCHECK_LLM_MODEL", "")
+        self.rows = int(rows or env("ERCHECK_LLM_ROWS", "30"))
+        self.fmt = fmt or env("ERCHECK_LLM_FORMAT", "plantuml")
+        self.prompt_version = prompt or env("ERCHECK_LLM_PROMPT", "v2")
         self.price_in = float(env("ERCHECK_PRICE_IN", "0"))
         self.price_out = float(env("ERCHECK_PRICE_OUT", "0"))
-        self.cache = env("ERCHECK_LLM_CACHE", ".llm_cache")
+        self.cache = cache or env("ERCHECK_LLM_CACHE", ".llm_cache")
         if self.provider != "dry-run" and not self.model:
             raise SystemExit("set ERCHECK_LLM_MODEL (see HANDOFF_M3.md)")
-        self.name = "M3-llm" if self.provider == "dry-run" else f"M3-{self.model}"
+        base = "M3-llm" if self.provider == "dry-run" else f"M3-{self.model}"
+        self.name = base + (f"-{tag}" if tag else "")
         self.last = {}
 
     def check(self, d, ds):
-        prompt = build_prompt(d, ds, self.rows, self.fmt)
+        prompt = build_prompt(d, ds, self.rows, self.fmt, self.prompt_version)
         key = hashlib.sha256(f"{self.provider}|{self.model}|{prompt}".encode()).hexdigest()[:24]
         os.makedirs(self.cache, exist_ok=True)
         cpath = os.path.join(self.cache, f"{d['id']}_{key}.json")
@@ -290,24 +355,34 @@ class LLMValidator(Validator):
 class CombinedValidator(Validator):
     """M1's exact data checks + the LLM for what rules cannot see.
 
-    Current strategy (TODO Teammate 3: improve and evaluate alternatives):
-      keep every M1 finding; add LLM findings of type MISSING_RELATIONSHIP that
-      M1 did not report (meaning-based links such as ReportsTo -> Employee).
+    Strategies (ERCHECK_COMBINE or strategy=...):
+      missing  (default) every M1 finding, plus LLM MISSING_RELATIONSHIP findings
+               M1 did not report: meaning-based links such as ReportsTo -> Employee.
+      new-objects  every M1 finding, plus any LLM finding about a relationship or
+               entity M1 said nothing about.
     """
     name = "Combined-M1+LLM"
 
-    def __init__(self, **kw):
+    def __init__(self, strategy: str | None = None, tag: str = "", llm_kw: dict | None = None, **kw):
         super().__init__(**kw)
         from .rules import RuleValidator
         self.m1 = RuleValidator(**kw)
-        self.llm = LLMValidator(**kw)
+        self.llm = LLMValidator(**(llm_kw or {}), **kw)
+        self.strategy = strategy or os.environ.get("ERCHECK_COMBINE", "missing")
+        self.name = f"Combined-{self.strategy}" + (f"-{tag}" if tag else "")
         self.last = {}
 
     def check(self, d, ds):
+        from ..model import target_object
         base = self.m1.check(d, ds)
         have = {(f["type"], f["target"]) for f in base}
-        extra = [f for f in self.llm.check(d, ds)
-                 if f["type"] == "MISSING_RELATIONSHIP" and (f["type"], f["target"]) not in have]
+        objs = {target_object(f["target"]) for f in base}
+        llm = self.llm.check(d, ds)
+        if self.strategy == "new-objects":
+            extra = [f for f in llm if target_object(f["target"]) not in objs]
+        else:
+            extra = [f for f in llm
+                     if f["type"] == "MISSING_RELATIONSHIP" and (f["type"], f["target"]) not in have]
         self.last = self.llm.last
         return base + extra
 

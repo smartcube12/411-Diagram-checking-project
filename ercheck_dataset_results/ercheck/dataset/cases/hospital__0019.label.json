@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "hospital__0019",
   "source": "hospital",
-  "clean_diagram": "../clean/hospital.diagram.json",
+  "clean_diagram": "../clean/hospital.puml",
   "errors": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_admission_ward_id_bed_no:end0",
+      "target": "rel:admission_ward_id_bed_no:end0",
       "original": {
         "min": 0
       },

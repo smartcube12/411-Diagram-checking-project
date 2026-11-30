@@ -3,17 +3,17 @@
   "diagram_id": "library__0013",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00393,
+  "runtime_sec": 0.00443,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_loan_isbn",
+      "target": "rel:loan_isbn",
       "confidence": 1.0,
       "evidence": "only 0% of loan.isbn values are keys of member_card; 100% are keys of book",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_loan_isbn",
+        "relationship": "loan_isbn",
         "end": 1,
         "entity": "book",
         "ref": [
@@ -29,7 +29,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_book_publisher_id",
+          "id": "book_publisher_id",
           "name": "book_publisher_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -70,7 +70,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_member_card_member_id",
+          "id": "member_card_member_id",
           "name": "member_card_member_id",
           "kind": "foreign_key",
           "identifying": false,

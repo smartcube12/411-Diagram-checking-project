@@ -3,7 +3,7 @@
   "diagram_id": "chinook__0013",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.02678,
+  "runtime_sec": 0.04098,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoice_customerid",
+      "target": "rel:Invoice_CustomerId",
       "confidence": 0.5763,
       "evidence": "only 42% of Invoice.CustomerId values are keys of Genre; 100% are keys of Customer",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_invoice_customerid",
+        "relationship": "Invoice_CustomerId",
         "end": 1,
         "entity": "Customer",
         "ref": [
@@ -36,12 +36,12 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoiceline_trackid",
+      "target": "rel:InvoiceLine_TrackId",
       "confidence": 0.9929,
       "evidence": "only 1% of InvoiceLine.TrackId values are keys of Playlist; 100% are keys of Track",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_invoiceline_trackid",
+        "relationship": "InvoiceLine_TrackId",
         "end": 1,
         "entity": "Track",
         "ref": [

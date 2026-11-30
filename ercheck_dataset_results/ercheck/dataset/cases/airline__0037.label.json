@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "airline__0037",
   "source": "airline",
-  "clean_diagram": "../clean/airline.diagram.json",
+  "clean_diagram": "../clean/airline.puml",
   "errors": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_flight_dest",
+      "target": "rel:flight_dest",
       "original": {
         "entity": "airport",
         "ref": [

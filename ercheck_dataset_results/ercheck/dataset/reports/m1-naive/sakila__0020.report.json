@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0020",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.36147,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:payment_rental_id:end0",
+      "confidence": 0.5003,
+      "evidence": "5 of 16049 payment entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "payment_rental_id",
+        "end": 0,
+        "value": 0
+      }
+    }
+  ]
+}

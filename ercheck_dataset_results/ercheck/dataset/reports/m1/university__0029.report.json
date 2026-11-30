@@ -3,17 +3,17 @@
   "diagram_id": "university__0029",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00124,
+  "runtime_sec": 0.00137,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_prereq:end0",
+      "target": "rel:prereq:end0",
       "confidence": 0.8667,
       "evidence": "22 of 60 course entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_prereq",
+        "relationship": "prereq",
         "end": 0,
         "value": 0
       }
@@ -26,7 +26,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_course_dept_id",
+          "id": "course_dept_id",
           "name": "course_dept_id",
           "kind": "foreign_key",
           "identifying": false,

@@ -3,24 +3,31 @@
   "diagram_id": "company__0009",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00867,
+  "runtime_sec": 0.01233,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:project",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "project",
+        "columns": [
+          "proj_id"
+        ]
+      }
     },
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:employee(dept_no)->department",
-      "confidence": 1.0,
+      "confidence": 0.9966,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_employee_dept_no",
+          "id": "employee_dept_no",
           "name": "employee_dept_no",
           "kind": "foreign_key",
           "identifying": false,

@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0002",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",

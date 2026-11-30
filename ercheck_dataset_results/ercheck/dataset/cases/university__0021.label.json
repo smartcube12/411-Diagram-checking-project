@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "university__0021",
   "source": "university",
-  "clean_diagram": "../clean/university.diagram.json",
+  "clean_diagram": "../clean/university.puml",
   "errors": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_instructor_dept_id:end1",
+      "target": "rel:instructor_dept_id:end1",
       "original": {
         "max": "N"
       },
@@ -16,7 +16,7 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_student_advisor_id",
+      "target": "rel:student_advisor_id",
       "original": {
         "max": [
           "1",

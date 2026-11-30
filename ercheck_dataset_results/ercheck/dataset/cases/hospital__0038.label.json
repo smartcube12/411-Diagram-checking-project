@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "hospital__0038",
   "source": "hospital",
-  "clean_diagram": "../clean/hospital.diagram.json",
+  "clean_diagram": "../clean/hospital.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:admission(pat_id)->patient",
       "original": {
         "relationship": {
-          "id": "R_admission_pat_id",
+          "id": "admission_pat_id",
           "name": "admission_pat_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -48,7 +48,7 @@
       "target": "link:patient(primary_doc)->doctor",
       "original": {
         "relationship": {
-          "id": "R_patient_primary_doc",
+          "id": "patient_primary_doc",
           "name": "patient_primary_doc",
           "kind": "foreign_key",
           "identifying": false,

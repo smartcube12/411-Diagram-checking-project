@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "ecommerce__0027",
   "source": "ecommerce",
-  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "clean_diagram": "../clean/ecommerce.puml",
   "errors": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_review_customer_id",
+      "target": "rel:review_customer_id",
       "original": {
         "entity": "customer",
         "ref": [
@@ -22,7 +22,7 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_order_item_order_id",
+      "target": "rel:order_item_order_id",
       "original": {
         "entity": "orders",
         "ref": [

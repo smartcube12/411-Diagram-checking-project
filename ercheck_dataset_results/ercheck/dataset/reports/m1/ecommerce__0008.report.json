@@ -3,7 +3,7 @@
   "diagram_id": "ecommerce__0008",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.0101,
+  "runtime_sec": 0.01475,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,24 +21,24 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_category_parent_cat:end0",
+      "target": "rel:category_parent_cat:end0",
       "confidence": 0.7857,
       "evidence": "4 of 14 category entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_category_parent_cat",
+        "relationship": "category_parent_cat",
         "end": 0,
         "value": 0
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_order_item_order_id:end1",
+      "target": "rel:order_item_order_id:end1",
       "confidence": 1.0,
-      "evidence": "567 orders entities take part more than once (e.g. ('462',) in 5 instances) but max is 1",
+      "evidence": "567 orders entities take part more than once (e.g. 104 in 5 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_order_item_order_id",
+        "relationship": "order_item_order_id",
         "end": 1,
         "value": "N"
       }

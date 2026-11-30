@@ -3,35 +3,42 @@
   "diagram_id": "ecommerce__0015",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00911,
+  "runtime_sec": 0.01504,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:review",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "review",
+        "columns": [
+          "review_id"
+        ]
+      }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_category_parent_cat:end1",
-      "confidence": 1.0,
+      "target": "rel:category_parent_cat:end1",
+      "confidence": 0.9984,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_category_parent_cat",
+        "relationship": "category_parent_cat",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_orders_ship_addr:end0",
-      "confidence": 1.0,
+      "target": "rel:orders_ship_addr:end0",
+      "confidence": 0.9998,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_orders_ship_addr",
+        "relationship": "orders_ship_addr",
         "end": 0,
         "value": 0
       }

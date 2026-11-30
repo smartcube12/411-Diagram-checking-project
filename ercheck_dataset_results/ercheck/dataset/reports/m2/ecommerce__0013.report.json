@@ -3,14 +3,23 @@
   "diagram_id": "ecommerce__0013",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00889,
+  "runtime_sec": 0.0158,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_review_prod_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:review_prod_id",
+      "confidence": 0.9995,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "review_prod_id",
+        "end": 1,
+        "entity": "product",
+        "ref": [
+          "prod_id"
+        ]
+      }
     }
   ]
 }

@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "sports__0004",
   "source": "sports",
-  "clean_diagram": "../clean/sports.diagram.json",
+  "clean_diagram": "../clean/sports.puml",
   "errors": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_player_team_id",
+      "target": "rel:player_team_id",
       "original": {
         "max": [
           "1",
@@ -22,7 +22,7 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_team_home_venue:end1",
+      "target": "rel:team_home_venue:end1",
       "original": {
         "min": 0
       },

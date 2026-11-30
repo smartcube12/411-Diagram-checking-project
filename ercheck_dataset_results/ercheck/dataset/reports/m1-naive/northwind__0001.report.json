@@ -1,0 +1,9 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0001",
+  "method": "M1-naive",
+  "valid": true,
+  "runtime_sec": 1.04302,
+  "cost_usd": 0.0,
+  "findings": []
+}

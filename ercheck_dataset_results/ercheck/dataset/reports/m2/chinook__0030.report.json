@@ -2,50 +2,8 @@
   "format": "ercheck-report/1",
   "diagram_id": "chinook__0030",
   "method": "M2-ml",
-  "valid": false,
-  "runtime_sec": 0.00862,
+  "valid": true,
+  "runtime_sec": 0.01141,
   "cost_usd": 0.0,
-  "findings": [
-    {
-      "type": "MISSING_RELATIONSHIP",
-      "target": "link:InvoiceLine(TrackId)->Track",
-      "confidence": 0.9736,
-      "evidence": "model probability 0.97",
-      "fix": {
-        "op": "add_relationship",
-        "relationship": {
-          "id": "R_invoiceline_trackid",
-          "name": "InvoiceLine_TrackId",
-          "kind": "foreign_key",
-          "identifying": false,
-          "table": "InvoiceLine",
-          "attributes": [],
-          "ends": [
-            {
-              "entity": "InvoiceLine",
-              "min": 0,
-              "max": "1",
-              "via": [
-                "InvoiceLineId"
-              ],
-              "ref": [
-                "InvoiceLineId"
-              ]
-            },
-            {
-              "entity": "Track",
-              "min": 0,
-              "max": "N",
-              "via": [
-                "TrackId"
-              ],
-              "ref": [
-                "TrackId"
-              ]
-            }
-          ]
-        }
-      }
-    }
-  ]
+  "findings": []
 }

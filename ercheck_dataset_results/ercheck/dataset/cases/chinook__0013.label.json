@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0013",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoiceline_trackid",
+      "target": "rel:InvoiceLine_TrackId",
       "original": {
         "entity": "Track",
         "ref": [
@@ -36,7 +36,7 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoice_customerid",
+      "target": "rel:Invoice_CustomerId",
       "original": {
         "entity": "Customer",
         "ref": [

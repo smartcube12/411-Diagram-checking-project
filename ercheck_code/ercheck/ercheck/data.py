@@ -1,6 +1,4 @@
-"""Read-only access to the example data behind a diagram, plus the
-relationship statistics that the converter, injector and validators share.
-"""
+"""SQLite access, plus the per-relationship counts the other modules use."""
 from __future__ import annotations
 
 import random
@@ -46,6 +44,12 @@ class DataSource:
         self.path = path
         src = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
         src.text_factory = lambda b: b.decode("utf-8", "replace")
+        # keep the full table sizes so a sampled run can tell "missing because
+        # of sampling" apart from "really missing"
+        self.full_counts = {r[0]: src.execute(f"SELECT count(*) FROM {q(r[0])}").fetchone()[0]
+                            for r in src.execute("SELECT name FROM sqlite_master WHERE type='table' "
+                                                 "AND name NOT LIKE 'sqlite_%'")}
+        self.sampled = bool(sample_rows)
         if sample_rows:
             self.conn = self._sample(src, sample_rows, seed)
             src.close()
@@ -55,7 +59,6 @@ class DataSource:
         self._pairs: dict = {}
         self._count: dict = {}
 
-    # ---------------------------------------------------------- sampling
     @staticmethod
     def _sample(src, n, seed):
         mem = sqlite3.connect(":memory:")
@@ -86,7 +89,6 @@ class DataSource:
         mem.commit()
         return mem
 
-    # ----------------------------------------------------------- queries
     def tables(self) -> list[str]:
         return [r[0] for r in self.conn.execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")]
@@ -107,6 +109,13 @@ class DataSource:
             out.append({"parent": items[0][1], "from": [i[2] for i in items],
                         "to": [i[3] for i in items]})
         return out
+
+    def fraction(self, table: str | None) -> float:
+        """Share of the table's rows present (1.0 for complete data)."""
+        if not self.sampled or not table:
+            return 1.0
+        full = self.full_counts.get(table, 0)
+        return min(1.0, self.row_count(table) / full) if full else 1.0
 
     def row_count(self, table: str) -> int:
         if table not in self._count:
@@ -151,7 +160,6 @@ class DataSource:
         self.conn.close()
 
 
-# ------------------------------------------------------------------ stats
 def end_table(d: dict, end: dict) -> str | None:
     for e in d["entities"]:
         if e["name"] == end["entity"]:
@@ -185,7 +193,8 @@ def rel_stats(ds: DataSource, d: dict, rel: dict) -> list[dict]:
             per[p[i]].add(p[1 - i])
         vals = set(per)
         if per:
-            worst = max(per, key=lambda k: len(per[k]))
+            # ties go to the smallest value so the example in the evidence is stable
+            worst = min(per, key=lambda k: (-len(per[k]), k))
             obs_max = len(per[worst])
         else:
             worst, obs_max = None, 0
@@ -203,6 +212,8 @@ def rel_stats(ds: DataSource, d: dict, rel: dict) -> list[dict]:
             "coverage": (len(hit) / len(keys)) if keys else 1.0,
             "n_missing": len(keys - vals),
             "containment": (len(hit) / len(vals)) if vals else 1.0,
+            "n_vals": len(vals),
+            "n_hit": len(hit),
             "n_keys": len(keys),
         })
     return out

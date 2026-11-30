@@ -3,7 +3,7 @@
   "diagram_id": "airline__0029",
   "method": "M2-ml",
   "valid": true,
-  "runtime_sec": 0.0138,
+  "runtime_sec": 0.01206,
   "cost_usd": 0.0,
   "findings": []
 }

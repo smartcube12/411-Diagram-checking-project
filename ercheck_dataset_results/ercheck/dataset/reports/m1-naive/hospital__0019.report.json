@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0019",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.0036,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:admission_ward_id_bed_no:end0",
+      "confidence": 0.652,
+      "evidence": "38 of 250 admission entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "admission_ward_id_bed_no",
+        "end": 0,
+        "value": 0
+      }
+    }
+  ]
+}

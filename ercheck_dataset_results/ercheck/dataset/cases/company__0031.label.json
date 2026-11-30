@@ -2,46 +2,33 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0031",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
-      "type": "MISSING_RELATIONSHIP",
-      "target": "link:project(dept_no)->department",
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:employee_dept_no",
       "original": {
-        "relationship": {
-          "id": "R_project_dept_no",
-          "name": "project_dept_no",
-          "kind": "foreign_key",
-          "identifying": false,
-          "table": "project",
-          "attributes": [],
-          "ends": [
-            {
-              "entity": "project",
-              "min": 1,
-              "max": "1",
-              "via": [
-                "proj_id"
-              ],
-              "ref": [
-                "proj_id"
-              ]
-            },
-            {
-              "entity": "department",
-              "min": 1,
-              "max": "N",
-              "via": [
-                "dept_no"
-              ],
-              "ref": [
-                "dept_no"
-              ]
-            }
-          ]
-        }
+        "max": [
+          "1",
+          "N"
+        ]
       },
-      "mutated": null
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:employee_manager_id:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
+      }
     }
   ]
 }

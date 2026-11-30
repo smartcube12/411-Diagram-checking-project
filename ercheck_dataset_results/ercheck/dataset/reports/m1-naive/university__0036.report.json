@@ -1,0 +1,20 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0036",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00132,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:instructor_dept_id",
+      "confidence": 1.0,
+      "evidence": "instructor holds the foreign key (each row references one department), but department 4 is referenced 8 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "instructor_dept_id"
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "diagram_id": "hospital__0036",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00344,
+  "runtime_sec": 0.00456,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -14,7 +14,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_appointment_doc_id",
+          "id": "appointment_doc_id",
           "name": "appointment_doc_id",
           "kind": "foreign_key",
           "identifying": false,

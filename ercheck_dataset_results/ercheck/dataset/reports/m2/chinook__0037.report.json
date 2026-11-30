@@ -3,19 +3,89 @@
   "diagram_id": "chinook__0037",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00696,
+  "runtime_sec": 0.01548,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employee_reportsto:end1",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Invoice(CustomerId)->Customer",
+      "confidence": 0.9903,
+      "evidence": "model probability 0.99",
       "fix": {
-        "op": "set_min",
-        "relationship": "R_employee_reportsto",
-        "end": 1,
-        "value": 0
+        "op": "add_relationship",
+        "relationship": {
+          "id": "Invoice_CustomerId",
+          "name": "Invoice_CustomerId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Invoice",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Invoice",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "InvoiceId"
+              ],
+              "ref": [
+                "InvoiceId"
+              ]
+            },
+            {
+              "entity": "Customer",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "CustomerId"
+              ],
+              "ref": [
+                "CustomerId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Track(GenreId)->Genre",
+      "confidence": 0.9857,
+      "evidence": "model probability 0.99",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "Track_GenreId",
+          "name": "Track_GenreId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Track",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Track",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "TrackId"
+              ],
+              "ref": [
+                "TrackId"
+              ]
+            },
+            {
+              "entity": "Genre",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "GenreId"
+              ],
+              "ref": [
+                "GenreId"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

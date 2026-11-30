@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "hospital__0028",
   "source": "hospital",
-  "clean_diagram": "../clean/hospital.diagram.json",
+  "clean_diagram": "../clean/hospital.puml",
   "errors": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_admission_ward_id_bed_no",
+      "target": "rel:admission_ward_id_bed_no",
       "original": {
         "max": [
           "1",
@@ -22,7 +22,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_admission_pat_id:end1",
+      "target": "rel:admission_pat_id:end1",
       "original": {
         "max": "N"
       },

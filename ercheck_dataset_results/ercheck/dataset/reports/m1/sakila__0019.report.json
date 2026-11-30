@@ -3,7 +3,7 @@
   "diagram_id": "sakila__0019",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.16231,
+  "runtime_sec": 0.26707,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -14,7 +14,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_staff_address_id",
+          "id": "staff_address_id",
           "name": "staff_address_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -55,7 +55,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_store_manager_staff_id",
+          "id": "store_manager_staff_id",
           "name": "store_manager_staff_id",
           "kind": "foreign_key",
           "identifying": false,

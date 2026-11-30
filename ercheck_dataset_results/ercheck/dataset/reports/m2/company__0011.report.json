@@ -3,20 +3,38 @@
   "diagram_id": "company__0011",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00857,
+  "runtime_sec": 0.01395,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_employee_manager_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:employee_manager_id",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "employee_manager_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_laptop_emp_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:laptop_emp_id",
+      "confidence": 0.9995,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "laptop_emp_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
     }
   ]
 }

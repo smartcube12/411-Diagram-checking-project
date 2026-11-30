@@ -3,7 +3,7 @@
   "diagram_id": "sports__0008",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00246,
+  "runtime_sec": 0.0025,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -14,7 +14,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_player_team_id",
+          "id": "player_team_id",
           "name": "player_team_id",
           "kind": "foreign_key",
           "identifying": false,

@@ -3,7 +3,7 @@
   "diagram_id": "sakila__0013",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.41563,
+  "runtime_sec": 0.38468,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_film_language_id:end1",
+      "target": "rel:film_language_id:end1",
       "confidence": 1.0,
       "evidence": "5 of 6 language entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_film_language_id",
+        "relationship": "film_language_id",
         "end": 1,
         "value": 0
       }

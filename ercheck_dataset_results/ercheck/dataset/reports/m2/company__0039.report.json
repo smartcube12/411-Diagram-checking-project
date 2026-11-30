@@ -3,32 +3,18 @@
   "diagram_id": "company__0039",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00857,
+  "runtime_sec": 0.01791,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "INVALID_PRIMARY_KEY",
-      "target": "entity:dependent",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
-    },
-    {
-      "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_works_on:end1",
-      "confidence": 1.0,
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:dependent_emp_id",
+      "confidence": 0.9991,
       "evidence": "model probability 1.00",
       "fix": {
-        "op": "set_min",
-        "relationship": "R_works_on",
-        "end": 1,
-        "value": 0
+        "op": "swap_cardinality",
+        "relationship": "dependent_emp_id"
       }
-    },
-    {
-      "type": "WRONG_REFERENCE",
-      "target": "rel:R_employee_manager_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
     }
   ]
 }

@@ -3,17 +3,17 @@
   "diagram_id": "sakila__0004",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.22801,
+  "runtime_sec": 0.20484,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_city_country_id",
+      "target": "rel:city_country_id",
       "confidence": 1.0,
-      "evidence": "city holds the foreign key (each row references one country), but country ('44',) is referenced 60 times; the 1 and N sides are swapped",
+      "evidence": "city holds the foreign key (each row references one country), but country 44 is referenced 60 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_city_country_id"
+        "relationship": "city_country_id"
       }
     }
   ]

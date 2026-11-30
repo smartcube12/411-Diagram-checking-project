@@ -3,29 +3,44 @@
   "diagram_id": "hospital__0035",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00887,
+  "runtime_sec": 0.01411,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:appointment",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "appointment",
+        "columns": [
+          "appt_id"
+        ]
+      }
     },
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:bed",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "bed",
+        "columns": [
+          "ward_id",
+          "bed_no"
+        ]
+      }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_admission_ward_id_bed_no:end1",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "target": "rel:admission_ward_id_bed_no:end1",
+      "confidence": 0.9752,
+      "evidence": "model probability 0.98",
       "fix": {
         "op": "set_max",
-        "relationship": "R_admission_ward_id_bed_no",
+        "relationship": "admission_ward_id_bed_no",
         "end": 1,
         "value": "N"
       }
@@ -33,12 +48,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:bed(bed_no)->ward",
-      "confidence": 0.9772,
-      "evidence": "model probability 0.98",
+      "confidence": 0.9435,
+      "evidence": "model probability 0.94",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_bed_bed_no",
+          "id": "bed_bed_no",
           "name": "bed_bed_no",
           "kind": "foreign_key",
           "identifying": false,
@@ -74,12 +89,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:ward(floor)->specialty",
-      "confidence": 0.9892,
-      "evidence": "model probability 0.99",
+      "confidence": 0.818,
+      "evidence": "model probability 0.82",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_ward_floor",
+          "id": "ward_floor",
           "name": "ward_floor",
           "kind": "foreign_key",
           "identifying": false,

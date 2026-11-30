@@ -3,41 +3,41 @@
   "diagram_id": "sports__0027",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.0019,
+  "runtime_sec": 0.00213,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_player_stat:end1",
+      "target": "rel:player_stat:end1",
       "confidence": 1.0,
-      "evidence": "240 game entities take part more than once (e.g. ('144',) in 8 instances) but max is 1",
+      "evidence": "240 game entities take part more than once (e.g. 1 in 8 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_player_stat",
+        "relationship": "player_stat",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_team_home_venue:end1",
+      "target": "rel:team_home_venue:end1",
       "confidence": 0.7857,
       "evidence": "4 of 14 venue entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_team_home_venue",
+        "relationship": "team_home_venue",
         "end": 1,
         "value": 0
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_team_coach_id:end0",
+      "target": "rel:team_coach_id:end0",
       "confidence": 0.5625,
       "evidence": "1 of 16 team entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_team_coach_id",
+        "relationship": "team_coach_id",
         "end": 0,
         "value": 0
       }

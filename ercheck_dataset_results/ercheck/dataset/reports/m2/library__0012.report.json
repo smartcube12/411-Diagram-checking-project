@@ -3,17 +3,17 @@
   "diagram_id": "library__0012",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00883,
+  "runtime_sec": 0.01031,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_loan_isbn:end1",
-      "confidence": 0.9995,
-      "evidence": "model probability 1.00",
+      "target": "rel:loan_isbn:end1",
+      "confidence": 0.9776,
+      "evidence": "model probability 0.98",
       "fix": {
         "op": "set_min",
-        "relationship": "R_loan_isbn",
+        "relationship": "loan_isbn",
         "end": 1,
         "value": 0
       }

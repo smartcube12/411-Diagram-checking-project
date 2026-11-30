@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "ecommerce__0005",
   "source": "ecommerce",
-  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "clean_diagram": "../clean/ecommerce.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",
@@ -20,7 +20,7 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_review_customer_id",
+      "target": "rel:review_customer_id",
       "original": {
         "entity": "customer",
         "ref": [
@@ -36,7 +36,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_order_item_prod_id:end1",
+      "target": "rel:order_item_prod_id:end1",
       "original": {
         "max": "N"
       },

@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0011",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.05247,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Track",
+      "confidence": 0.6208,
+      "evidence": "key (Milliseconds) has 423 duplicate and 0 null values in 3503 rows; (TrackId) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Track",
+        "columns": [
+          "TrackId"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:Album_ArtistId:end1",
+      "confidence": 0.7582,
+      "evidence": "71 of 275 Artist entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "Album_ArtistId",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

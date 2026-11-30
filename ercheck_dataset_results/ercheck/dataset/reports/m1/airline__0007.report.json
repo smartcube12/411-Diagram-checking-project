@@ -3,17 +3,17 @@
   "diagram_id": "airline__0007",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00302,
+  "runtime_sec": 0.00304,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_flight_aircraft",
+      "target": "rel:flight_aircraft",
       "confidence": 1.0,
       "evidence": "only 0% of flight.aircraft values are keys of airport; 100% are keys of aircraft",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_flight_aircraft",
+        "relationship": "flight_aircraft",
         "end": 1,
         "entity": "aircraft",
         "ref": [
@@ -23,12 +23,12 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_flight_origin",
+      "target": "rel:flight_origin",
       "confidence": 1.0,
-      "evidence": "flight holds the foreign key (each row references one airport), but airport ('JFK',) is referenced 56 times; the 1 and N sides are swapped",
+      "evidence": "flight holds the foreign key (each row references one airport), but airport JFK is referenced 56 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_flight_origin"
+        "relationship": "flight_origin"
       }
     }
   ]

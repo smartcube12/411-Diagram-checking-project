@@ -1,0 +1,47 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0011",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00206,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:aircraft",
+      "confidence": 1.0,
+      "evidence": "key (model) has 22 duplicate and 0 null values in 25 rows; (tail_no) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "aircraft",
+        "columns": [
+          "tail_no"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:flight_aircraft:end0",
+      "confidence": 0.548,
+      "evidence": "24 of 500 flight entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "flight_aircraft",
+        "end": 0,
+        "value": 0
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:pilot_base_airport:end1",
+      "confidence": 1.0,
+      "evidence": "12 airport entities take part more than once (e.g. MCI in 8 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "pilot_base_airport",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

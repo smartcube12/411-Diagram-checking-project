@@ -3,17 +3,17 @@
   "diagram_id": "hospital__0000",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.01422,
+  "runtime_sec": 0.01381,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_appointment_pat_id",
+      "target": "rel:appointment_pat_id",
       "confidence": 0.9861,
       "evidence": "only 1% of appointment.pat_id values are keys of specialty; 100% are keys of patient",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_appointment_pat_id",
+        "relationship": "appointment_pat_id",
         "end": 1,
         "entity": "patient",
         "ref": [

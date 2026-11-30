@@ -2,62 +2,99 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0024",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
-      "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoiceline_invoiceid",
-      "original": {
-        "entity": "Invoice",
-        "ref": [
-          "InvoiceId"
-        ]
-      },
-      "mutated": {
-        "entity": "Customer",
-        "ref": [
-          "CustomerId"
-        ]
-      }
-    },
-    {
       "type": "MISSING_RELATIONSHIP",
-      "target": "link:Album(ArtistId)->Artist",
+      "target": "link:Employee(ReportsTo)->Employee",
       "original": {
         "relationship": {
-          "id": "R_album_artistid",
-          "name": "Album_ArtistId",
+          "id": "Employee_ReportsTo",
+          "name": "Employee_ReportsTo",
           "kind": "foreign_key",
           "identifying": false,
-          "table": "Album",
+          "table": "Employee",
           "attributes": [],
           "ends": [
             {
-              "entity": "Album",
-              "min": 1,
+              "entity": "Employee",
+              "min": 0,
               "max": "1",
               "via": [
-                "AlbumId"
+                "EmployeeId"
               ],
               "ref": [
-                "AlbumId"
+                "EmployeeId"
               ]
             },
             {
-              "entity": "Artist",
+              "entity": "Employee",
               "min": 0,
               "max": "N",
               "via": [
-                "ArtistId"
+                "ReportsTo"
               ],
               "ref": [
-                "ArtistId"
+                "EmployeeId"
               ]
             }
           ]
         }
       },
       "mutated": null
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:InvoiceLine(TrackId)->Track",
+      "original": {
+        "relationship": {
+          "id": "InvoiceLine_TrackId",
+          "name": "InvoiceLine_TrackId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "InvoiceLine",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "InvoiceLine",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "InvoiceLineId"
+              ],
+              "ref": [
+                "InvoiceLineId"
+              ]
+            },
+            {
+              "entity": "Track",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "TrackId"
+              ],
+              "ref": [
+                "TrackId"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Customer",
+      "original": {
+        "primary_key": [
+          "CustomerId"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "Company"
+        ]
+      }
     }
   ]
 }

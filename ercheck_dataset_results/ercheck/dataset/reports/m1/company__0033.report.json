@@ -3,37 +3,41 @@
   "diagram_id": "company__0033",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00138,
+  "runtime_sec": 0.00157,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "WRONG_REFERENCE",
-      "target": "rel:R_dependent_emp_id",
-      "confidence": 0.9556,
-      "evidence": "only 4% of dependent.emp_id values are keys of department; 100% are keys of employee",
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:dependent_emp_id",
+      "confidence": 1.0,
+      "evidence": "dependent holds the foreign key (each row references one employee), but employee 100 is referenced 3 times; the 1 and N sides are swapped",
       "fix": {
-        "op": "set_reference",
-        "relationship": "R_dependent_emp_id",
-        "end": 1,
-        "entity": "employee",
-        "ref": [
-          "emp_id"
-        ]
+        "op": "swap_cardinality",
+        "relationship": "dependent_emp_id"
       }
     },
     {
-      "type": "WRONG_REFERENCE",
-      "target": "rel:R_laptop_emp_id",
-      "confidence": 0.7733,
-      "evidence": "only 23% of laptop.emp_id values are keys of project; 100% are keys of employee",
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:employee_manager_id:end1",
+      "confidence": 0.7556,
+      "evidence": "46 employee entities take part more than once (e.g. 52 in 8 instances) but max is 1",
       "fix": {
-        "op": "set_reference",
-        "relationship": "R_laptop_emp_id",
+        "op": "set_max",
+        "relationship": "employee_manager_id",
         "end": 1,
-        "entity": "employee",
-        "ref": [
-          "emp_id"
-        ]
+        "value": "N"
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:employee_dept_no:end1",
+      "confidence": 1.0,
+      "evidence": "9 department entities take part more than once (e.g. 1 in 27 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "employee_dept_no",
+        "end": 1,
+        "value": "N"
       }
     }
   ]

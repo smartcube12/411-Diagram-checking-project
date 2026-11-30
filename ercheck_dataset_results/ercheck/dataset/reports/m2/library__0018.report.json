@@ -3,18 +3,18 @@
   "diagram_id": "library__0018",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00904,
+  "runtime_sec": 0.01018,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:member_card(member_id)->member",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "confidence": 0.992,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_member_card_member_id",
+          "id": "member_card_member_id",
           "name": "member_card_member_id",
           "kind": "foreign_key",
           "identifying": false,

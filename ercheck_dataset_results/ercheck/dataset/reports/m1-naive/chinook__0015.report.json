@@ -1,0 +1,52 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "chinook__0015",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.03923,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:InvoiceLine_TrackId",
+      "confidence": 0.9814,
+      "evidence": "only 2% of InvoiceLine.TrackId values are keys of Customer; 100% are keys of Track",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "InvoiceLine_TrackId",
+        "end": 1,
+        "entity": "Track",
+        "ref": [
+          "TrackId"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:Track_MediaTypeId:end1",
+      "confidence": 1.0,
+      "evidence": "5 MediaType entities take part more than once (e.g. 1 in 3034 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "Track_MediaTypeId",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:Track_AlbumId",
+      "confidence": 0.83,
+      "evidence": "only 17% of Track.AlbumId values are keys of Customer; 100% are keys of Album",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Track_AlbumId",
+        "end": 1,
+        "entity": "Album",
+        "ref": [
+          "AlbumId"
+        ]
+      }
+    }
+  ]
+}

@@ -3,32 +3,48 @@
   "diagram_id": "sakila__0026",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01023,
+  "runtime_sec": 0.04998,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:film",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "film",
+        "columns": [
+          "film_id"
+        ]
+      }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_film_original_language_id:end0",
-      "confidence": 0.9996,
-      "evidence": "model probability 1.00",
+      "target": "rel:film_original_language_id:end0",
+      "confidence": 0.9933,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_min",
-        "relationship": "R_film_original_language_id",
+        "relationship": "film_original_language_id",
         "end": 0,
         "value": 0
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_payment_rental_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:payment_rental_id",
+      "confidence": 0.9995,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "payment_rental_id",
+        "end": 1,
+        "entity": "rental",
+        "ref": [
+          "rental_id"
+        ]
+      }
     }
   ]
 }

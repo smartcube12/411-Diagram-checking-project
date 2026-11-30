@@ -3,7 +3,7 @@
   "diagram_id": "company__0024",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00147,
+  "runtime_sec": 0.00144,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,22 +21,22 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_dependent_emp_id",
+      "target": "rel:dependent_emp_id",
       "confidence": 1.0,
-      "evidence": "dependent holds the foreign key (each row references one employee), but employee ('150',) is referenced 3 times; the 1 and N sides are swapped",
+      "evidence": "dependent holds the foreign key (each row references one employee), but employee 100 is referenced 3 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_dependent_emp_id"
+        "relationship": "dependent_emp_id"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_employee_dept_no:end1",
+      "target": "rel:employee_dept_no:end1",
       "confidence": 1.0,
-      "evidence": "9 department entities take part more than once (e.g. ('5',) in 6 instances) but max is 1",
+      "evidence": "9 department entities take part more than once (e.g. 1 in 6 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_employee_dept_no",
+        "relationship": "employee_dept_no",
         "end": 1,
         "value": "N"
       }

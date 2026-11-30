@@ -1,0 +1,54 @@
+@startchen
+' ercheck: data=../dbs/library.sqlite
+' ercheck: source=library
+entity author {
+  author_id <<key>>
+  name
+  born
+}
+entity book {
+  title <<key>>
+  isbn
+  pages
+  edition
+}
+entity loan {
+  loan_id <<key>>
+  loan_date
+  days
+}
+entity member {
+  member_id <<key>>
+  name
+  joined_year
+}
+entity member_card {
+  card_no <<key>>
+  issued
+}
+entity publisher {
+  publisher_id <<key>>
+  name
+  city
+}
+relationship book_publisher_id {
+}
+relationship book_author {
+}
+relationship loan_member_id {
+}
+relationship loan_isbn {
+}
+relationship member_card_member_id {
+}
+book_publisher_id =(1,1)= book
+book_publisher_id =(1,N)= publisher
+book_author =(1,N)= author
+book_author =(1,N)= book
+loan_member_id =(1,1)= loan
+loan_member_id =(1,1)= member
+loan_isbn =(1,1)= loan
+loan_isbn -(0,N)- book
+member_card_member_id =(1,1)= member_card
+member_card_member_id -(0,1)- member
+@endchen

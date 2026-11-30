@@ -1,0 +1,23 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0023",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.0032,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:author",
+      "confidence": 0.9,
+      "evidence": "key (born) has 32 duplicate and 0 null values in 80 rows; (author_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "author",
+        "columns": [
+          "author_id"
+        ]
+      }
+    }
+  ]
+}

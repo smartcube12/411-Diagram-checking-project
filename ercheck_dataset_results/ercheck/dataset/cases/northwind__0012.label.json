@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "northwind__0012",
   "source": "northwind",
-  "clean_diagram": "../clean/northwind.diagram.json",
+  "clean_diagram": "../clean/northwind.puml",
   "errors": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_employees_reportsto",
+      "target": "rel:Employees_ReportsTo",
       "original": {
         "max": [
           "1",
@@ -25,7 +25,7 @@
       "target": "link:Territories(RegionID)->Regions",
       "original": {
         "relationship": {
-          "id": "R_territories_regionid",
+          "id": "Territories_RegionID",
           "name": "Territories_RegionID",
           "kind": "foreign_key",
           "identifying": false,
@@ -61,7 +61,7 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employeeterritories:end0",
+      "target": "rel:EmployeeTerritories:end0",
       "original": {
         "min": 0
       },

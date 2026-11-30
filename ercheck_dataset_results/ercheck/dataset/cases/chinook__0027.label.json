@@ -2,30 +2,71 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0027",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
-      "type": "INVALID_PRIMARY_KEY",
-      "target": "entity:Employee",
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:Employee_ReportsTo:end1",
       "original": {
-        "primary_key": [
-          "EmployeeId"
-        ]
+        "min": 0
       },
       "mutated": {
-        "primary_key": [
-          "State"
-        ]
+        "min": 1
       }
     },
     {
-      "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_track_mediatypeid:end1",
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Album(ArtistId)->Artist",
       "original": {
-        "max": "N"
+        "relationship": {
+          "id": "Album_ArtistId",
+          "name": "Album_ArtistId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Album",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Album",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "AlbumId"
+              ],
+              "ref": [
+                "AlbumId"
+              ]
+            },
+            {
+              "entity": "Artist",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "ArtistId"
+              ],
+              "ref": [
+                "ArtistId"
+              ]
+            }
+          ]
+        }
+      },
+      "mutated": null
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:Track_GenreId",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
       },
       "mutated": {
-        "max": "1"
+        "max": [
+          "N",
+          "1"
+        ]
       }
     }
   ]

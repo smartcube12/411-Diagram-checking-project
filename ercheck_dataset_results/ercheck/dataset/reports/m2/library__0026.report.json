@@ -3,20 +3,36 @@
   "diagram_id": "library__0026",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00881,
+  "runtime_sec": 0.01219,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:book",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "book",
+        "columns": [
+          "isbn"
+        ]
+      }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_loan_member_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:loan_member_id",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "loan_member_id",
+        "end": 1,
+        "entity": "member",
+        "ref": [
+          "member_id"
+        ]
+      }
     }
   ]
 }

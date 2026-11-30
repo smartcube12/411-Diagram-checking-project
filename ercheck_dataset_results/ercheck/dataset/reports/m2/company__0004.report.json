@@ -3,18 +3,18 @@
   "diagram_id": "company__0004",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00867,
+  "runtime_sec": 0.01304,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:employee(dept_no)->department",
-      "confidence": 1.0,
+      "confidence": 0.9966,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_employee_dept_no",
+          "id": "employee_dept_no",
           "name": "employee_dept_no",
           "kind": "foreign_key",
           "identifying": false,
@@ -50,12 +50,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:laptop(emp_id)->employee",
-      "confidence": 0.9999,
-      "evidence": "model probability 1.00",
+      "confidence": 0.9898,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_laptop_emp_id",
+          "id": "laptop_emp_id",
           "name": "laptop_emp_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -91,12 +91,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:project(dept_no)->department",
-      "confidence": 1.0,
+      "confidence": 0.996,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_project_dept_no",
+          "id": "project_dept_no",
           "name": "project_dept_no",
           "kind": "foreign_key",
           "identifying": false,

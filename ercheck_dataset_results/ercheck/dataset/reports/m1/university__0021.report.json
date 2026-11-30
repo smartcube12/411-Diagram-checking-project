@@ -3,29 +3,29 @@
   "diagram_id": "university__0021",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00116,
+  "runtime_sec": 0.00146,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_instructor_dept_id:end1",
+      "target": "rel:instructor_dept_id:end1",
       "confidence": 1.0,
-      "evidence": "7 department entities take part more than once (e.g. ('4',) in 8 instances) but max is 1",
+      "evidence": "7 department entities take part more than once (e.g. 4 in 8 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_instructor_dept_id",
+        "relationship": "instructor_dept_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_student_advisor_id",
+      "target": "rel:student_advisor_id",
       "confidence": 1.0,
-      "evidence": "student holds the foreign key (each row references one instructor), but instructor ('32',) is referenced 15 times; the 1 and N sides are swapped",
+      "evidence": "student holds the foreign key (each row references one instructor), but instructor 32 is referenced 15 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_student_advisor_id"
+        "relationship": "student_advisor_id"
       }
     }
   ]

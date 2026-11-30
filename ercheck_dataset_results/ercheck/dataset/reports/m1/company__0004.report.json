@@ -3,7 +3,7 @@
   "diagram_id": "company__0004",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00274,
+  "runtime_sec": 0.00313,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -14,7 +14,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_employee_dept_no",
+          "id": "employee_dept_no",
           "name": "employee_dept_no",
           "kind": "foreign_key",
           "identifying": false,
@@ -55,7 +55,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_laptop_emp_id",
+          "id": "laptop_emp_id",
           "name": "laptop_emp_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -96,7 +96,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_project_dept_no",
+          "id": "project_dept_no",
           "name": "project_dept_no",
           "kind": "foreign_key",
           "identifying": false,

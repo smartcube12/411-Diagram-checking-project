@@ -2,6 +2,6 @@
   "format": "ercheck-label/1",
   "diagram_id": "hospital__0025",
   "source": "hospital",
-  "clean_diagram": "../clean/hospital.diagram.json",
+  "clean_diagram": "../clean/hospital.puml",
   "errors": []
 }

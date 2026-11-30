@@ -3,17 +3,17 @@
   "diagram_id": "ecommerce__0003",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00885,
+  "runtime_sec": 0.01403,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_review_prod_id",
+      "target": "rel:review_prod_id",
       "confidence": 1.0,
-      "evidence": "review holds the foreign key (each row references one product), but product ('20',) is referenced 8 times; the 1 and N sides are swapped",
+      "evidence": "review holds the foreign key (each row references one product), but product 20 is referenced 8 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_review_prod_id"
+        "relationship": "review_prod_id"
       }
     }
   ]

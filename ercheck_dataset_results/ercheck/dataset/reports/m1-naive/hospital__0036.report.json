@@ -1,0 +1,51 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0036",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00492,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:appointment(doc_id)->doctor",
+      "confidence": 1.0,
+      "evidence": "100% of appointment.doc_id values are keys of doctor.doc_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "appointment_doc_id",
+          "name": "appointment_doc_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "appointment",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "appointment",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "appt_id"
+              ],
+              "ref": [
+                "appt_id"
+              ]
+            },
+            {
+              "entity": "doctor",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "doc_id"
+              ],
+              "ref": [
+                "doc_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

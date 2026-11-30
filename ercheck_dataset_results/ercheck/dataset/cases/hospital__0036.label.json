@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "hospital__0036",
   "source": "hospital",
-  "clean_diagram": "../clean/hospital.diagram.json",
+  "clean_diagram": "../clean/hospital.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:appointment(doc_id)->doctor",
       "original": {
         "relationship": {
-          "id": "R_appointment_doc_id",
+          "id": "appointment_doc_id",
           "name": "appointment_doc_id",
           "kind": "foreign_key",
           "identifying": false,

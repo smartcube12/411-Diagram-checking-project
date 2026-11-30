@@ -3,7 +3,7 @@
   "diagram_id": "ecommerce__0026",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.01758,
+  "runtime_sec": 0.044,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -27,7 +27,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_review_prod_id",
+          "id": "review_prod_id",
           "name": "review_prod_id",
           "kind": "foreign_key",
           "identifying": false,

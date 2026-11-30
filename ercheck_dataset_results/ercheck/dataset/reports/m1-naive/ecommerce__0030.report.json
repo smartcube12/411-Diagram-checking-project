@@ -1,0 +1,47 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0030",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.01126,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:address_customer_id",
+      "confidence": 1.0,
+      "evidence": "address holds the foreign key (each row references one customer), but customer 106 is referenced 2 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "address_customer_id"
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:orders_ship_addr:end1",
+      "confidence": 0.6687,
+      "evidence": "56 of 332 address entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "orders_ship_addr",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:review_customer_id",
+      "confidence": 0.5274,
+      "evidence": "only 47% of review.customer_id values are keys of product; 100% are keys of customer",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "review_customer_id",
+        "end": 1,
+        "entity": "customer",
+        "ref": [
+          "customer_id"
+        ]
+      }
+    }
+  ]
+}

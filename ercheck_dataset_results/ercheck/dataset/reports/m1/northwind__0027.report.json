@@ -3,7 +3,7 @@
   "diagram_id": "northwind__0027",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.98702,
+  "runtime_sec": 1.2637,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -34,12 +34,12 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employees_reportsto:end1",
+      "target": "rel:Employees_ReportsTo:end1",
       "confidence": 1.0,
       "evidence": "7 of 9 Employees entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_employees_reportsto",
+        "relationship": "Employees_ReportsTo",
         "end": 1,
         "value": 0
       }

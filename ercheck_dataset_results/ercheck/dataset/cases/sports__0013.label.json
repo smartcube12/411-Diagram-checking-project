@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "sports__0013",
   "source": "sports",
-  "clean_diagram": "../clean/sports.diagram.json",
+  "clean_diagram": "../clean/sports.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:game(home_team)->team",
       "original": {
         "relationship": {
-          "id": "R_game_home_team",
+          "id": "game_home_team",
           "name": "game_home_team",
           "kind": "foreign_key",
           "identifying": false,
@@ -48,7 +48,7 @@
       "target": "link:game(venue_id)->venue",
       "original": {
         "relationship": {
-          "id": "R_game_venue_id",
+          "id": "game_venue_id",
           "name": "game_venue_id",
           "kind": "foreign_key",
           "identifying": false,

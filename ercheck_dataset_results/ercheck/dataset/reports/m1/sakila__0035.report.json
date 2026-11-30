@@ -3,17 +3,17 @@
   "diagram_id": "sakila__0035",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.17147,
+  "runtime_sec": 0.29061,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_staff_address_id:end1",
+      "target": "rel:staff_address_id:end1",
       "confidence": 1.0,
       "evidence": "601 of 603 address entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_staff_address_id",
+        "relationship": "staff_address_id",
         "end": 1,
         "value": 0
       }

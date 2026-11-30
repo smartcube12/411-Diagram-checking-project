@@ -3,17 +3,17 @@
   "diagram_id": "airline__0009",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00226,
+  "runtime_sec": 0.0021,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_pilot_base_airport",
+      "target": "rel:pilot_base_airport",
       "confidence": 1.0,
-      "evidence": "pilot holds the foreign key (each row references one airport), but airport ('MCI',) is referenced 8 times; the 1 and N sides are swapped",
+      "evidence": "pilot holds the foreign key (each row references one airport), but airport MCI is referenced 8 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_pilot_base_airport"
+        "relationship": "pilot_base_airport"
       }
     }
   ]

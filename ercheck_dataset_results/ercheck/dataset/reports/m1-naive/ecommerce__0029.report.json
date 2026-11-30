@@ -1,0 +1,63 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0029",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.0112,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:review_customer_id:end1",
+      "confidence": 0.98,
+      "evidence": "120 customer entities take part more than once (e.g. 68 in 6 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "review_customer_id",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:product(cat_id)->category",
+      "confidence": 1.0,
+      "evidence": "100% of product.cat_id values are keys of category.cat_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "product_cat_id",
+          "name": "product_cat_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "product",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "product",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "prod_id"
+              ],
+              "ref": [
+                "prod_id"
+              ]
+            },
+            {
+              "entity": "category",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "cat_id"
+              ],
+              "ref": [
+                "cat_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

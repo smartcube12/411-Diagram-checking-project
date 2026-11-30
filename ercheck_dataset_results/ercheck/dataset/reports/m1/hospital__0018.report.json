@@ -3,29 +3,29 @@
   "diagram_id": "hospital__0018",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00361,
+  "runtime_sec": 0.0035,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_appointment_pat_id:end1",
+      "target": "rel:appointment_pat_id:end1",
       "confidence": 1.0,
-      "evidence": "266 patient entities take part more than once (e.g. ('156',) in 8 instances) but max is 1",
+      "evidence": "266 patient entities take part more than once (e.g. 156 in 8 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_appointment_pat_id",
+        "relationship": "appointment_pat_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_bed_ward_id",
+      "target": "rel:bed_ward_id",
       "confidence": 1.0,
-      "evidence": "bed holds the foreign key (each row references one ward), but ward ('10',) is referenced 10 times; the 1 and N sides are swapped",
+      "evidence": "bed holds the foreign key (each row references one ward), but ward 10 is referenced 10 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_bed_ward_id"
+        "relationship": "bed_ward_id"
       }
     },
     {
@@ -36,7 +36,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_appointment_doc_id",
+          "id": "appointment_doc_id",
           "name": "appointment_doc_id",
           "kind": "foreign_key",
           "identifying": false,

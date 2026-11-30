@@ -3,7 +3,7 @@
   "diagram_id": "hospital__0021",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00365,
+  "runtime_sec": 0.00359,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -22,24 +22,24 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_admission_ward_id_bed_no:end1",
+      "target": "rel:admission_ward_id_bed_no:end1",
       "confidence": 0.5435,
       "evidence": "3 of 69 bed entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_admission_ward_id_bed_no",
+        "relationship": "admission_ward_id_bed_no",
         "end": 1,
         "value": 0
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_admission_pat_id",
+      "target": "rel:admission_pat_id",
       "confidence": 0.9895,
       "evidence": "only 1% of admission.pat_id values are keys of specialty; 100% are keys of patient",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_admission_pat_id",
+        "relationship": "admission_pat_id",
         "end": 1,
         "entity": "patient",
         "ref": [

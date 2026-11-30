@@ -3,7 +3,7 @@
   "diagram_id": "sports__0019",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00182,
+  "runtime_sec": 0.00232,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_team_home_venue",
+      "target": "rel:team_home_venue",
       "confidence": 1.0,
-      "evidence": "team holds the foreign key (each row references one venue), but venue ('14',) is referenced 3 times; the 1 and N sides are swapped",
+      "evidence": "team holds the foreign key (each row references one venue), but venue 11 is referenced 3 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_team_home_venue"
+        "relationship": "team_home_venue"
       }
     }
   ]

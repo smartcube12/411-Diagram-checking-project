@@ -3,17 +3,17 @@
   "diagram_id": "chinook__0009",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.02746,
+  "runtime_sec": 0.03322,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_album_artistid",
+      "target": "rel:Album_ArtistId",
       "confidence": 0.8039,
       "evidence": "only 20% of Album.ArtistId values are keys of Customer; 100% are keys of Artist",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_album_artistid",
+        "relationship": "Album_ArtistId",
         "end": 1,
         "entity": "Artist",
         "ref": [
@@ -29,7 +29,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_invoiceline_trackid",
+          "id": "InvoiceLine_TrackId",
           "name": "InvoiceLine_TrackId",
           "kind": "foreign_key",
           "identifying": false,

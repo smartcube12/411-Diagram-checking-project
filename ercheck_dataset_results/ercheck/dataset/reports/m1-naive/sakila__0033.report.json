@@ -1,0 +1,36 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0033",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.33142,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:address",
+      "confidence": 1.0,
+      "evidence": "key (phone) has 602 duplicate and 0 null values in 603 rows; (address_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "address",
+        "columns": [
+          "address_id"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:language",
+      "confidence": 1.0,
+      "evidence": "key (last_update) has 5 duplicate and 0 null values in 6 rows; (language_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "language",
+        "columns": [
+          "language_id"
+        ]
+      }
+    }
+  ]
+}

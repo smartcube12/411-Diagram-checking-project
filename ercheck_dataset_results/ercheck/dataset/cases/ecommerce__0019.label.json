@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "ecommerce__0019",
   "source": "ecommerce",
-  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "clean_diagram": "../clean/ecommerce.puml",
   "errors": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_address_customer_id:end1",
+      "target": "rel:address_customer_id:end1",
       "original": {
         "max": "N"
       },

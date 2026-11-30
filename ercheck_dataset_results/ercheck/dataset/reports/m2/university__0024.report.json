@@ -3,17 +3,17 @@
   "diagram_id": "university__0024",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.0096,
+  "runtime_sec": 0.01029,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_student_advisor_id:end1",
-      "confidence": 1.0,
+      "target": "rel:student_advisor_id:end1",
+      "confidence": 0.9969,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_student_advisor_id",
+        "relationship": "student_advisor_id",
         "end": 1,
         "value": "N"
       }

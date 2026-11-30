@@ -2,79 +2,40 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0025",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
-      "target": "link:Employee(ReportsTo)->Employee",
+      "target": "link:Track(AlbumId)->Album",
       "original": {
         "relationship": {
-          "id": "R_employee_reportsto",
-          "name": "Employee_ReportsTo",
+          "id": "Track_AlbumId",
+          "name": "Track_AlbumId",
           "kind": "foreign_key",
           "identifying": false,
-          "table": "Employee",
+          "table": "Track",
           "attributes": [],
           "ends": [
             {
-              "entity": "Employee",
-              "min": 0,
-              "max": "1",
-              "via": [
-                "EmployeeId"
-              ],
-              "ref": [
-                "EmployeeId"
-              ]
-            },
-            {
-              "entity": "Employee",
-              "min": 0,
-              "max": "N",
-              "via": [
-                "ReportsTo"
-              ],
-              "ref": [
-                "EmployeeId"
-              ]
-            }
-          ]
-        }
-      },
-      "mutated": null
-    },
-    {
-      "type": "MISSING_RELATIONSHIP",
-      "target": "link:InvoiceLine(TrackId)->Track",
-      "original": {
-        "relationship": {
-          "id": "R_invoiceline_trackid",
-          "name": "InvoiceLine_TrackId",
-          "kind": "foreign_key",
-          "identifying": false,
-          "table": "InvoiceLine",
-          "attributes": [],
-          "ends": [
-            {
-              "entity": "InvoiceLine",
+              "entity": "Track",
               "min": 1,
               "max": "1",
               "via": [
-                "InvoiceLineId"
+                "TrackId"
               ],
               "ref": [
-                "InvoiceLineId"
+                "TrackId"
               ]
             },
             {
-              "entity": "Track",
-              "min": 0,
+              "entity": "Album",
+              "min": 1,
               "max": "N",
               "via": [
-                "TrackId"
+                "AlbumId"
               ],
               "ref": [
-                "TrackId"
+                "AlbumId"
               ]
             }
           ]
@@ -83,16 +44,18 @@
       "mutated": null
     },
     {
-      "type": "INVALID_PRIMARY_KEY",
-      "target": "entity:Customer",
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:Track_MediaTypeId",
       "original": {
-        "primary_key": [
-          "CustomerId"
+        "max": [
+          "1",
+          "N"
         ]
       },
       "mutated": {
-        "primary_key": [
-          "Company"
+        "max": [
+          "N",
+          "1"
         ]
       }
     }

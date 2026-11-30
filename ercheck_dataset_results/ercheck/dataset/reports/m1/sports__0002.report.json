@@ -3,7 +3,7 @@
   "diagram_id": "sports__0002",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00284,
+  "runtime_sec": 0.00262,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,22 +21,22 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_player_team_id",
+      "target": "rel:player_team_id",
       "confidence": 1.0,
-      "evidence": "player holds the foreign key (each row references one team), but team ('10',) is referenced 23 times; the 1 and N sides are swapped",
+      "evidence": "player holds the foreign key (each row references one team), but team 10 is referenced 23 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_player_team_id"
+        "relationship": "player_team_id"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_player_stat:end0",
+      "target": "rel:player_stat:end0",
       "confidence": 1.0,
-      "evidence": "308 player entities take part more than once (e.g. ('161',) in 16 instances) but max is 1",
+      "evidence": "308 player entities take part more than once (e.g. 161 in 16 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_player_stat",
+        "relationship": "player_stat",
         "end": 0,
         "value": "N"
       }

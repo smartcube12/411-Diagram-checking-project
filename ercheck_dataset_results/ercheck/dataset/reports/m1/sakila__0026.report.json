@@ -3,7 +3,7 @@
   "diagram_id": "sakila__0026",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.2454,
+  "runtime_sec": 0.2928,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_payment_rental_id",
+      "target": "rel:payment_rental_id",
       "confidence": 0.9627,
       "evidence": "only 4% of payment.rental_id values are keys of city; 100% are keys of rental",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_payment_rental_id",
+        "relationship": "payment_rental_id",
         "end": 1,
         "entity": "rental",
         "ref": [

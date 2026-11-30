@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "northwind__0008",
   "source": "northwind",
-  "clean_diagram": "../clean/northwind.diagram.json",
+  "clean_diagram": "../clean/northwind.puml",
   "errors": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_employeeterritories:end1",
+      "target": "rel:EmployeeTerritories:end1",
       "original": {
         "max": "N"
       },
@@ -19,7 +19,7 @@
       "target": "link:Orders(ShipVia)->Shippers",
       "original": {
         "relationship": {
-          "id": "R_orders_shipvia",
+          "id": "Orders_ShipVia",
           "name": "Orders_ShipVia",
           "kind": "foreign_key",
           "identifying": false,

@@ -3,48 +3,17 @@
   "diagram_id": "company__0039",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00155,
+  "runtime_sec": 0.00144,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "INVALID_PRIMARY_KEY",
-      "target": "entity:dependent",
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:dependent_emp_id",
       "confidence": 1.0,
-      "evidence": "key (dep_name) has 157 duplicate and 0 null values in 179 rows; (emp_id, dep_name) is unique",
+      "evidence": "dependent holds the foreign key (each row references one employee), but employee 100 is referenced 3 times; the 1 and N sides are swapped",
       "fix": {
-        "op": "set_primary_key",
-        "entity": "dependent",
-        "columns": [
-          "emp_id",
-          "dep_name"
-        ]
-      }
-    },
-    {
-      "type": "WRONG_REFERENCE",
-      "target": "rel:R_employee_manager_id",
-      "confidence": 0.8393,
-      "evidence": "only 16% of employee.manager_id values are keys of department; 100% are keys of employee",
-      "fix": {
-        "op": "set_reference",
-        "relationship": "R_employee_manager_id",
-        "end": 1,
-        "entity": "employee",
-        "ref": [
-          "emp_id"
-        ]
-      }
-    },
-    {
-      "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_works_on:end1",
-      "confidence": 0.7111,
-      "evidence": "38 of 180 employee entities take no part but participation is total",
-      "fix": {
-        "op": "set_min",
-        "relationship": "R_works_on",
-        "end": 1,
-        "value": 0
+        "op": "swap_cardinality",
+        "relationship": "dependent_emp_id"
       }
     }
   ]

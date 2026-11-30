@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "library__0002",
   "source": "library",
-  "clean_diagram": "../clean/library.diagram.json",
+  "clean_diagram": "../clean/library.puml",
   "errors": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_book_author:end0",
+      "target": "rel:book_author:end0",
       "original": {
         "max": "N"
       },
@@ -19,7 +19,7 @@
       "target": "link:loan(isbn)->book",
       "original": {
         "relationship": {
-          "id": "R_loan_isbn",
+          "id": "loan_isbn",
           "name": "loan_isbn",
           "kind": "foreign_key",
           "identifying": false,

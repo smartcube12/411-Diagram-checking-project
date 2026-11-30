@@ -3,23 +3,30 @@
   "diagram_id": "sports__0036",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00993,
+  "runtime_sec": 0.01319,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:game",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "game",
+        "columns": [
+          "game_id"
+        ]
+      }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_game_away_team:end1",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "target": "rel:game_away_team:end1",
+      "confidence": 0.9948,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_max",
-        "relationship": "R_game_away_team",
+        "relationship": "game_away_team",
         "end": 1,
         "value": "N"
       }

@@ -1,0 +1,74 @@
+@startchen
+' data: /home/claude/ercheck/dataset/dbs/chinook.sqlite
+' ercheck: source=chinook
+entity Album {
+  AlbumId <<key>>
+}
+entity Artist {
+  ArtistId <<key>>
+}
+entity Customer {
+  CustomerId <<key>>
+}
+entity Employee {
+  EmployeeId <<key>>
+}
+entity Genre {
+  GenreId <<key>>
+}
+entity Invoice {
+  InvoiceId <<key>>
+}
+entity InvoiceLine {
+  InvoiceLineId <<key>>
+}
+entity MediaType {
+  MediaTypeId <<key>>
+}
+entity Playlist {
+  PlaylistId <<key>>
+}
+entity Track {
+  TrackId <<key>>
+}
+relationship Customer_SupportRepId {
+}
+relationship Employee_ReportsTo {
+}
+relationship Invoice_CustomerId {
+}
+relationship InvoiceLine_TrackId {
+}
+relationship InvoiceLine_InvoiceId #C8E6C9 {
+}
+relationship PlaylistTrack {
+}
+relationship Track_MediaTypeId {
+}
+relationship Track_GenreId {
+}
+relationship Track_AlbumId {
+}
+relationship Album_ArtistId #C8E6C9 {
+}
+Customer_SupportRepId =(1,1)= Customer
+Customer_SupportRepId -(0,N)- Employee
+Employee_ReportsTo -(0,1)- Employee
+Employee_ReportsTo -(0,N)- Employee
+Invoice_CustomerId =(1,1)= Invoice
+Invoice_CustomerId =(1,N)= Customer
+InvoiceLine_TrackId =(1,1)= InvoiceLine
+InvoiceLine_TrackId -(0,N)- Track
+InvoiceLine_InvoiceId =(1,1)= InvoiceLine
+InvoiceLine_InvoiceId =(1,N)= Invoice #green
+PlaylistTrack =(1,N)= Track
+PlaylistTrack -(0,N)- Playlist
+Track_MediaTypeId =(1,1)= Track
+Track_MediaTypeId =(1,N)= MediaType
+Track_GenreId =(1,1)= Track
+Track_GenreId =(1,N)= Genre
+Track_AlbumId =(1,1)= Track
+Track_AlbumId =(1,N)= Album
+Album_ArtistId =(1,1)= Album #green
+Album_ArtistId -(0,N)- Artist #green
+@endchen

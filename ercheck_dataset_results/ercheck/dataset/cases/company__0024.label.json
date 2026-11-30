@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0024",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_dependent_emp_id",
+      "target": "rel:dependent_emp_id",
       "original": {
         "max": [
           "1",
@@ -36,7 +36,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_employee_dept_no:end1",
+      "target": "rel:employee_dept_no:end1",
       "original": {
         "max": "N"
       },

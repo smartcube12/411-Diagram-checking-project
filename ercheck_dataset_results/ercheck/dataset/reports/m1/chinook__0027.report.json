@@ -3,32 +3,70 @@
   "diagram_id": "chinook__0027",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.024,
+  "runtime_sec": 0.02654,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "INVALID_PRIMARY_KEY",
-      "target": "entity:Employee",
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:Employee_ReportsTo:end1",
       "confidence": 1.0,
-      "evidence": "key (State) has 7 duplicate and 0 null values in 8 rows; (EmployeeId) is unique",
+      "evidence": "5 of 8 Employee entities take no part but participation is total",
       "fix": {
-        "op": "set_primary_key",
-        "entity": "Employee",
-        "columns": [
-          "EmployeeId"
-        ]
+        "op": "set_min",
+        "relationship": "Employee_ReportsTo",
+        "end": 1,
+        "value": 0
       }
     },
     {
-      "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_track_mediatypeid:end1",
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:Track_GenreId",
       "confidence": 1.0,
-      "evidence": "5 MediaType entities take part more than once (e.g. ('1',) in 3034 instances) but max is 1",
+      "evidence": "Track holds the foreign key (each row references one Genre), but Genre 1 is referenced 1297 times; the 1 and N sides are swapped",
       "fix": {
-        "op": "set_max",
-        "relationship": "R_track_mediatypeid",
-        "end": 1,
-        "value": "N"
+        "op": "swap_cardinality",
+        "relationship": "Track_GenreId"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Album(ArtistId)->Artist",
+      "confidence": 1.0,
+      "evidence": "100% of Album.ArtistId values are keys of Artist.ArtistId (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "Album_ArtistId",
+          "name": "Album_ArtistId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Album",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Album",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "AlbumId"
+              ],
+              "ref": [
+                "AlbumId"
+              ]
+            },
+            {
+              "entity": "Artist",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "ArtistId"
+              ],
+              "ref": [
+                "ArtistId"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

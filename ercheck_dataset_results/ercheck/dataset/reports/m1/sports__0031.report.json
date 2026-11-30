@@ -3,7 +3,7 @@
   "diagram_id": "sports__0031",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00216,
+  "runtime_sec": 0.00217,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,22 +21,22 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_game_away_team",
+      "target": "rel:game_away_team",
       "confidence": 1.0,
-      "evidence": "game holds the foreign key (each row references one team), but team ('5',) is referenced 21 times; the 1 and N sides are swapped",
+      "evidence": "game holds the foreign key (each row references one team), but team 5 is referenced 21 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_game_away_team"
+        "relationship": "game_away_team"
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_team_coach_id:end0",
+      "target": "rel:team_coach_id:end0",
       "confidence": 0.5625,
       "evidence": "1 of 16 team entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_team_coach_id",
+        "relationship": "team_coach_id",
         "end": 0,
         "value": 0
       }

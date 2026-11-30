@@ -3,17 +3,17 @@
   "diagram_id": "ecommerce__0027",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00895,
+  "runtime_sec": 0.01001,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_order_item_order_id",
+      "target": "rel:order_item_order_id",
       "confidence": 0.5257,
       "evidence": "only 47% of order_item.order_id values are keys of address; 100% are keys of orders",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_order_item_order_id",
+        "relationship": "order_item_order_id",
         "end": 1,
         "entity": "orders",
         "ref": [
@@ -23,12 +23,12 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_review_customer_id",
+      "target": "rel:review_customer_id",
       "confidence": 0.9453,
       "evidence": "only 5% of review.customer_id values are keys of category; 100% are keys of customer",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_review_customer_id",
+        "relationship": "review_customer_id",
         "end": 1,
         "entity": "customer",
         "ref": [

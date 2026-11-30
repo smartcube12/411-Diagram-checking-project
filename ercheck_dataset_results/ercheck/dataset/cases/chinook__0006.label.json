@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0006",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:Customer(SupportRepId)->Employee",
       "original": {
         "relationship": {
-          "id": "R_customer_supportrepid",
+          "id": "Customer_SupportRepId",
           "name": "Customer_SupportRepId",
           "kind": "foreign_key",
           "identifying": false,

@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "sakila__0025",
   "source": "sakila",
-  "clean_diagram": "../clean/sakila.diagram.json",
+  "clean_diagram": "../clean/sakila.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",
@@ -20,7 +20,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_customer_store_id:end1",
+      "target": "rel:customer_store_id:end1",
       "original": {
         "max": "N"
       },

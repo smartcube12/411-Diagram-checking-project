@@ -2,6 +2,6 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0021",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": []
 }

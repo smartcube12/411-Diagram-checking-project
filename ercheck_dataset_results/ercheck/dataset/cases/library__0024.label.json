@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "library__0024",
   "source": "library",
-  "clean_diagram": "../clean/library.diagram.json",
+  "clean_diagram": "../clean/library.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:loan(isbn)->book",
       "original": {
         "relationship": {
-          "id": "R_loan_isbn",
+          "id": "loan_isbn",
           "name": "loan_isbn",
           "kind": "foreign_key",
           "identifying": false,
@@ -45,7 +45,7 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_loan_member_id",
+      "target": "rel:loan_member_id",
       "original": {
         "max": [
           "1",
@@ -61,7 +61,7 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_member_card_member_id:end1",
+      "target": "rel:member_card_member_id:end1",
       "original": {
         "min": 0
       },

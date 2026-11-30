@@ -3,17 +3,17 @@
   "diagram_id": "chinook__0010",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01087,
+  "runtime_sec": 0.01156,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_customer_supportrepid:end1",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "target": "rel:Customer_SupportRepId:end1",
+      "confidence": 0.9906,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_min",
-        "relationship": "R_customer_supportrepid",
+        "relationship": "Customer_SupportRepId",
         "end": 1,
         "value": 0
       }
@@ -21,12 +21,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:Invoice(CustomerId)->Customer",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "confidence": 0.9903,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_invoice_customerid",
+          "id": "Invoice_CustomerId",
           "name": "Invoice_CustomerId",
           "kind": "foreign_key",
           "identifying": false,

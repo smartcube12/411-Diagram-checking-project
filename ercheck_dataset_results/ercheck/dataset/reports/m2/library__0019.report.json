@@ -3,29 +3,29 @@
   "diagram_id": "library__0019",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00913,
+  "runtime_sec": 0.01071,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_book_author:end0",
-      "confidence": 0.999,
-      "evidence": "model probability 1.00",
+      "target": "rel:book_author:end0",
+      "confidence": 0.9932,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_max",
-        "relationship": "R_book_author",
+        "relationship": "book_author",
         "end": 0,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_loan_member_id:end1",
-      "confidence": 1.0,
+      "target": "rel:loan_member_id:end1",
+      "confidence": 0.9987,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_loan_member_id",
+        "relationship": "loan_member_id",
         "end": 1,
         "value": "N"
       }
@@ -33,12 +33,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:book(publisher_id)->publisher",
-      "confidence": 1.0,
+      "confidence": 0.9989,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_book_publisher_id",
+          "id": "book_publisher_id",
           "name": "book_publisher_id",
           "kind": "foreign_key",
           "identifying": false,

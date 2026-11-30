@@ -3,7 +3,7 @@
   "diagram_id": "library__0018",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00261,
+  "runtime_sec": 0.00226,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -14,7 +14,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_member_card_member_id",
+          "id": "member_card_member_id",
           "name": "member_card_member_id",
           "kind": "foreign_key",
           "identifying": false,

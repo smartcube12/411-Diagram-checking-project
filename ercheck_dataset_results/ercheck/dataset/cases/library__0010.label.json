@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "library__0010",
   "source": "library",
-  "clean_diagram": "../clean/library.diagram.json",
+  "clean_diagram": "../clean/library.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",

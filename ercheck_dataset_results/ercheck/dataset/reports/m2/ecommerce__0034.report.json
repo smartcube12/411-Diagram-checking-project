@@ -3,23 +3,23 @@
   "diagram_id": "ecommerce__0034",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01341,
+  "runtime_sec": 0.22322,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:order_item",
-      "confidence": 1.0,
+      "confidence": 0.9991,
       "evidence": "model probability 1.00"
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_review_customer_id:end1",
-      "confidence": 1.0,
+      "target": "rel:review_customer_id:end1",
+      "confidence": 0.9988,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_review_customer_id",
+        "relationship": "review_customer_id",
         "end": 1,
         "value": 0
       }

@@ -3,41 +3,41 @@
   "diagram_id": "sports__0007",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.0019,
+  "runtime_sec": 0.00229,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_player_team_id:end1",
+      "target": "rel:player_team_id:end1",
       "confidence": 1.0,
-      "evidence": "16 team entities take part more than once (e.g. ('10',) in 25 instances) but max is 1",
+      "evidence": "16 team entities take part more than once (e.g. 10 in 25 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_player_team_id",
+        "relationship": "player_team_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_player_stat:end0",
+      "target": "rel:player_stat:end0",
       "confidence": 1.0,
-      "evidence": "308 player entities take part more than once (e.g. ('161',) in 16 instances) but max is 1",
+      "evidence": "308 player entities take part more than once (e.g. 161 in 16 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_player_stat",
+        "relationship": "player_stat",
         "end": 0,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_team_home_venue",
+      "target": "rel:team_home_venue",
       "confidence": 1.0,
-      "evidence": "team holds the foreign key (each row references one venue), but venue ('14',) is referenced 3 times; the 1 and N sides are swapped",
+      "evidence": "team holds the foreign key (each row references one venue), but venue 11 is referenced 3 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_team_home_venue"
+        "relationship": "team_home_venue"
       }
     }
   ]

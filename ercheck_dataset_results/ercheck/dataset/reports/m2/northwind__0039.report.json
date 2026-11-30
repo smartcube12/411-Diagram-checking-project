@@ -3,18 +3,18 @@
   "diagram_id": "northwind__0039",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00886,
+  "runtime_sec": 0.01367,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:Products(CategoryID)->Categories",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "confidence": 0.9883,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_products_categoryid",
+          "id": "Products_CategoryID",
           "name": "Products_CategoryID",
           "kind": "foreign_key",
           "identifying": false,

@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "university__0019",
   "source": "university",
-  "clean_diagram": "../clean/university.diagram.json",
+  "clean_diagram": "../clean/university.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:course(dept_id)->department",
       "original": {
         "relationship": {
-          "id": "R_course_dept_id",
+          "id": "course_dept_id",
           "name": "course_dept_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -45,7 +45,7 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_enrollment:end1",
+      "target": "rel:enrollment:end1",
       "original": {
         "min": 0
       },
@@ -58,7 +58,7 @@
       "target": "link:student(advisor_id)->instructor",
       "original": {
         "relationship": {
-          "id": "R_student_advisor_id",
+          "id": "student_advisor_id",
           "name": "student_advisor_id",
           "kind": "foreign_key",
           "identifying": false,

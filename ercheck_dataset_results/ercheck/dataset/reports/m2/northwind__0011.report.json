@@ -3,17 +3,17 @@
   "diagram_id": "northwind__0011",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00908,
+  "runtime_sec": 0.01349,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_territories_regionid:end1",
-      "confidence": 0.9999,
+      "target": "rel:Territories_RegionID:end1",
+      "confidence": 0.9987,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_territories_regionid",
+        "relationship": "Territories_RegionID",
         "end": 1,
         "value": "N"
       }

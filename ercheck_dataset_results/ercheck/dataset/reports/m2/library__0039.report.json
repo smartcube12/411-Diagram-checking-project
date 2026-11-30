@@ -3,36 +3,45 @@
   "diagram_id": "library__0039",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.0087,
+  "runtime_sec": 0.01628,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_book_author:end1",
-      "confidence": 0.9982,
-      "evidence": "model probability 1.00",
+      "target": "rel:book_author:end1",
+      "confidence": 0.9929,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_max",
-        "relationship": "R_book_author",
+        "relationship": "book_author",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_loan_member_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:loan_member_id",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "loan_member_id",
+        "end": 1,
+        "entity": "member",
+        "ref": [
+          "member_id"
+        ]
+      }
     },
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:loan(isbn)->book",
-      "confidence": 0.6003,
-      "evidence": "model probability 0.60",
+      "confidence": 0.9862,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_loan_isbn",
+          "id": "loan_isbn",
           "name": "loan_isbn",
           "kind": "foreign_key",
           "identifying": false,

@@ -1,5 +1,15 @@
 # Handoff: M2, the machine-learning method (Teammate 2)
 
+
+> **Update 11/23: diagrams are now PlantUML files.** At the professor's request the
+> diagrams are no longer our own JSON format: every diagram is a standard
+> PlantUML Chen ER diagram (`*.puml`, see `FORMATS.md` §1), which any PlantUML
+> viewer draws. Your code still receives the same Python dict from
+> `load_diagram()`, so the only change is the file name (`<id>.puml` instead of
+> `<id>.diagram.json`); relationship ids are now their diagram names (e.g.
+> `Track_AlbumId`). Use the new zip; if you already changed files, copy your
+> edits into `ercheck/validators/{ml,llm}.py` of the new version.
+
 ## Your job in one sentence
 Build a validator that **learns** when a diagram is wrong from features of the
 data, compare it with M1 (rules) and M3 (LLM), and run the data-size experiment.
@@ -54,7 +64,7 @@ Baseline result (your starting point, not your final number):
 python -m ercheck ml-crossval --cases dataset/cases --out dataset/reports/m2 --threshold 0.6
 python -m ercheck ml-crossval --cases dataset/cases --out dataset/reports/m2_rows100 --sample-rows 100
 python -m ercheck ml-train --cases dataset/cases --model m2_model.pkl      # for the booth demo
-ERCHECK_M2_MODEL=m2_model.pkl python -m ercheck demo dataset/cases/chinook__0005.diagram.json --method m2
+ERCHECK_M2_MODEL=m2_model.pkl python -m ercheck demo dataset/cases/chinook__0005.puml --method m2
 python -m pytest -q
 ```
 

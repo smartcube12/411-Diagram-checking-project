@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0022",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.928,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:Employees",
+      "confidence": 0.6111,
+      "evidence": "key (HireDate) has 1 duplicate and 0 null values in 9 rows; (EmployeeID) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Employees",
+        "columns": [
+          "EmployeeID"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:EmployeeTerritories:end1",
+      "confidence": 1.0,
+      "evidence": "9 Employees entities take part more than once (e.g. 7 in 10 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "EmployeeTerritories",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

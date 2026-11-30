@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0010",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:Invoice(CustomerId)->Customer",
       "original": {
         "relationship": {
-          "id": "R_invoice_customerid",
+          "id": "Invoice_CustomerId",
           "name": "Invoice_CustomerId",
           "kind": "foreign_key",
           "identifying": false,
@@ -45,7 +45,7 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_customer_supportrepid:end1",
+      "target": "rel:Customer_SupportRepId:end1",
       "original": {
         "min": 0
       },

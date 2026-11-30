@@ -3,17 +3,17 @@
   "diagram_id": "ecommerce__0021",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.0088,
+  "runtime_sec": 0.01594,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_review_prod_id:end1",
-      "confidence": 1.0,
+      "target": "rel:review_prod_id:end1",
+      "confidence": 0.9977,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_review_prod_id",
+        "relationship": "review_prod_id",
         "end": 1,
         "value": "N"
       }

@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "sakila__0002",
   "source": "sakila",
-  "clean_diagram": "../clean/sakila.diagram.json",
+  "clean_diagram": "../clean/sakila.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:city(country_id)->country",
       "original": {
         "relationship": {
-          "id": "R_city_country_id",
+          "id": "city_country_id",
           "name": "city_country_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -48,7 +48,7 @@
       "target": "link:inventory(film_id)->film",
       "original": {
         "relationship": {
-          "id": "R_inventory_film_id",
+          "id": "inventory_film_id",
           "name": "inventory_film_id",
           "kind": "foreign_key",
           "identifying": false,

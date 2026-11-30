@@ -3,14 +3,33 @@
   "diagram_id": "chinook__0035",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00689,
+  "runtime_sec": 0.01888,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoice_customerid",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:InvoiceLine",
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "InvoiceLine",
+        "columns": [
+          "InvoiceLineId"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:Employee_ReportsTo:end1",
+      "confidence": 0.9997,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_min",
+        "relationship": "Employee_ReportsTo",
+        "end": 1,
+        "value": 0
+      }
     }
   ]
 }

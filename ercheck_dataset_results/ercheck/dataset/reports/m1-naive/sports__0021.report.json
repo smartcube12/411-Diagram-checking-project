@@ -1,0 +1,64 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sports__0021",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00257,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:coach",
+      "confidence": 0.8333,
+      "evidence": "key (since) has 6 duplicate and 0 null values in 18 rows; (coach_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "coach",
+        "columns": [
+          "coach_id"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:game(venue_id)->venue",
+      "confidence": 1.0,
+      "evidence": "100% of game.venue_id values are keys of venue.venue_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "game_venue_id",
+          "name": "game_venue_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "game",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "game",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "game_id"
+              ],
+              "ref": [
+                "game_id"
+              ]
+            },
+            {
+              "entity": "venue",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "venue_id"
+              ],
+              "ref": [
+                "venue_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

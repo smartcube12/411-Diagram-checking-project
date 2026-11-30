@@ -1,0 +1,45 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sports__0031",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00237,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:coach",
+      "confidence": 0.8333,
+      "evidence": "key (since) has 6 duplicate and 0 null values in 18 rows; (coach_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "coach",
+        "columns": [
+          "coach_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:game_away_team",
+      "confidence": 1.0,
+      "evidence": "game holds the foreign key (each row references one team), but team 5 is referenced 21 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "game_away_team"
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:team_coach_id:end0",
+      "confidence": 0.5625,
+      "evidence": "1 of 16 team entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "team_coach_id",
+        "end": 0,
+        "value": 0
+      }
+    }
+  ]
+}

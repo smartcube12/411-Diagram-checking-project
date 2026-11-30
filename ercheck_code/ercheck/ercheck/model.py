@@ -1,15 +1,16 @@
-"""Diagram, label and report helpers shared by every ERCheck component.
+"""Shared helpers: loading/saving diagrams, labels, reports and fixes.
 
-See FORMATS.md for the specification of each file format.
+In memory a diagram is a dict with "entities" and "relationships". Every
+relationship end has min/max plus the columns that tie it to the data:
+via = columns in the relationship's table, ref = the entity's key columns.
 """
 from __future__ import annotations
 
 import copy
 import json
 import os
-import re
 
-DIAGRAM_FORMAT = "ercheck-diagram/1"
+DIAGRAM_EXT = ".puml"
 LABEL_FORMAT = "ercheck-label/1"
 REPORT_FORMAT = "ercheck-report/1"
 
@@ -23,7 +24,6 @@ ERROR_TYPES = [
 ]
 
 
-# --------------------------------------------------------------------- I/O
 def load_json(path: str) -> dict:
     with open(path, encoding="utf-8") as f:
         return json.load(f)
@@ -35,34 +35,36 @@ def save_json(obj: dict, path: str) -> None:
         json.dump(obj, f, indent=2, ensure_ascii=False)
 
 
-def load_diagram(path: str) -> dict:
-    d = load_json(path)
-    if d.get("format") != DIAGRAM_FORMAT:
-        raise ValueError(f"{path}: not an {DIAGRAM_FORMAT} file")
-    d["_path"] = os.path.abspath(path)
-    return d
+def load_diagram(path: str, db_path: str | None = None, warn=None) -> dict:
+    """Read a PlantUML Chen diagram and bind it to its database."""
+    from .plantuml import load
+    return load(path, db_path, warn)
 
 
-def save_diagram(d: dict, path: str) -> None:
-    save_json({k: v for k, v in d.items() if not k.startswith("_")}, path)
+def save_diagram(d: dict, path: str, db_path: str | None = None) -> None:
+    """Write a diagram as PlantUML Chen (the data path is stored relative to it)."""
+    from .plantuml import save
+    save(d, path, db_path)
+
+
+def diagram_files(folder: str) -> list[str]:
+    import glob
+    return sorted(glob.glob(os.path.join(folder, "*" + DIAGRAM_EXT)))
+
+
+def label_path(diagram_file: str) -> str:
+    return diagram_file[: -len(DIAGRAM_EXT)] + ".label.json"
 
 
 def data_path(d: dict) -> str:
     """Absolute path of the diagram's SQLite file."""
-    p = d["data"]["path"]
-    if os.path.isabs(p):
-        return p
-    base = os.path.dirname(d.get("_path", os.getcwd()))
-    return os.path.normpath(os.path.join(base, p))
+    return d["data"]["path"]
 
 
-def set_data_path(d: dict, db_path: str, diagram_path: str) -> None:
-    """Store db_path relative to where the diagram will be saved."""
-    rel = os.path.relpath(os.path.abspath(db_path), os.path.dirname(os.path.abspath(diagram_path)))
-    d["data"] = {"type": "sqlite", "path": rel}
+def set_data_path(d: dict, db_path: str, diagram_path: str | None = None) -> None:
+    d["data"] = {"type": "sqlite", "path": os.path.abspath(db_path)}
 
 
-# ---------------------------------------------------------------- lookups
 def entity(d: dict, name: str) -> dict | None:
     for e in d["entities"]:
         if e["name"] == name:
@@ -77,16 +79,12 @@ def relationship(d: dict, rid: str) -> dict | None:
     return None
 
 
-def slug(*parts: str) -> str:
-    s = "_".join(str(p) for p in parts)
-    return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
-
-
 def rel_id(table: str, cols: list[str] | None = None) -> str:
-    return "R_" + slug(table, *(cols or []))
+    """Name (= id) of the relationship stored as table[cols]: <Table>_<col>."""
+    from .plantuml import ident
+    return ident("_".join([table] + list(cols or [])))
 
 
-# ---------------------------------------------------------------- targets
 def target_end(rid: str, end: int) -> str:
     return f"rel:{rid}:end{end}"
 
@@ -111,7 +109,6 @@ def target_object(target: str) -> str:
     return target
 
 
-# ------------------------------------------------------------------- fixes
 def apply_fix(d: dict, fix: dict) -> bool:
     """Apply one fix operation in place. Returns False if it could not apply."""
     op = fix.get("op")
@@ -156,7 +153,6 @@ def apply_fixes(d: dict, report: dict) -> dict:
     return out
 
 
-# --------------------------------------------------------------- reports
 def new_report(diagram_id: str, method: str) -> dict:
     return {
         "format": REPORT_FORMAT,

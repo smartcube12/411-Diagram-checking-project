@@ -2,8 +2,50 @@
   "format": "ercheck-report/1",
   "diagram_id": "chinook__0029",
   "method": "M1-rules",
-  "valid": true,
-  "runtime_sec": 0.02392,
+  "valid": false,
+  "runtime_sec": 0.02486,
   "cost_usd": 0.0,
-  "findings": []
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:InvoiceLine(TrackId)->Track",
+      "confidence": 1.0,
+      "evidence": "100% of InvoiceLine.TrackId values are keys of Track.TrackId (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "InvoiceLine_TrackId",
+          "name": "InvoiceLine_TrackId",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "InvoiceLine",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "InvoiceLine",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "InvoiceLineId"
+              ],
+              "ref": [
+                "InvoiceLineId"
+              ]
+            },
+            {
+              "entity": "Track",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "TrackId"
+              ],
+              "ref": [
+                "TrackId"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

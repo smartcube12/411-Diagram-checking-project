@@ -3,23 +3,32 @@
   "diagram_id": "airline__0007",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00954,
+  "runtime_sec": 0.01247,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_flight_aircraft",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:flight_aircraft",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "flight_aircraft",
+        "end": 1,
+        "entity": "aircraft",
+        "ref": [
+          "tail_no"
+        ]
+      }
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_flight_origin",
-      "confidence": 1.0,
+      "target": "rel:flight_origin",
+      "confidence": 0.9995,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_flight_origin"
+        "relationship": "flight_origin"
       }
     }
   ]

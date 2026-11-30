@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "ecommerce__0031",
   "source": "ecommerce",
-  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "clean_diagram": "../clean/ecommerce.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:orders(customer_id)->customer",
       "original": {
         "relationship": {
-          "id": "R_orders_customer_id",
+          "id": "orders_customer_id",
           "name": "orders_customer_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -45,7 +45,7 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_orders_ship_addr",
+      "target": "rel:orders_ship_addr",
       "original": {
         "entity": "address",
         "ref": [

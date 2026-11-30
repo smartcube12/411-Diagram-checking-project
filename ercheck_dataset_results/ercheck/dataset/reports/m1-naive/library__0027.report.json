@@ -1,0 +1,9 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0027",
+  "method": "M1-naive",
+  "valid": true,
+  "runtime_sec": 0.00286,
+  "cost_usd": 0.0,
+  "findings": []
+}

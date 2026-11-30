@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0001",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_employee_manager_id",
+      "target": "rel:employee_manager_id",
       "original": {
         "entity": "employee",
         "ref": [

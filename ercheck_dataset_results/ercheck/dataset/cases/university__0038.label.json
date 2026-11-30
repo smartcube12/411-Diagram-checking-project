@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "university__0038",
   "source": "university",
-  "clean_diagram": "../clean/university.diagram.json",
+  "clean_diagram": "../clean/university.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:student(major_dept)->department",
       "original": {
         "relationship": {
-          "id": "R_student_major_dept",
+          "id": "student_major_dept",
           "name": "student_major_dept",
           "kind": "foreign_key",
           "identifying": false,
@@ -45,7 +45,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_enrollment:end0",
+      "target": "rel:enrollment:end0",
       "original": {
         "max": "N"
       },
@@ -58,7 +58,7 @@
       "target": "link:instructor(dept_id)->department",
       "original": {
         "relationship": {
-          "id": "R_instructor_dept_id",
+          "id": "instructor_dept_id",
           "name": "instructor_dept_id",
           "kind": "foreign_key",
           "identifying": false,

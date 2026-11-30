@@ -3,7 +3,7 @@
   "diagram_id": "sakila__0002",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.17215,
+  "runtime_sec": 0.3387,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -14,7 +14,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_city_country_id",
+          "id": "city_country_id",
           "name": "city_country_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -55,7 +55,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_inventory_film_id",
+          "id": "inventory_film_id",
           "name": "inventory_film_id",
           "kind": "foreign_key",
           "identifying": false,

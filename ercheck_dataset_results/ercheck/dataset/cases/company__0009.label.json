@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0009",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:employee(dept_no)->department",
       "original": {
         "relationship": {
-          "id": "R_employee_dept_no",
+          "id": "employee_dept_no",
           "name": "employee_dept_no",
           "kind": "foreign_key",
           "identifying": false,

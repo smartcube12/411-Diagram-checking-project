@@ -1,0 +1,139 @@
+@startchen
+' ercheck: data=../dbs/northwind.db
+' ercheck: source=northwind
+entity Categories {
+  CategoryID <<key>>
+  CategoryName
+  Description
+  Picture
+}
+entity CustomerDemographics {
+  CustomerTypeID <<key>>
+  CustomerDesc
+}
+entity Customers {
+  CustomerID <<key>>
+  CompanyName
+  ContactName
+  ContactTitle
+  Address
+  City
+  Region
+  PostalCode
+  Country
+  Phone
+  Fax
+}
+entity Employees {
+  EmployeeID <<key>>
+  LastName
+  FirstName
+  Title
+  TitleOfCourtesy
+  BirthDate
+  HireDate
+  Address
+  City
+  Region
+  PostalCode
+  Country
+  HomePhone
+  Extension
+  Photo
+  Notes
+  PhotoPath
+}
+entity Orders {
+  OrderID <<key>>
+  OrderDate
+  RequiredDate
+  ShippedDate
+  Freight
+  ShipName
+  ShipAddress
+  ShipCity
+  ShipRegion
+  ShipPostalCode
+  ShipCountry
+}
+entity Products {
+  Discontinued <<key>>
+  ProductID
+  ProductName
+  QuantityPerUnit
+  UnitPrice
+  UnitsInStock
+  UnitsOnOrder
+  ReorderLevel
+}
+entity Regions {
+  RegionID <<key>>
+  RegionDescription
+}
+entity Shippers {
+  ShipperID <<key>>
+  CompanyName
+  Phone
+}
+entity Suppliers {
+  SupplierID <<key>>
+  CompanyName
+  ContactName
+  ContactTitle
+  Address
+  City
+  Region
+  PostalCode
+  Country
+  Phone
+  Fax
+  HomePage
+}
+entity Territories {
+  TerritoryID <<key>>
+  TerritoryDescription
+}
+relationship CustomerCustomerDemo {
+}
+relationship EmployeeTerritories {
+}
+relationship Employees_ReportsTo {
+}
+relationship "Order Details" as Order_Details {
+  UnitPrice
+  Quantity
+  Discount
+}
+relationship Orders_ShipVia {
+}
+relationship Orders_CustomerID {
+}
+relationship Orders_EmployeeID {
+}
+relationship Products_SupplierID {
+}
+relationship Products_CategoryID {
+}
+relationship Territories_RegionID {
+}
+CustomerCustomerDemo -(0,1)- CustomerDemographics
+CustomerCustomerDemo -(0,1)- Customers
+EmployeeTerritories =(1,1)= Territories
+EmployeeTerritories =(1,N)= Employees
+Employees_ReportsTo -(0,1)- Employees
+Employees_ReportsTo =(1,N)= Employees
+Order_Details =(1,N)= Products
+Order_Details =(1,N)= Orders
+Orders_ShipVia =(1,1)= Orders
+Orders_ShipVia =(1,N)= Shippers
+Orders_CustomerID =(1,1)= Orders
+Orders_CustomerID =(1,N)= Customers
+Orders_EmployeeID =(1,1)= Orders
+Orders_EmployeeID =(1,N)= Employees
+Products_SupplierID =(1,1)= Products
+Products_SupplierID =(1,N)= Suppliers
+Products_CategoryID =(1,1)= Products
+Products_CategoryID =(1,N)= Categories
+Territories_RegionID =(1,1)= Territories
+Territories_RegionID =(1,N)= Regions
+@endchen

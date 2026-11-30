@@ -3,17 +3,17 @@
   "diagram_id": "company__0019",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00149,
+  "runtime_sec": 0.00195,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_dependent_emp_id",
+      "target": "rel:dependent_emp_id",
       "confidence": 0.9556,
       "evidence": "only 4% of dependent.emp_id values are keys of department; 100% are keys of employee",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_dependent_emp_id",
+        "relationship": "dependent_emp_id",
         "end": 1,
         "entity": "employee",
         "ref": [
@@ -29,7 +29,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_employee_dept_no",
+          "id": "employee_dept_no",
           "name": "employee_dept_no",
           "kind": "foreign_key",
           "identifying": false,

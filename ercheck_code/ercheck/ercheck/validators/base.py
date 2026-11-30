@@ -1,23 +1,16 @@
-"""The interface every ERCheck method implements.
+"""Base class for the checking methods, and a helper that runs one over a folder.
 
-A method only has to turn one diagram into one report (see FORMATS.md §3).
-`run_validator` handles looping over a case folder, timing and saving, so
-M2 (ML) and M3 (LLM) can reuse it:
-
-    class MyValidator(Validator):
-        name = "M3-llm"
-        def check(self, diagram, ds):      # ds is a DataSource on the diagram's data
-            return [finding(...), ...]     # list of findings
+A method subclasses Validator and implements check(diagram, ds), returning a
+list of findings. validate() adds timing and builds the report.
 """
 from __future__ import annotations
 
-import glob
 import os
 import sys
 import time
 
 from ..data import DataSource
-from ..model import data_path, load_diagram, new_report, save_json
+from ..model import data_path, diagram_files, load_diagram, new_report, save_json
 
 
 class Validator:
@@ -55,8 +48,11 @@ class Validator:
         return rep
 
 
-def run_validator(v: Validator, cases_dir: str, out_dir: str, limit: int | None = None) -> int:
-    files = sorted(glob.glob(os.path.join(cases_dir, "*.diagram.json")))
+def run_validator(v: Validator, cases_dir: str, out_dir: str, limit: int | None = None,
+                  ids: set | None = None) -> int:
+    files = diagram_files(cases_dir)
+    if ids is not None:
+        files = [f for f in files if os.path.basename(f)[: -len(".puml")] in ids]
     if limit:
         files = files[:limit]
     os.makedirs(out_dir, exist_ok=True)

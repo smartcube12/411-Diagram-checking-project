@@ -3,14 +3,23 @@
   "diagram_id": "airline__0037",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01427,
+  "runtime_sec": 0.01753,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_flight_dest",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:flight_dest",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "flight_dest",
+        "end": 1,
+        "entity": "airport",
+        "ref": [
+          "code"
+        ]
+      }
     }
   ]
 }

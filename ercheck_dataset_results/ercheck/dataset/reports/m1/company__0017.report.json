@@ -3,29 +3,29 @@
   "diagram_id": "company__0017",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00147,
+  "runtime_sec": 0.0014,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_dependent_emp_id:end1",
+      "target": "rel:dependent_emp_id:end1",
       "confidence": 0.8056,
-      "evidence": "55 employee entities take part more than once (e.g. ('150',) in 3 instances) but max is 1",
+      "evidence": "55 employee entities take part more than once (e.g. 100 in 3 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_dependent_emp_id",
+        "relationship": "dependent_emp_id",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_works_on:end1",
+      "target": "rel:works_on:end1",
       "confidence": 0.7111,
       "evidence": "38 of 180 employee entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_works_on",
+        "relationship": "works_on",
         "end": 1,
         "value": 0
       }

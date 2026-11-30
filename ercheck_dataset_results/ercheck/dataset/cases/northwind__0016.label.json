@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "northwind__0016",
   "source": "northwind",
-  "clean_diagram": "../clean/northwind.diagram.json",
+  "clean_diagram": "../clean/northwind.puml",
   "errors": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_products_supplierid",
+      "target": "rel:Products_SupplierID",
       "original": {
         "entity": "Suppliers",
         "ref": [

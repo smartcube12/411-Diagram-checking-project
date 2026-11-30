@@ -2,8 +2,50 @@
   "format": "ercheck-report/1",
   "diagram_id": "company__0038",
   "method": "M2-ml",
-  "valid": true,
-  "runtime_sec": 0.00865,
+  "valid": false,
+  "runtime_sec": 0.01752,
   "cost_usd": 0.0,
-  "findings": []
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:dependent",
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "dependent",
+        "columns": [
+          "emp_id",
+          "dep_name"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:works_on:end1",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_min",
+        "relationship": "works_on",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:employee_manager_id",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "employee_manager_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
+    }
+  ]
 }

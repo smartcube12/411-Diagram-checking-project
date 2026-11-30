@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "library__0013",
   "source": "library",
-  "clean_diagram": "../clean/library.diagram.json",
+  "clean_diagram": "../clean/library.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:book(publisher_id)->publisher",
       "original": {
         "relationship": {
-          "id": "R_book_publisher_id",
+          "id": "book_publisher_id",
           "name": "book_publisher_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -48,7 +48,7 @@
       "target": "link:member_card(member_id)->member",
       "original": {
         "relationship": {
-          "id": "R_member_card_member_id",
+          "id": "member_card_member_id",
           "name": "member_card_member_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -84,7 +84,7 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_loan_isbn",
+      "target": "rel:loan_isbn",
       "original": {
         "entity": "book",
         "ref": [

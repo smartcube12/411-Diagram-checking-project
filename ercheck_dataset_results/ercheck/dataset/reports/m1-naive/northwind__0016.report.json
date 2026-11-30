@@ -1,0 +1,25 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0016",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.93569,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:Products_SupplierID",
+      "confidence": 0.6897,
+      "evidence": "only 31% of Products.SupplierID values are keys of Employees; 100% are keys of Suppliers",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Products_SupplierID",
+        "end": 1,
+        "entity": "Suppliers",
+        "ref": [
+          "SupplierID"
+        ]
+      }
+    }
+  ]
+}

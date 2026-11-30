@@ -1,4 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# secrets and local tools
+.env
+tools/plantuml.jar
+
+# generated / temporary output
+quickstart/
 .llm_cache*/
 *.pkl
-__pycache__/
-.env
+dataset/sweep/*_rows_*/
+
+# OS files
+.DS_Store
+Thumbs.db

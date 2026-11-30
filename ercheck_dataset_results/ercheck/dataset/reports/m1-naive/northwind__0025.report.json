@@ -1,0 +1,66 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0025",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.95743,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:Products_SupplierID",
+      "confidence": 0.8966,
+      "evidence": "only 10% of Products.SupplierID values are keys of Shippers; 100% are keys of Suppliers",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Products_SupplierID",
+        "end": 1,
+        "entity": "Suppliers",
+        "ref": [
+          "SupplierID"
+        ]
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Orders(EmployeeID)->Employees",
+      "confidence": 1.0,
+      "evidence": "100% of Orders.EmployeeID values are keys of Employees.EmployeeID (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "Orders_EmployeeID",
+          "name": "Orders_EmployeeID",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Orders",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Orders",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "OrderID"
+              ],
+              "ref": [
+                "OrderID"
+              ]
+            },
+            {
+              "entity": "Employees",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "EmployeeID"
+              ],
+              "ref": [
+                "EmployeeID"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

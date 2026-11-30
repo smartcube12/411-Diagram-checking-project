@@ -3,20 +3,34 @@
   "diagram_id": "sakila__0033",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01027,
+  "runtime_sec": 0.01343,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:address",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "address",
+        "columns": [
+          "address_id"
+        ]
+      }
     },
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:language",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "language",
+        "columns": [
+          "language_id"
+        ]
+      }
     }
   ]
 }

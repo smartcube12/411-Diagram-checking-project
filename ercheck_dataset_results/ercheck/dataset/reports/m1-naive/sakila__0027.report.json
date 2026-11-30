@@ -1,0 +1,43 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0027",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.20232,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:customer",
+      "confidence": 1.0,
+      "evidence": "key (create_date) has 597 duplicate and 0 null values in 599 rows; (customer_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "customer",
+        "columns": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:city_country_id",
+      "confidence": 1.0,
+      "evidence": "city holds the foreign key (each row references one country), but country 44 is referenced 60 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "city_country_id"
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:film_language_id",
+      "confidence": 1.0,
+      "evidence": "film holds the foreign key (each row references one language), but language 1 is referenced 1000 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "film_language_id"
+      }
+    }
+  ]
+}

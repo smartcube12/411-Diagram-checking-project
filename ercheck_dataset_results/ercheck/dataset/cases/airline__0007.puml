@@ -1,0 +1,45 @@
+@startchen
+' ercheck: data=../dbs/airline.sqlite
+' ercheck: source=airline
+entity aircraft {
+  tail_no <<key>>
+  model
+  seats
+}
+entity airport {
+  code <<key>>
+  city
+  runways
+}
+entity flight {
+  flight_id <<key>>
+  number
+  gate
+}
+entity pilot {
+  pilot_id <<key>>
+  name
+  hours
+}
+relationship flight_aircraft {
+}
+relationship flight_dest {
+}
+relationship flight_origin {
+}
+relationship flight_crew {
+  role
+}
+relationship pilot_base_airport {
+}
+flight_aircraft -(0,1)- flight
+flight_aircraft =(1,N)= airport
+flight_dest =(1,1)= flight
+flight_dest =(1,N)= airport
+flight_origin =(1,N)= flight
+flight_origin =(1,1)= airport
+flight_crew =(1,N)= pilot
+flight_crew =(1,N)= flight
+pilot_base_airport =(1,1)= pilot
+pilot_base_airport =(1,N)= airport
+@endchen

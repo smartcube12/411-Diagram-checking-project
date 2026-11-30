@@ -1,0 +1,23 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0003",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00272,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:laptop",
+      "confidence": 1.0,
+      "evidence": "key (model) has 147 duplicate and 0 null values in 150 rows; (asset_tag) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "laptop",
+        "columns": [
+          "asset_tag"
+        ]
+      }
+    }
+  ]
+}

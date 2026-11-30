@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0007",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_album_artistid:end1",
+      "target": "rel:Album_ArtistId:end1",
       "original": {
         "max": "N"
       },

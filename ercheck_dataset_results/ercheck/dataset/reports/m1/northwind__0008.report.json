@@ -3,17 +3,17 @@
   "diagram_id": "northwind__0008",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.85311,
+  "runtime_sec": 0.8936,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_employeeterritories:end1",
+      "target": "rel:EmployeeTerritories:end1",
       "confidence": 1.0,
-      "evidence": "9 Employees entities take part more than once (e.g. ('7',) in 10 instances) but max is 1",
+      "evidence": "9 Employees entities take part more than once (e.g. 7 in 10 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_employeeterritories",
+        "relationship": "EmployeeTerritories",
         "end": 1,
         "value": "N"
       }

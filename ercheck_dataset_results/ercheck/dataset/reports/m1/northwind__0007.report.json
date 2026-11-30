@@ -3,7 +3,7 @@
   "diagram_id": "northwind__0007",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.86723,
+  "runtime_sec": 0.86937,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_products_categoryid",
+      "target": "rel:Products_CategoryID",
       "confidence": 1.0,
-      "evidence": "Products holds the foreign key (each row references one Categories), but Categories ('3',) is referenced 13 times; the 1 and N sides are swapped",
+      "evidence": "Products holds the foreign key (each row references one Categories), but Categories 3 is referenced 13 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_products_categoryid"
+        "relationship": "Products_CategoryID"
       }
     }
   ]

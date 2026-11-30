@@ -3,14 +3,21 @@
   "diagram_id": "northwind__0000",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01014,
+  "runtime_sec": 0.02833,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:Orders",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Orders",
+        "columns": [
+          "OrderID"
+        ]
+      }
     }
   ]
 }

@@ -3,17 +3,17 @@
   "diagram_id": "sakila__0035",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01005,
+  "runtime_sec": 0.01173,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_staff_address_id:end1",
-      "confidence": 0.9996,
-      "evidence": "model probability 1.00",
+      "target": "rel:staff_address_id:end1",
+      "confidence": 0.9812,
+      "evidence": "model probability 0.98",
       "fix": {
         "op": "set_min",
-        "relationship": "R_staff_address_id",
+        "relationship": "staff_address_id",
         "end": 1,
         "value": 0
       }

@@ -2,22 +2,30 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0035",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
     {
-      "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoice_customerid",
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:InvoiceLine",
       "original": {
-        "entity": "Customer",
-        "ref": [
-          "CustomerId"
+        "primary_key": [
+          "InvoiceLineId"
         ]
       },
       "mutated": {
-        "entity": "Playlist",
-        "ref": [
-          "PlaylistId"
+        "primary_key": [
+          "Quantity"
         ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:Employee_ReportsTo:end1",
+      "original": {
+        "min": 0
+      },
+      "mutated": {
+        "min": 1
       }
     }
   ]

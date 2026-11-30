@@ -3,35 +3,42 @@
   "diagram_id": "ecommerce__0008",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00879,
+  "runtime_sec": 0.01595,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:customer",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "customer",
+        "columns": [
+          "customer_id"
+        ]
+      }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_category_parent_cat:end0",
-      "confidence": 1.0,
+      "target": "rel:category_parent_cat:end0",
+      "confidence": 0.9998,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_category_parent_cat",
+        "relationship": "category_parent_cat",
         "end": 0,
         "value": 0
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_order_item_order_id:end1",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "target": "rel:order_item_order_id:end1",
+      "confidence": 0.9949,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_max",
-        "relationship": "R_order_item_order_id",
+        "relationship": "order_item_order_id",
         "end": 1,
         "value": "N"
       }

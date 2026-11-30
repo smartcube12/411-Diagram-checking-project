@@ -3,7 +3,7 @@
   "diagram_id": "university__0013",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00116,
+  "runtime_sec": 0.00131,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -14,7 +14,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_course_dept_id",
+          "id": "course_dept_id",
           "name": "course_dept_id",
           "kind": "foreign_key",
           "identifying": false,

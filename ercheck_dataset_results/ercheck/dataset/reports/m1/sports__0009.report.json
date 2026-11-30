@@ -3,29 +3,29 @@
   "diagram_id": "sports__0009",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00204,
+  "runtime_sec": 0.00219,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_player_stat:end0",
+      "target": "rel:player_stat:end0",
       "confidence": 0.525,
       "evidence": "8 of 320 player entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_player_stat",
+        "relationship": "player_stat",
         "end": 0,
         "value": 0
       }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_team_coach_id:end1",
+      "target": "rel:team_coach_id:end1",
       "confidence": 0.6667,
       "evidence": "3 of 18 coach entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_team_coach_id",
+        "relationship": "team_coach_id",
         "end": 1,
         "value": 0
       }

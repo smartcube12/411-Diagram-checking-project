@@ -1,0 +1,44 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0033",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00148,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:dependent_emp_id",
+      "confidence": 1.0,
+      "evidence": "dependent holds the foreign key (each row references one employee), but employee 100 is referenced 3 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "dependent_emp_id"
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:employee_manager_id:end1",
+      "confidence": 0.7556,
+      "evidence": "46 employee entities take part more than once (e.g. 52 in 8 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "employee_manager_id",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:employee_dept_no:end1",
+      "confidence": 1.0,
+      "evidence": "9 department entities take part more than once (e.g. 1 in 27 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "employee_dept_no",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

@@ -3,36 +3,61 @@
   "diagram_id": "chinook__0013",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01065,
+  "runtime_sec": 0.01666,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:Invoice",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Invoice",
+        "columns": [
+          "InvoiceId"
+        ]
+      }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoice_customerid",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:Invoice_CustomerId",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Invoice_CustomerId",
+        "end": 1,
+        "entity": "Customer",
+        "ref": [
+          "CustomerId"
+        ]
+      }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoiceline_trackid",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:InvoiceLine_TrackId",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "InvoiceLine_TrackId",
+        "end": 1,
+        "entity": "Track",
+        "ref": [
+          "TrackId"
+        ]
+      }
     },
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:Customer(City)->Invoice",
-      "confidence": 0.9998,
-      "evidence": "model probability 1.00",
+      "confidence": 0.8173,
+      "evidence": "model probability 0.82",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_customer_city",
+          "id": "Customer_City",
           "name": "Customer_City",
           "kind": "foreign_key",
           "identifying": false,

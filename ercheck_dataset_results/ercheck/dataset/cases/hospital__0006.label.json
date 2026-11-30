@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "hospital__0006",
   "source": "hospital",
-  "clean_diagram": "../clean/hospital.diagram.json",
+  "clean_diagram": "../clean/hospital.puml",
   "errors": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_admission_ward_id_bed_no:end0",
+      "target": "rel:admission_ward_id_bed_no:end0",
       "original": {
         "min": 0
       },
@@ -19,7 +19,7 @@
       "target": "link:appointment(pat_id)->patient",
       "original": {
         "relationship": {
-          "id": "R_appointment_pat_id",
+          "id": "appointment_pat_id",
           "name": "appointment_pat_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -55,7 +55,7 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_appointment_doc_id",
+      "target": "rel:appointment_doc_id",
       "original": {
         "entity": "doctor",
         "ref": [

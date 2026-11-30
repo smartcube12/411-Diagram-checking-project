@@ -1,0 +1,23 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "library__0035",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00337,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:member_card",
+      "confidence": 0.9167,
+      "evidence": "key (issued) has 50 duplicate and 0 null values in 120 rows; (card_no) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "member_card",
+        "columns": [
+          "card_no"
+        ]
+      }
+    }
+  ]
+}

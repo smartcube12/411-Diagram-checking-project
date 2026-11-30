@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "airline__0001",
   "source": "airline",
-  "clean_diagram": "../clean/airline.diagram.json",
+  "clean_diagram": "../clean/airline.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",
@@ -23,7 +23,7 @@
       "target": "link:flight(dest)->airport",
       "original": {
         "relationship": {
-          "id": "R_flight_dest",
+          "id": "flight_dest",
           "name": "flight_dest",
           "kind": "foreign_key",
           "identifying": false,

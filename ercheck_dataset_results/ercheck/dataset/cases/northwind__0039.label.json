@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "northwind__0039",
   "source": "northwind",
-  "clean_diagram": "../clean/northwind.diagram.json",
+  "clean_diagram": "../clean/northwind.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:Products(CategoryID)->Categories",
       "original": {
         "relationship": {
-          "id": "R_products_categoryid",
+          "id": "Products_CategoryID",
           "name": "Products_CategoryID",
           "kind": "foreign_key",
           "identifying": false,

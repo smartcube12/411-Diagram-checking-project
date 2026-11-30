@@ -3,17 +3,17 @@
   "diagram_id": "chinook__0001",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.0093,
+  "runtime_sec": 0.01183,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_album_artistid:end1",
-      "confidence": 1.0,
+      "target": "rel:Album_ArtistId:end1",
+      "confidence": 0.9973,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_album_artistid",
+        "relationship": "Album_ArtistId",
         "end": 1,
         "value": 0
       }

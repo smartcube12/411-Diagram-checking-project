@@ -2,6 +2,6 @@
   "format": "ercheck-label/1",
   "diagram_id": "airline__0023",
   "source": "airline",
-  "clean_diagram": "../clean/airline.diagram.json",
+  "clean_diagram": "../clean/airline.puml",
   "errors": []
 }

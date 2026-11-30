@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0017",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:employee(manager_id)->employee",
       "original": {
         "relationship": {
-          "id": "R_employee_manager_id",
+          "id": "employee_manager_id",
           "name": "employee_manager_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -45,7 +45,7 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_works_on:end1",
+      "target": "rel:works_on:end1",
       "original": {
         "min": 0
       },
@@ -55,7 +55,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_dependent_emp_id:end1",
+      "target": "rel:dependent_emp_id:end1",
       "original": {
         "max": "N"
       },

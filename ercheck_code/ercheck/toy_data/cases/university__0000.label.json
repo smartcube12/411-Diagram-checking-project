@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "university__0000",
   "source": "university",
-  "clean_diagram": "../clean/university.diagram.json",
+  "clean_diagram": "../clean/university.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",

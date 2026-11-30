@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "hospital__0035",
   "source": "hospital",
-  "clean_diagram": "../clean/hospital.diagram.json",
+  "clean_diagram": "../clean/hospital.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",
@@ -35,7 +35,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_admission_ward_id_bed_no:end1",
+      "target": "rel:admission_ward_id_bed_no:end1",
       "original": {
         "max": "N"
       },

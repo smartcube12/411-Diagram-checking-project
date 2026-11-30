@@ -3,17 +3,17 @@
   "diagram_id": "hospital__0003",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00319,
+  "runtime_sec": 0.00363,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_appointment_doc_id:end1",
+      "target": "rel:appointment_doc_id:end1",
       "confidence": 1.0,
-      "evidence": "30 doctor entities take part more than once (e.g. ('21',) in 39 instances) but max is 1",
+      "evidence": "30 doctor entities take part more than once (e.g. 21 in 39 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_appointment_doc_id",
+        "relationship": "appointment_doc_id",
         "end": 1,
         "value": "N"
       }

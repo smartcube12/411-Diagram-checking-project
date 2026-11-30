@@ -3,7 +3,7 @@
   "diagram_id": "hospital__0029",
   "method": "M1-rules",
   "valid": true,
-  "runtime_sec": 0.00366,
+  "runtime_sec": 0.00342,
   "cost_usd": 0.0,
   "findings": []
 }

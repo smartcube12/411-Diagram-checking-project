@@ -3,17 +3,17 @@
   "diagram_id": "ecommerce__0016",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.01001,
+  "runtime_sec": 0.00976,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_review_prod_id:end1",
+      "target": "rel:review_prod_id:end1",
       "confidence": 0.525,
       "evidence": "3 of 120 product entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_review_prod_id",
+        "relationship": "review_prod_id",
         "end": 1,
         "value": 0
       }

@@ -3,32 +3,50 @@
   "diagram_id": "chinook__0015",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01054,
+  "runtime_sec": 0.0254,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "INVALID_PRIMARY_KEY",
-      "target": "entity:Employee",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
-    },
-    {
-      "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_invoiceline_trackid:end1",
-      "confidence": 1.0,
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:Track_MediaTypeId:end1",
+      "confidence": 0.9983,
       "evidence": "model probability 1.00",
       "fix": {
-        "op": "set_min",
-        "relationship": "R_invoiceline_trackid",
+        "op": "set_max",
+        "relationship": "Track_MediaTypeId",
         "end": 1,
-        "value": 0
+        "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoice_customerid",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:InvoiceLine_TrackId",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "InvoiceLine_TrackId",
+        "end": 1,
+        "entity": "Track",
+        "ref": [
+          "TrackId"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:Track_AlbumId",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "Track_AlbumId",
+        "end": 1,
+        "entity": "Album",
+        "ref": [
+          "AlbumId"
+        ]
+      }
     }
   ]
 }

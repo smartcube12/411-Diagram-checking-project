@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "sports__0004",
   "source": "sports",
-  "clean_diagram": "../clean/sports.diagram.json",
+  "clean_diagram": "../clean/sports.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",
@@ -34,7 +34,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_player_stat:end1",
+      "target": "rel:player_stat:end1",
       "original": {
         "max": "N"
       },

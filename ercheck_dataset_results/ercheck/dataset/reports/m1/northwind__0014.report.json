@@ -3,27 +3,27 @@
   "diagram_id": "northwind__0014",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.9276,
+  "runtime_sec": 0.99405,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_orders_customerid",
+      "target": "rel:Orders_CustomerID",
       "confidence": 1.0,
-      "evidence": "Orders holds the foreign key (each row references one Customers), but Customers ('BSBEV',) is referenced 210 times; the 1 and N sides are swapped",
+      "evidence": "Orders holds the foreign key (each row references one Customers), but Customers BSBEV is referenced 210 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_orders_customerid"
+        "relationship": "Orders_CustomerID"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_products_supplierid:end1",
+      "target": "rel:Products_SupplierID:end1",
       "confidence": 1.0,
-      "evidence": "26 Suppliers entities take part more than once (e.g. ('7',) in 5 instances) but max is 1",
+      "evidence": "26 Suppliers entities take part more than once (e.g. 12 in 5 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_products_supplierid",
+        "relationship": "Products_SupplierID",
         "end": 1,
         "value": "N"
       }

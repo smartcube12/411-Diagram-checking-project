@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "company__0012",
   "source": "company",
-  "clean_diagram": "../clean/company.diagram.json",
+  "clean_diagram": "../clean/company.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",
@@ -23,7 +23,7 @@
       "target": "link:laptop(emp_id)->employee",
       "original": {
         "relationship": {
-          "id": "R_laptop_emp_id",
+          "id": "laptop_emp_id",
           "name": "laptop_emp_id",
           "kind": "foreign_key",
           "identifying": false,

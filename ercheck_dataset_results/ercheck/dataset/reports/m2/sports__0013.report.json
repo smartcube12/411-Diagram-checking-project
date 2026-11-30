@@ -3,18 +3,18 @@
   "diagram_id": "sports__0013",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.0107,
+  "runtime_sec": 0.00998,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:game(week)->coach",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "confidence": 0.9881,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_game_week",
+          "id": "game_week",
           "name": "game_week",
           "kind": "foreign_key",
           "identifying": false,
@@ -49,13 +49,54 @@
     },
     {
       "type": "MISSING_RELATIONSHIP",
-      "target": "link:game(home_team)->coach",
-      "confidence": 0.9986,
-      "evidence": "model probability 1.00",
+      "target": "link:game(week)->team",
+      "confidence": 0.686,
+      "evidence": "model probability 0.69",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_game_home_team",
+          "id": "game_week",
+          "name": "game_week",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "game",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "game",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "game_id"
+              ],
+              "ref": [
+                "game_id"
+              ]
+            },
+            {
+              "entity": "team",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "week"
+              ],
+              "ref": [
+                "team_id"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:game(home_team)->coach",
+      "confidence": 0.9611,
+      "evidence": "model probability 0.96",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "game_home_team",
           "name": "game_home_team",
           "kind": "foreign_key",
           "identifying": false,
@@ -91,12 +132,12 @@
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:game(home_team)->team",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "confidence": 0.9881,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_game_home_team",
+          "id": "game_home_team",
           "name": "game_home_team",
           "kind": "foreign_key",
           "identifying": false,
@@ -131,13 +172,54 @@
     },
     {
       "type": "MISSING_RELATIONSHIP",
+      "target": "link:game(home_team)->venue",
+      "confidence": 0.7643,
+      "evidence": "model probability 0.76",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "game_home_team",
+          "name": "game_home_team",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "game",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "game",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "game_id"
+              ],
+              "ref": [
+                "game_id"
+              ]
+            },
+            {
+              "entity": "venue",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "home_team"
+              ],
+              "ref": [
+                "venue_id"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
       "target": "link:game(venue_id)->venue",
-      "confidence": 1.0,
+      "confidence": 0.9993,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_game_venue_id",
+          "id": "game_venue_id",
           "name": "game_venue_id",
           "kind": "foreign_key",
           "identifying": false,

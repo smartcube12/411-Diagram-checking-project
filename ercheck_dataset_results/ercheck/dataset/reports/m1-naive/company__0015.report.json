@@ -1,0 +1,49 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0015",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00165,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:dependent_emp_id",
+      "confidence": 0.8111,
+      "evidence": "only 19% of dependent.emp_id values are keys of project; 100% are keys of employee",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "dependent_emp_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:employee_manager_id:end1",
+      "confidence": 1.0,
+      "evidence": "124 of 180 employee entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "employee_manager_id",
+        "end": 1,
+        "value": 0
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:laptop_emp_id:end1",
+      "confidence": 0.6667,
+      "evidence": "30 of 180 employee entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "laptop_emp_id",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

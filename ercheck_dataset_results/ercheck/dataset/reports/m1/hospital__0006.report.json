@@ -3,29 +3,29 @@
   "diagram_id": "hospital__0006",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00334,
+  "runtime_sec": 0.00365,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_admission_ward_id_bed_no:end0",
+      "target": "rel:admission_ward_id_bed_no:end0",
       "confidence": 0.652,
       "evidence": "38 of 250 admission entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_admission_ward_id_bed_no",
+        "relationship": "admission_ward_id_bed_no",
         "end": 0,
         "value": 0
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_appointment_doc_id",
+      "target": "rel:appointment_doc_id",
       "confidence": 0.8,
       "evidence": "only 20% of appointment.doc_id values are keys of specialty; 100% are keys of doctor",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_appointment_doc_id",
+        "relationship": "appointment_doc_id",
         "end": 1,
         "entity": "doctor",
         "ref": [
@@ -41,7 +41,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_appointment_pat_id",
+          "id": "appointment_pat_id",
           "name": "appointment_pat_id",
           "kind": "foreign_key",
           "identifying": false,

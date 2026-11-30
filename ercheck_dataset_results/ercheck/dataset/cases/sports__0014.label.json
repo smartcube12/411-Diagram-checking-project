@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "sports__0014",
   "source": "sports",
-  "clean_diagram": "../clean/sports.diagram.json",
+  "clean_diagram": "../clean/sports.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:game(away_team)->team",
       "original": {
         "relationship": {
-          "id": "R_game_away_team",
+          "id": "game_away_team",
           "name": "game_away_team",
           "kind": "foreign_key",
           "identifying": false,
@@ -45,7 +45,7 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_player_stat:end0",
+      "target": "rel:player_stat:end0",
       "original": {
         "min": 0
       },
@@ -55,7 +55,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_player_team_id:end1",
+      "target": "rel:player_team_id:end1",
       "original": {
         "max": "N"
       },

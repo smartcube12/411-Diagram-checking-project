@@ -2,7 +2,7 @@
   "format": "ercheck-label/1",
   "diagram_id": "library__0015",
   "source": "library",
-  "clean_diagram": "../clean/library.diagram.json",
+  "clean_diagram": "../clean/library.puml",
   "errors": [
     {
       "type": "INVALID_PRIMARY_KEY",
@@ -20,7 +20,7 @@
     },
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_loan_member_id",
+      "target": "rel:loan_member_id",
       "original": {
         "max": [
           "1",

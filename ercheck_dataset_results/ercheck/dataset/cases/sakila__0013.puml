@@ -1,0 +1,179 @@
+@startchen
+' ercheck: data=../dbs/sakila.db
+' ercheck: source=sakila
+entity actor {
+  actor_id <<key>>
+  first_name
+  last_name
+  last_update
+}
+entity address {
+  address_id <<key>>
+  address
+  address2
+  district
+  postal_code
+  phone
+  last_update
+}
+entity category {
+  category_id <<key>>
+  name
+  last_update
+}
+entity city {
+  city_id <<key>>
+  city
+  last_update
+}
+entity country {
+  country_id <<key>>
+  country
+  last_update
+}
+entity customer {
+  customer_id <<key>>
+  first_name
+  last_name
+  email
+  active
+  create_date
+  last_update
+}
+entity film {
+  film_id <<key>>
+  title
+  description
+  release_year
+  rental_duration
+  rental_rate
+  length
+  replacement_cost
+  rating
+  special_features
+  last_update
+}
+entity film_text {
+  film_id <<key>>
+  title
+  description
+}
+entity inventory {
+  inventory_id <<key>>
+  last_update
+}
+entity language {
+  language_id <<key>>
+  name
+  last_update
+}
+entity payment {
+  payment_id <<key>>
+  amount
+  payment_date
+  last_update
+}
+entity rental {
+  rental_date <<key>>
+  rental_id
+  return_date
+  last_update
+}
+entity staff {
+  staff_id <<key>>
+  first_name
+  last_name
+  picture
+  email
+  active
+  username
+  password
+  last_update
+}
+entity store {
+  store_id <<key>>
+  last_update
+}
+relationship address_city_id {
+}
+relationship city_country_id {
+}
+relationship customer_address_id {
+}
+relationship customer_store_id {
+}
+relationship film_original_language_id {
+}
+relationship film_language_id {
+}
+relationship film_actor {
+  last_update
+}
+relationship film_category {
+  last_update
+}
+relationship inventory_film_id {
+}
+relationship inventory_store_id {
+}
+relationship payment_staff_id {
+}
+relationship payment_customer_id {
+}
+relationship payment_rental_id {
+}
+relationship rental_customer_id {
+}
+relationship rental_inventory_id {
+}
+relationship rental_staff_id {
+}
+relationship staff_address_id {
+}
+relationship staff_store_id {
+}
+relationship store_address_id {
+}
+relationship store_manager_staff_id {
+}
+address_city_id =(1,1)= address
+address_city_id -(0,N)- city
+city_country_id =(1,1)= city
+city_country_id =(1,N)= country
+customer_address_id =(1,1)= customer
+customer_address_id -(0,1)- address
+customer_store_id =(1,1)= customer
+customer_store_id =(1,N)= store
+film_original_language_id -(0,1)- film
+film_original_language_id -(0,1)- language
+film_language_id =(1,1)= film
+film_language_id =(1,N)= language
+film_actor -(0,N)- film
+film_actor =(1,N)= actor
+film_category =(1,N)= category
+film_category =(1,1)= film
+inventory_film_id =(1,1)= inventory
+inventory_film_id -(0,N)- film
+inventory_store_id =(1,1)= inventory
+inventory_store_id =(1,N)= store
+payment_staff_id =(1,1)= payment
+payment_staff_id =(1,N)= staff
+payment_customer_id =(1,1)= payment
+payment_customer_id =(1,N)= customer
+payment_rental_id -(0,1)- payment
+payment_rental_id =(1,1)= rental
+rental_customer_id =(1,1)= rental
+rental_customer_id =(1,N)= customer
+rental_inventory_id =(1,1)= rental
+rental_inventory_id -(0,N)- inventory
+rental_staff_id =(1,1)= rental
+rental_staff_id =(1,N)= staff
+staff_address_id =(1,1)= staff
+staff_address_id -(0,1)- address
+staff_store_id =(1,1)= staff
+staff_store_id =(1,1)= store
+store_address_id =(1,1)= store
+store_address_id -(0,1)- address
+store_manager_staff_id =(1,1)= store
+store_manager_staff_id =(1,1)= staff
+@endchen

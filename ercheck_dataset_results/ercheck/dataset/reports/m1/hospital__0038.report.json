@@ -3,7 +3,7 @@
   "diagram_id": "hospital__0038",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00289,
+  "runtime_sec": 0.00331,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -14,7 +14,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_admission_pat_id",
+          "id": "admission_pat_id",
           "name": "admission_pat_id",
           "kind": "foreign_key",
           "identifying": false,

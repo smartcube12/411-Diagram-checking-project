@@ -2,6 +2,33 @@
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0031",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
-  "errors": []
+  "clean_diagram": "../clean/chinook.puml",
+  "errors": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:InvoiceLine_TrackId",
+      "original": {
+        "max": [
+          "1",
+          "N"
+        ]
+      },
+      "mutated": {
+        "max": [
+          "N",
+          "1"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:Track_AlbumId:end1",
+      "original": {
+        "max": "N"
+      },
+      "mutated": {
+        "max": "1"
+      }
+    }
+  ]
 }

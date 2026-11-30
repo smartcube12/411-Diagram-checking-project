@@ -1,0 +1,36 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sports__0033",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.0021,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:coach",
+      "confidence": 0.8333,
+      "evidence": "key (since) has 6 duplicate and 0 null values in 18 rows; (coach_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "coach",
+        "columns": [
+          "coach_id"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:game",
+      "confidence": 1.0,
+      "evidence": "key (week) has 222 duplicate and 0 null values in 240 rows; (game_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "game",
+        "columns": [
+          "game_id"
+        ]
+      }
+    }
+  ]
+}

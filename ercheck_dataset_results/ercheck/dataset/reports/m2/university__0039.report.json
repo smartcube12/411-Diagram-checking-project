@@ -3,24 +3,33 @@
   "diagram_id": "university__0039",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.01871,
+  "runtime_sec": 0.00907,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_student_advisor_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:student_advisor_id",
+      "confidence": 0.9996,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "student_advisor_id",
+        "end": 1,
+        "entity": "instructor",
+        "ref": [
+          "inst_id"
+        ]
+      }
     },
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:course(dept_id)->department",
-      "confidence": 1.0,
+      "confidence": 0.997,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_course_dept_id",
+          "id": "course_dept_id",
           "name": "course_dept_id",
           "kind": "foreign_key",
           "identifying": false,

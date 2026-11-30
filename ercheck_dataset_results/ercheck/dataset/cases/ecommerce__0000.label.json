@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "ecommerce__0000",
   "source": "ecommerce",
-  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "clean_diagram": "../clean/ecommerce.puml",
   "errors": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_orders_customer_id",
+      "target": "rel:orders_customer_id",
       "original": {
         "max": [
           "1",
@@ -25,7 +25,7 @@
       "target": "link:orders(ship_addr)->address",
       "original": {
         "relationship": {
-          "id": "R_orders_ship_addr",
+          "id": "orders_ship_addr",
           "name": "orders_ship_addr",
           "kind": "foreign_key",
           "identifying": false,
@@ -61,7 +61,7 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_review_prod_id",
+      "target": "rel:review_prod_id",
       "original": {
         "entity": "product",
         "ref": [

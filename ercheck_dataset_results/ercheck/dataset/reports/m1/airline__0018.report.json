@@ -3,7 +3,7 @@
   "diagram_id": "airline__0018",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00251,
+  "runtime_sec": 0.00277,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_flight_origin",
+      "target": "rel:flight_origin",
       "confidence": 1.0,
       "evidence": "only 0% of flight.origin values are keys of aircraft; 100% are keys of airport",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_flight_origin",
+        "relationship": "flight_origin",
         "end": 1,
         "entity": "airport",
         "ref": [

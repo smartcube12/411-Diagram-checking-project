@@ -1,0 +1,22 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "university__0012",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00123,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:enrollment:end1",
+      "confidence": 0.66,
+      "evidence": "48 of 300 student entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "enrollment",
+        "end": 1,
+        "value": 0
+      }
+    }
+  ]
+}

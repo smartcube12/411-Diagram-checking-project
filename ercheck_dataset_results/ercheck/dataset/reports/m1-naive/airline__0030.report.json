@@ -1,0 +1,25 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0030",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00206,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:flight_aircraft",
+      "confidence": 1.0,
+      "evidence": "only 0% of flight.aircraft values are keys of airport; 100% are keys of aircraft",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "flight_aircraft",
+        "end": 1,
+        "entity": "aircraft",
+        "ref": [
+          "tail_no"
+        ]
+      }
+    }
+  ]
+}

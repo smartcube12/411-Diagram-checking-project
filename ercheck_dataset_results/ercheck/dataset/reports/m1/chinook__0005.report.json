@@ -3,17 +3,17 @@
   "diagram_id": "chinook__0005",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.06194,
+  "runtime_sec": 0.02934,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoiceline_invoiceid",
+      "target": "rel:InvoiceLine_InvoiceId",
       "confidence": 0.9393,
       "evidence": "only 6% of InvoiceLine.InvoiceId values are keys of Genre; 100% are keys of Invoice",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_invoiceline_invoiceid",
+        "relationship": "InvoiceLine_InvoiceId",
         "end": 1,
         "entity": "Invoice",
         "ref": [
@@ -29,7 +29,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_album_artistid",
+          "id": "Album_ArtistId",
           "name": "Album_ArtistId",
           "kind": "foreign_key",
           "identifying": false,

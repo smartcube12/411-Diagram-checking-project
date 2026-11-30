@@ -3,7 +3,7 @@
   "diagram_id": "northwind__0038",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.89529,
+  "runtime_sec": 0.87909,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -14,7 +14,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_territories_regionid",
+          "id": "Territories_RegionID",
           "name": "Territories_RegionID",
           "kind": "foreign_key",
           "identifying": false,

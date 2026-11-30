@@ -1,0 +1,32 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0028",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00552,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:admission_ward_id_bed_no",
+      "confidence": 1.0,
+      "evidence": "admission holds the foreign key (each row references one bed), but bed (1, 2) is referenced 8 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "admission_ward_id_bed_no"
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:admission_pat_id:end1",
+      "confidence": 0.6225,
+      "evidence": "49 patient entities take part more than once (e.g. 11 in 3 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "admission_pat_id",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

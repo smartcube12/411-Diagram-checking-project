@@ -1,0 +1,40 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "company__0011",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00152,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:employee_manager_id",
+      "confidence": 0.8393,
+      "evidence": "only 16% of employee.manager_id values are keys of department; 100% are keys of employee",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "employee_manager_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:laptop_emp_id",
+      "confidence": 0.96,
+      "evidence": "only 4% of laptop.emp_id values are keys of department; 100% are keys of employee",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "laptop_emp_id",
+        "end": 1,
+        "entity": "employee",
+        "ref": [
+          "emp_id"
+        ]
+      }
+    }
+  ]
+}

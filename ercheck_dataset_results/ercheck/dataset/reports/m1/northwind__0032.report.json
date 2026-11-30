@@ -3,29 +3,29 @@
   "diagram_id": "northwind__0032",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.9128,
+  "runtime_sec": 1.05218,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_orders_employeeid:end1",
+      "target": "rel:Orders_EmployeeID:end1",
       "confidence": 1.0,
-      "evidence": "9 Employees entities take part more than once (e.g. ('4',) in 1908 instances) but max is 1",
+      "evidence": "9 Employees entities take part more than once (e.g. 4 in 1908 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_orders_employeeid",
+        "relationship": "Orders_EmployeeID",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_territories_regionid:end1",
+      "target": "rel:Territories_RegionID:end1",
       "confidence": 1.0,
-      "evidence": "4 Regions entities take part more than once (e.g. ('1',) in 19 instances) but max is 1",
+      "evidence": "4 Regions entities take part more than once (e.g. 1 in 19 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_territories_regionid",
+        "relationship": "Territories_RegionID",
         "end": 1,
         "value": "N"
       }
@@ -38,7 +38,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_products_supplierid",
+          "id": "Products_SupplierID",
           "name": "Products_SupplierID",
           "kind": "foreign_key",
           "identifying": false,

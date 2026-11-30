@@ -3,7 +3,7 @@
   "diagram_id": "ecommerce__0006",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.01065,
+  "runtime_sec": 0.01211,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,24 +21,24 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_orders_ship_addr:end1",
+      "target": "rel:orders_ship_addr:end1",
       "confidence": 1.0,
-      "evidence": "179 address entities take part more than once (e.g. ('52',) in 7 instances) but max is 1",
+      "evidence": "179 address entities take part more than once (e.g. 139 in 7 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_orders_ship_addr",
+        "relationship": "orders_ship_addr",
         "end": 1,
         "value": "N"
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_orders_customer_id:end1",
+      "target": "rel:orders_customer_id:end1",
       "confidence": 1.0,
-      "evidence": "196 customer entities take part more than once (e.g. ('121',) in 8 instances) but max is 1",
+      "evidence": "196 customer entities take part more than once (e.g. 121 in 8 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_orders_customer_id",
+        "relationship": "orders_customer_id",
         "end": 1,
         "value": "N"
       }

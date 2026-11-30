@@ -3,47 +3,49 @@
   "diagram_id": "chinook__0015",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.03689,
+  "runtime_sec": 0.03694,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "INVALID_PRIMARY_KEY",
-      "target": "entity:Employee",
-      "confidence": 0.625,
-      "evidence": "key (Phone) has 1 duplicate and 0 null values in 8 rows; (EmployeeId) is unique",
+      "type": "WRONG_REFERENCE",
+      "target": "rel:InvoiceLine_TrackId",
+      "confidence": 0.9814,
+      "evidence": "only 2% of InvoiceLine.TrackId values are keys of Customer; 100% are keys of Track",
       "fix": {
-        "op": "set_primary_key",
-        "entity": "Employee",
-        "columns": [
-          "EmployeeId"
+        "op": "set_reference",
+        "relationship": "InvoiceLine_TrackId",
+        "end": 1,
+        "entity": "Track",
+        "ref": [
+          "TrackId"
         ]
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:Track_MediaTypeId:end1",
+      "confidence": 1.0,
+      "evidence": "5 MediaType entities take part more than once (e.g. 1 in 3034 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "Track_MediaTypeId",
+        "end": 1,
+        "value": "N"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_invoice_customerid",
-      "confidence": 0.8644,
-      "evidence": "only 14% of Invoice.CustomerId values are keys of Employee; 100% are keys of Customer",
+      "target": "rel:Track_AlbumId",
+      "confidence": 0.83,
+      "evidence": "only 17% of Track.AlbumId values are keys of Customer; 100% are keys of Album",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_invoice_customerid",
+        "relationship": "Track_AlbumId",
         "end": 1,
-        "entity": "Customer",
+        "entity": "Album",
         "ref": [
-          "CustomerId"
+          "AlbumId"
         ]
-      }
-    },
-    {
-      "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_invoiceline_trackid:end1",
-      "confidence": 0.9336,
-      "evidence": "1519 of 3503 Track entities take no part but participation is total",
-      "fix": {
-        "op": "set_min",
-        "relationship": "R_invoiceline_trackid",
-        "end": 1,
-        "value": 0
       }
     }
   ]

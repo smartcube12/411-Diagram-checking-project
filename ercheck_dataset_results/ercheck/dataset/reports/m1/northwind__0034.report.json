@@ -3,27 +3,27 @@
   "diagram_id": "northwind__0034",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.82463,
+  "runtime_sec": 0.85223,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_employees_reportsto",
+      "target": "rel:Employees_ReportsTo",
       "confidence": 1.0,
-      "evidence": "Employees holds the foreign key (each row references one Employees), but Employees ('2',) is referenced 5 times; the 1 and N sides are swapped",
+      "evidence": "Employees holds the foreign key (each row references one Employees), but Employees 2 is referenced 5 times; the 1 and N sides are swapped",
       "fix": {
         "op": "swap_cardinality",
-        "relationship": "R_employees_reportsto"
+        "relationship": "Employees_ReportsTo"
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_products_categoryid",
+      "target": "rel:Products_CategoryID",
       "confidence": 1.0,
       "evidence": "only 0% of Products.CategoryID values are keys of Orders; 100% are keys of Categories",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_products_categoryid",
+        "relationship": "Products_CategoryID",
         "end": 1,
         "entity": "Categories",
         "ref": [

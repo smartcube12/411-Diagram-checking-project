@@ -3,17 +3,17 @@
   "diagram_id": "hospital__0012",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.0031,
+  "runtime_sec": 0.00333,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_appointment_doc_id",
+      "target": "rel:appointment_doc_id",
       "confidence": 0.8,
       "evidence": "only 20% of appointment.doc_id values are keys of specialty; 100% are keys of doctor",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_appointment_doc_id",
+        "relationship": "appointment_doc_id",
         "end": 1,
         "entity": "doctor",
         "ref": [

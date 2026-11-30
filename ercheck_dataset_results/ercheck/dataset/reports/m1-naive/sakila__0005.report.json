@@ -1,0 +1,51 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0005",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.36633,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:customer(store_id)->store",
+      "confidence": 1.0,
+      "evidence": "100% of customer.store_id values are keys of store.store_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "customer_store_id",
+          "name": "customer_store_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "customer",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "customer",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "customer_id"
+              ],
+              "ref": [
+                "customer_id"
+              ]
+            },
+            {
+              "entity": "store",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "store_id"
+              ],
+              "ref": [
+                "store_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

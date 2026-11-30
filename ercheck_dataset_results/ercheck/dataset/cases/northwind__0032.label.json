@@ -2,11 +2,11 @@
   "format": "ercheck-label/1",
   "diagram_id": "northwind__0032",
   "source": "northwind",
-  "clean_diagram": "../clean/northwind.diagram.json",
+  "clean_diagram": "../clean/northwind.puml",
   "errors": [
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_orders_employeeid:end1",
+      "target": "rel:Orders_EmployeeID:end1",
       "original": {
         "max": "N"
       },
@@ -19,7 +19,7 @@
       "target": "link:Products(SupplierID)->Suppliers",
       "original": {
         "relationship": {
-          "id": "R_products_supplierid",
+          "id": "Products_SupplierID",
           "name": "Products_SupplierID",
           "kind": "foreign_key",
           "identifying": false,
@@ -55,7 +55,7 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_territories_regionid:end1",
+      "target": "rel:Territories_RegionID:end1",
       "original": {
         "max": "N"
       },

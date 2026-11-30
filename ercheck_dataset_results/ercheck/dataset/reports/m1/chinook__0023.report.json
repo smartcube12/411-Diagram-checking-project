@@ -3,54 +3,59 @@
   "diagram_id": "chinook__0023",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.02614,
+  "runtime_sec": 0.02579,
   "cost_usd": 0.0,
   "findings": [
     {
-      "type": "CARDINALITY_REVERSED",
-      "target": "rel:R_track_mediatypeid",
-      "confidence": 1.0,
-      "evidence": "Track holds the foreign key (each row references one MediaType), but MediaType ('1',) is referenced 3034 times; the 1 and N sides are swapped",
+      "type": "WRONG_REFERENCE",
+      "target": "rel:InvoiceLine_InvoiceId",
+      "confidence": 0.8568,
+      "evidence": "only 14% of InvoiceLine.InvoiceId values are keys of Customer; 100% are keys of Invoice",
       "fix": {
-        "op": "swap_cardinality",
-        "relationship": "R_track_mediatypeid"
+        "op": "set_reference",
+        "relationship": "InvoiceLine_InvoiceId",
+        "end": 1,
+        "entity": "Invoice",
+        "ref": [
+          "InvoiceId"
+        ]
       }
     },
     {
       "type": "MISSING_RELATIONSHIP",
-      "target": "link:InvoiceLine(InvoiceId)->Invoice",
+      "target": "link:Album(ArtistId)->Artist",
       "confidence": 1.0,
-      "evidence": "100% of InvoiceLine.InvoiceId values are keys of Invoice.InvoiceId (name match 1.0) but no relationship is drawn",
+      "evidence": "100% of Album.ArtistId values are keys of Artist.ArtistId (name match 1.0) but no relationship is drawn",
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_invoiceline_invoiceid",
-          "name": "InvoiceLine_InvoiceId",
+          "id": "Album_ArtistId",
+          "name": "Album_ArtistId",
           "kind": "foreign_key",
           "identifying": false,
-          "table": "InvoiceLine",
+          "table": "Album",
           "attributes": [],
           "ends": [
             {
-              "entity": "InvoiceLine",
+              "entity": "Album",
               "min": 1,
               "max": "1",
               "via": [
-                "InvoiceLineId"
+                "AlbumId"
               ],
               "ref": [
-                "InvoiceLineId"
+                "AlbumId"
               ]
             },
             {
-              "entity": "Invoice",
-              "min": 1,
+              "entity": "Artist",
+              "min": 0,
               "max": "N",
               "via": [
-                "InvoiceId"
+                "ArtistId"
               ],
               "ref": [
-                "InvoiceId"
+                "ArtistId"
               ]
             }
           ]

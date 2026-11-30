@@ -1,10 +1,7 @@
-"""Inject known design errors into clean diagrams to build a labelled test set.
+"""Plant known errors in correct diagrams to build the test set.
 
-The data is never changed; only the diagram is. Every injected error is
-checked to be revealed by the data (e.g. a cardinality is tightened to max 1
-only if some entity really takes part several times), so a perfect
-data-aware validator could find every one. None of them is a symbol or
-format problem: each mutated diagram is well-formed and looks plausible.
+Only the diagram changes, never the data, and an error is only planted where
+the data would actually show it.
 """
 from __future__ import annotations
 
@@ -12,9 +9,10 @@ import copy
 import csv
 import os
 import random
+import sys
 
 from .data import DataSource, rel_stats
-from .model import (entity, load_diagram, relationship, save_diagram, save_json, set_data_path,
+from .model import (entity, load_diagram, relationship, save_diagram, save_json,
                     target_end, target_entity, target_link, target_rel, data_path, LABEL_FORMAT)
 
 
@@ -36,7 +34,6 @@ def col_type(e: dict, col: str) -> str:
     return "int" if col == "rowid" else "num"
 
 
-# ------------------------------------------------------------ candidates
 def candidates(ds: DataSource, d: dict) -> dict[str, list[dict]]:
     """Every data-revealable mutation of the clean diagram, grouped by error type."""
     c = {t: [] for t in ("CARDINALITY_TOO_STRICT", "CARDINALITY_REVERSED",
@@ -107,7 +104,6 @@ def candidates(ds: DataSource, d: dict) -> dict[str, list[dict]]:
     return c
 
 
-# ------------------------------------------------------------- mutations
 def apply_mutation(d: dict, etype: str, m: dict) -> dict:
     """Mutate d in place; return the label entry."""
     if etype == "CARDINALITY_TOO_STRICT":
@@ -158,12 +154,13 @@ def build_cases(clean_path: str, out_dir: str, n_cases: int, max_errors: int = 3
     types = [t for t, v in cand.items() if v]
     rng = random.Random(seed)
     cases_dir = os.path.join(out_dir, "cases")
-    seen, rows = set(), []
+    seen, rows, skipped = set(), [], 0
     attempts = 0
     while len(rows) < n_cases and attempts < n_cases * 20:
         attempts += 1
         d = copy.deepcopy(clean)
         d.pop("_path", None)
+        d.pop("_text", None)
         k = 0 if (rng.random() < clean_ratio or not types) else rng.randint(1, max_errors)
         errors, used = [], set()
         for _ in range(k):
@@ -178,24 +175,38 @@ def build_cases(clean_path: str, out_dir: str, n_cases: int, max_errors: int = 3
         sig = _signature(d)
         if sig in seen and errors:  # identical clean copies are allowed (false-alarm tests)
             continue
-        seen.add(sig)
         cid = f"{clean['source']}__{len(rows):04d}"
         d["id"] = cid
-        dpath = os.path.join(cases_dir, f"{cid}.diagram.json")
-        set_data_path(d, data_path(clean), dpath)
+        dpath = os.path.join(cases_dir, f"{cid}.puml")
         save_diagram(d, dpath)
+        # the PlantUML file must read back as exactly the mutated design
+        if _canon(load_diagram(dpath)) != _canon(d):
+            os.remove(dpath)
+            skipped += 1
+            continue
+        seen.add(sig)
         save_json({"format": LABEL_FORMAT, "diagram_id": cid, "source": clean["source"],
                    "clean_diagram": os.path.relpath(clean_path, cases_dir),
                    "errors": errors}, os.path.join(cases_dir, f"{cid}.label.json"))
         rows.append({"id": cid, "source": clean["source"], "n_errors": len(errors),
                      "types": ";".join(e["type"] for e in errors)})
+    if skipped:
+        print(f"  {clean['source']}: skipped {skipped} mutations that PlantUML cannot express", file=sys.stderr)
     return rows
+
+
+def _canon(d):
+    ents = sorted((e["name"], e["weak"], tuple(e["primary_key"])) for e in d["entities"])
+    rels = sorted((r["id"], r["kind"], r["table"], r["identifying"], tuple(r["attributes"]),
+                   tuple((x["entity"], int(x["min"]), str(x["max"]), tuple(x["via"]), tuple(x["ref"]))
+                         for x in r["ends"])) for r in d["relationships"])
+    return ents, rels
 
 
 def build_dataset(clean_dir: str, out_dir: str, per_db: int = 40, max_errors: int = 3,
                   clean_ratio: float = 0.2, seed: int = 0) -> str:
     rows = []
-    files = sorted(f for f in os.listdir(clean_dir) if f.endswith(".diagram.json"))
+    files = sorted(f for f in os.listdir(clean_dir) if f.endswith(".puml"))
     for i, f in enumerate(files):
         r = build_cases(os.path.join(clean_dir, f), out_dir, per_db, max_errors, clean_ratio, seed + i)
         print(f"  {f.split('.')[0]}: {len(r)} cases")
@@ -210,7 +221,7 @@ def build_dataset(clean_dir: str, out_dir: str, per_db: int = 40, max_errors: in
 
 
 def write_stats(clean_dir: str, rows: list[dict], path: str) -> None:
-    """Table 1 of the paper: dataset statistics per source."""
+    """Write a markdown table with per-database counts."""
     from collections import Counter
     short = ["TOO_STRICT", "REVERSED", "PARTICIPATION", "PRIMARY_KEY", "MISSING_REL", "WRONG_REF"]
     full = ["CARDINALITY_TOO_STRICT", "CARDINALITY_REVERSED", "PARTICIPATION_TOO_STRICT",
@@ -219,7 +230,7 @@ def write_stats(clean_dir: str, rows: list[dict], path: str) -> None:
              "|---|---|---|---|---|---|" + "---|" * len(short)]
     tot = Counter()
     for src in sorted({r["source"] for r in rows}):
-        d = load_diagram(os.path.join(clean_dir, f"{src}.diagram.json"))
+        d = load_diagram(os.path.join(clean_dir, f"{src}.puml"))
         mine = [r for r in rows if r["source"] == src]
         c = Counter(t for r in mine for t in r["types"].split(";") if t)
         vals = [len(d["entities"]), len(d["relationships"]), len(mine),

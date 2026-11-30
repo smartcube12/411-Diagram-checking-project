@@ -1,0 +1,9 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sports__0034",
+  "method": "M1-naive",
+  "valid": true,
+  "runtime_sec": 0.00215,
+  "cost_usd": 0.0,
+  "findings": []
+}

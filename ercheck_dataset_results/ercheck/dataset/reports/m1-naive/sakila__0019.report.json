@@ -1,0 +1,92 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0019",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.29875,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:staff(address_id)->address",
+      "confidence": 1.0,
+      "evidence": "100% of staff.address_id values are keys of address.address_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "staff_address_id",
+          "name": "staff_address_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "staff",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "staff",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "staff_id"
+              ],
+              "ref": [
+                "staff_id"
+              ]
+            },
+            {
+              "entity": "address",
+              "min": 0,
+              "max": "1",
+              "via": [
+                "address_id"
+              ],
+              "ref": [
+                "address_id"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:store(manager_staff_id)->staff",
+      "confidence": 0.95,
+      "evidence": "100% of store.manager_staff_id values are keys of staff.staff_id (name match 0.9) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "store_manager_staff_id",
+          "name": "store_manager_staff_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "store",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "store",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "store_id"
+              ],
+              "ref": [
+                "store_id"
+              ]
+            },
+            {
+              "entity": "staff",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "manager_staff_id"
+              ],
+              "ref": [
+                "staff_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

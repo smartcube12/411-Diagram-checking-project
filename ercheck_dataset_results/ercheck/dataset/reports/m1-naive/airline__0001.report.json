@@ -1,0 +1,23 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "airline__0001",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00202,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:airport",
+      "confidence": 1.0,
+      "evidence": "key (runways) has 8 duplicate and 0 null values in 12 rows; (code) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "airport",
+        "columns": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

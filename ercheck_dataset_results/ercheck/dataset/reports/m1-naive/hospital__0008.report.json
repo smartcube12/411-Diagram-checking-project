@@ -1,0 +1,49 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "hospital__0008",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00379,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:admission_ward_id_bed_no:end0",
+      "confidence": 0.652,
+      "evidence": "38 of 250 admission entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "admission_ward_id_bed_no",
+        "end": 0,
+        "value": 0
+      }
+    },
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:appointment_doc_id",
+      "confidence": 0.6667,
+      "evidence": "only 33% of appointment.doc_id values are keys of ward; 100% are keys of doctor",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "appointment_doc_id",
+        "end": 1,
+        "entity": "doctor",
+        "ref": [
+          "doc_id"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:patient_primary_doc:end0",
+      "confidence": 0.53,
+      "evidence": "12 of 400 patient entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "patient_primary_doc",
+        "end": 0,
+        "value": 0
+      }
+    }
+  ]
+}

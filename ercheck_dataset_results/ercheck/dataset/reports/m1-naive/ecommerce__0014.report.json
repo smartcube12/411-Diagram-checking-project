@@ -1,0 +1,35 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0014",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.01202,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "WRONG_REFERENCE",
+      "target": "rel:orders_customer_id",
+      "confidence": 0.5171,
+      "evidence": "only 48% of orders.customer_id values are keys of product; 100% are keys of customer",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "orders_customer_id",
+        "end": 1,
+        "entity": "customer",
+        "ref": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "type": "CARDINALITY_REVERSED",
+      "target": "rel:review_customer_id",
+      "confidence": 1.0,
+      "evidence": "review holds the foreign key (each row references one customer), but customer 68 is referenced 6 times; the 1 and N sides are swapped",
+      "fix": {
+        "op": "swap_cardinality",
+        "relationship": "review_customer_id"
+      }
+    }
+  ]
+}

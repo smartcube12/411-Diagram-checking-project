@@ -1,0 +1,75 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "northwind__0032",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 1.04245,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:Orders_EmployeeID:end1",
+      "confidence": 1.0,
+      "evidence": "9 Employees entities take part more than once (e.g. 4 in 1908 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "Orders_EmployeeID",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:Territories_RegionID:end1",
+      "confidence": 1.0,
+      "evidence": "4 Regions entities take part more than once (e.g. 1 in 19 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "Territories_RegionID",
+        "end": 1,
+        "value": "N"
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:Products(SupplierID)->Suppliers",
+      "confidence": 1.0,
+      "evidence": "100% of Products.SupplierID values are keys of Suppliers.SupplierID (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "Products_SupplierID",
+          "name": "Products_SupplierID",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "Products",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "Products",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "ProductID"
+              ],
+              "ref": [
+                "ProductID"
+              ]
+            },
+            {
+              "entity": "Suppliers",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "SupplierID"
+              ],
+              "ref": [
+                "SupplierID"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

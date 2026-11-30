@@ -3,7 +3,7 @@
   "diagram_id": "northwind__0003",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.88302,
+  "runtime_sec": 0.87241,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,24 +21,24 @@
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employees_reportsto:end0",
+      "target": "rel:Employees_ReportsTo:end0",
       "confidence": 0.7,
       "evidence": "1 of 5 Employees entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_employees_reportsto",
+        "relationship": "Employees_ReportsTo",
         "end": 0,
         "value": 0
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_orders_customerid:end1",
+      "target": "rel:Orders_CustomerID:end1",
       "confidence": 1.0,
-      "evidence": "93 Customers entities take part more than once (e.g. ('BSBEV',) in 210 instances) but max is 1",
+      "evidence": "93 Customers entities take part more than once (e.g. BSBEV in 210 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_orders_customerid",
+        "relationship": "Orders_CustomerID",
         "end": 1,
         "value": "N"
       }

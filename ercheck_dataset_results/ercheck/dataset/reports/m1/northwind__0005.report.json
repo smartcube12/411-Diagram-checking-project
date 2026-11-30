@@ -3,7 +3,7 @@
   "diagram_id": "northwind__0005",
   "method": "M1-rules",
   "valid": true,
-  "runtime_sec": 0.83719,
+  "runtime_sec": 0.82982,
   "cost_usd": 0.0,
   "findings": []
 }

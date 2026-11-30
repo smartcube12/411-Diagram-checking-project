@@ -3,17 +3,17 @@
   "diagram_id": "university__0022",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00968,
+  "runtime_sec": 0.00919,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_student_major_dept:end0",
-      "confidence": 1.0,
+      "target": "rel:student_major_dept:end0",
+      "confidence": 0.995,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_min",
-        "relationship": "R_student_major_dept",
+        "relationship": "student_major_dept",
         "end": 0,
         "value": 0
       }

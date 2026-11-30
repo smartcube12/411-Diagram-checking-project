@@ -1,0 +1,92 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "sakila__0002",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.31629,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:city(country_id)->country",
+      "confidence": 1.0,
+      "evidence": "100% of city.country_id values are keys of country.country_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "city_country_id",
+          "name": "city_country_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "city",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "city",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "city_id"
+              ],
+              "ref": [
+                "city_id"
+              ]
+            },
+            {
+              "entity": "country",
+              "min": 1,
+              "max": "N",
+              "via": [
+                "country_id"
+              ],
+              "ref": [
+                "country_id"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "MISSING_RELATIONSHIP",
+      "target": "link:inventory(film_id)->film",
+      "confidence": 1.0,
+      "evidence": "100% of inventory.film_id values are keys of film.film_id (name match 1.0) but no relationship is drawn",
+      "fix": {
+        "op": "add_relationship",
+        "relationship": {
+          "id": "inventory_film_id",
+          "name": "inventory_film_id",
+          "kind": "foreign_key",
+          "identifying": false,
+          "table": "inventory",
+          "attributes": [],
+          "ends": [
+            {
+              "entity": "inventory",
+              "min": 1,
+              "max": "1",
+              "via": [
+                "inventory_id"
+              ],
+              "ref": [
+                "inventory_id"
+              ]
+            },
+            {
+              "entity": "film",
+              "min": 0,
+              "max": "N",
+              "via": [
+                "film_id"
+              ],
+              "ref": [
+                "film_id"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

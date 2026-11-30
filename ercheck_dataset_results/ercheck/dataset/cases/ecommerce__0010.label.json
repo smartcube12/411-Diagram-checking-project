@@ -2,14 +2,14 @@
   "format": "ercheck-label/1",
   "diagram_id": "ecommerce__0010",
   "source": "ecommerce",
-  "clean_diagram": "../clean/ecommerce.diagram.json",
+  "clean_diagram": "../clean/ecommerce.puml",
   "errors": [
     {
       "type": "MISSING_RELATIONSHIP",
       "target": "link:product(cat_id)->category",
       "original": {
         "relationship": {
-          "id": "R_product_cat_id",
+          "id": "product_cat_id",
           "name": "product_cat_id",
           "kind": "foreign_key",
           "identifying": false,
@@ -48,7 +48,7 @@
       "target": "link:orders(customer_id)->customer",
       "original": {
         "relationship": {
-          "id": "R_orders_customer_id",
+          "id": "orders_customer_id",
           "name": "orders_customer_id",
           "kind": "foreign_key",
           "identifying": false,

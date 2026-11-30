@@ -3,20 +3,38 @@
   "diagram_id": "ecommerce__0009",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.00877,
+  "runtime_sec": 0.01982,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_order_item_order_id",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:order_item_order_id",
+      "confidence": 0.9995,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "order_item_order_id",
+        "end": 1,
+        "entity": "orders",
+        "ref": [
+          "order_id"
+        ]
+      }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_orders_ship_addr",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "target": "rel:orders_ship_addr",
+      "confidence": 0.9995,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_reference",
+        "relationship": "orders_ship_addr",
+        "end": 1,
+        "entity": "address",
+        "ref": [
+          "addr_id"
+        ]
+      }
     }
   ]
 }

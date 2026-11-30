@@ -3,7 +3,7 @@
   "diagram_id": "company__0013",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00213,
+  "runtime_sec": 0.00252,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -28,7 +28,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_project_dept_no",
+          "id": "project_dept_no",
           "name": "project_dept_no",
           "kind": "foreign_key",
           "identifying": false,

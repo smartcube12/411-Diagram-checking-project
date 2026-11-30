@@ -3,35 +3,42 @@
   "diagram_id": "northwind__0003",
   "method": "M2-ml",
   "valid": false,
-  "runtime_sec": 0.0089,
+  "runtime_sec": 0.0139,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "INVALID_PRIMARY_KEY",
       "target": "entity:Employees",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00"
+      "confidence": 0.9991,
+      "evidence": "model probability 1.00",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "Employees",
+        "columns": [
+          "EmployeeID"
+        ]
+      }
     },
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_employees_reportsto:end0",
-      "confidence": 1.0,
-      "evidence": "model probability 1.00",
+      "target": "rel:Employees_ReportsTo:end0",
+      "confidence": 0.9852,
+      "evidence": "model probability 0.99",
       "fix": {
         "op": "set_min",
-        "relationship": "R_employees_reportsto",
+        "relationship": "Employees_ReportsTo",
         "end": 0,
         "value": 0
       }
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_orders_customerid:end1",
-      "confidence": 1.0,
+      "target": "rel:Orders_CustomerID:end1",
+      "confidence": 0.9988,
       "evidence": "model probability 1.00",
       "fix": {
         "op": "set_max",
-        "relationship": "R_orders_customerid",
+        "relationship": "Orders_CustomerID",
         "end": 1,
         "value": "N"
       }

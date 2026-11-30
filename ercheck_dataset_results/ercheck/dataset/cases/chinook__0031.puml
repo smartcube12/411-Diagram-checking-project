@@ -1,0 +1,117 @@
+@startchen
+' ercheck: data=../dbs/chinook.sqlite
+' ercheck: source=chinook
+entity Album {
+  AlbumId <<key>>
+  Title
+}
+entity Artist {
+  ArtistId <<key>>
+  Name
+}
+entity Customer {
+  CustomerId <<key>>
+  FirstName
+  LastName
+  Company
+  Address
+  City
+  State
+  Country
+  PostalCode
+  Phone
+  Fax
+  Email
+}
+entity Employee {
+  EmployeeId <<key>>
+  LastName
+  FirstName
+  Title
+  BirthDate
+  HireDate
+  Address
+  City
+  State
+  Country
+  PostalCode
+  Phone
+  Fax
+  Email
+}
+entity Genre {
+  GenreId <<key>>
+  Name
+}
+entity Invoice {
+  InvoiceId <<key>>
+  InvoiceDate
+  BillingAddress
+  BillingCity
+  BillingState
+  BillingCountry
+  BillingPostalCode
+  Total
+}
+entity InvoiceLine {
+  InvoiceLineId <<key>>
+  UnitPrice
+  Quantity
+}
+entity MediaType {
+  MediaTypeId <<key>>
+  Name
+}
+entity Playlist {
+  PlaylistId <<key>>
+  Name
+}
+entity Track {
+  TrackId <<key>>
+  Name
+  Composer
+  Milliseconds
+  Bytes
+  UnitPrice
+}
+relationship Album_ArtistId {
+}
+relationship Customer_SupportRepId {
+}
+relationship Employee_ReportsTo {
+}
+relationship Invoice_CustomerId {
+}
+relationship InvoiceLine_TrackId {
+}
+relationship InvoiceLine_InvoiceId {
+}
+relationship PlaylistTrack {
+}
+relationship Track_MediaTypeId {
+}
+relationship Track_GenreId {
+}
+relationship Track_AlbumId {
+}
+Album_ArtistId =(1,1)= Album
+Album_ArtistId -(0,N)- Artist
+Customer_SupportRepId =(1,1)= Customer
+Customer_SupportRepId -(0,N)- Employee
+Employee_ReportsTo -(0,1)- Employee
+Employee_ReportsTo -(0,N)- Employee
+Invoice_CustomerId =(1,1)= Invoice
+Invoice_CustomerId =(1,N)= Customer
+InvoiceLine_TrackId =(1,N)= InvoiceLine
+InvoiceLine_TrackId -(0,1)- Track
+InvoiceLine_InvoiceId =(1,1)= InvoiceLine
+InvoiceLine_InvoiceId =(1,N)= Invoice
+PlaylistTrack =(1,N)= Track
+PlaylistTrack -(0,N)- Playlist
+Track_MediaTypeId =(1,1)= Track
+Track_MediaTypeId =(1,N)= MediaType
+Track_GenreId =(1,1)= Track
+Track_GenreId =(1,N)= Genre
+Track_AlbumId =(1,1)= Track
+Track_AlbumId =(1,1)= Album
+@endchen

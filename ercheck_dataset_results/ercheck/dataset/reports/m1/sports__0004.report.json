@@ -3,7 +3,7 @@
   "diagram_id": "sports__0004",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.00228,
+  "runtime_sec": 0.00245,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -34,12 +34,12 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_player_stat:end1",
+      "target": "rel:player_stat:end1",
       "confidence": 1.0,
-      "evidence": "240 game entities take part more than once (e.g. ('144',) in 8 instances) but max is 1",
+      "evidence": "240 game entities take part more than once (e.g. 1 in 8 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_player_stat",
+        "relationship": "player_stat",
         "end": 1,
         "value": "N"
       }

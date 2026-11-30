@@ -3,17 +3,17 @@
   "diagram_id": "northwind__0025",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.78368,
+  "runtime_sec": 0.95816,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_products_supplierid",
+      "target": "rel:Products_SupplierID",
       "confidence": 0.8966,
       "evidence": "only 10% of Products.SupplierID values are keys of Shippers; 100% are keys of Suppliers",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_products_supplierid",
+        "relationship": "Products_SupplierID",
         "end": 1,
         "entity": "Suppliers",
         "ref": [
@@ -29,7 +29,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_orders_employeeid",
+          "id": "Orders_EmployeeID",
           "name": "Orders_EmployeeID",
           "kind": "foreign_key",
           "identifying": false,

@@ -1,0 +1,47 @@
+{
+  "format": "ercheck-report/1",
+  "diagram_id": "ecommerce__0008",
+  "method": "M1-naive",
+  "valid": false,
+  "runtime_sec": 0.00957,
+  "cost_usd": 0.0,
+  "findings": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:customer",
+      "confidence": 0.924,
+      "evidence": "key (name) has 106 duplicate and 0 null values in 250 rows; (customer_id) is unique",
+      "fix": {
+        "op": "set_primary_key",
+        "entity": "customer",
+        "columns": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "type": "PARTICIPATION_TOO_STRICT",
+      "target": "rel:category_parent_cat:end0",
+      "confidence": 0.7857,
+      "evidence": "4 of 14 category entities take no part but participation is total",
+      "fix": {
+        "op": "set_min",
+        "relationship": "category_parent_cat",
+        "end": 0,
+        "value": 0
+      }
+    },
+    {
+      "type": "CARDINALITY_TOO_STRICT",
+      "target": "rel:order_item_order_id:end1",
+      "confidence": 1.0,
+      "evidence": "567 orders entities take part more than once (e.g. 104 in 5 instances) but max is 1",
+      "fix": {
+        "op": "set_max",
+        "relationship": "order_item_order_id",
+        "end": 1,
+        "value": "N"
+      }
+    }
+  ]
+}

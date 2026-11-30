@@ -1,116 +1,121 @@
-# ERCheck file formats (shared contract for all three methods)
+# ERCheck file formats
 
-Every method (M1 rules, M2 ML, M3 LLM, combined) reads the same **diagram** files
-and writes the same **report** files. The evaluator compares reports against
-**label** files. If your method reads a diagram and writes a valid report, it
-plugs into `python -m ercheck evaluate` with no other changes.
+| File | Format | Who writes it |
+|---|---|---|
+| ER diagram (input) | **PlantUML Chen ER diagram**, `*.puml` (standard, drawable) | converter, injector, or a person |
+| Example data (input) | SQLite database | given |
+| Label (ground truth) | JSON, `*.label.json` | injector |
+| Report (output) | JSON, `*.report.json` | every method |
+
+Every method (M1 rules, M2 ML, M3 LLM, combined) reads the same diagrams and
+writes the same reports; `python -m ercheck evaluate` compares reports with labels.
 
 ---
 
-## 1. Diagram (`*.diagram.json`)
+## 1. Diagram: PlantUML Chen notation (`*.puml`)
 
-An ER diagram plus a pointer to the example data it should agree with.
+We use PlantUML's published ER syntax (<https://plantuml.com/er-diagram>,
+`@startchen`). Any PlantUML viewer draws these files as classic Chen ER
+diagrams: rectangles (entities, double = weak), diamonds (relationships,
+double = identifying), ovals (attributes, underlined = key), and (min,max)
+labels on the lines. We did not invent a format.
 
-```json
-{
-  "format": "ercheck-diagram/1",
-  "id": "chinook__0007",
-  "source": "chinook",
-  "data": {"type": "sqlite", "path": "../../dbs/chinook.sqlite"},
-  "entities": [
-    {
-      "name": "Album",
-      "table": "Album",
-      "weak": false,
-      "attributes": [
-        {"name": "AlbumId", "type": "INTEGER", "not_null": true},
-        {"name": "Title",   "type": "NVARCHAR(160)", "not_null": true},
-        {"name": "ArtistId","type": "INTEGER", "not_null": true}
-      ],
-      "primary_key": ["AlbumId"]
-    }
-  ],
-  "relationships": [
-    {
-      "id": "R_album_artistid",
-      "name": "Album_ArtistId",
-      "kind": "foreign_key",
-      "identifying": false,
-      "table": "Album",
-      "attributes": [],
-      "ends": [
-        {"entity": "Album",  "min": 1, "max": "1", "via": ["AlbumId"],  "ref": ["AlbumId"]},
-        {"entity": "Artist", "min": 0, "max": "N", "via": ["ArtistId"], "ref": ["ArtistId"]}
-      ]
-    }
-  ]
+```plantuml
+@startchen
+' ercheck: data=../dbs/chinook.sqlite
+entity Album {
+  AlbumId <<key>>
+  Title
 }
+entity Artist {
+  ArtistId <<key>>
+  Name
+}
+relationship Album_ArtistId {
+}
+Album_ArtistId =(1,1)= Album
+Album_ArtistId -(0,N)- Artist
+@endchen
 ```
 
-* `data.path` is relative to the diagram file (or absolute).
-* `kind` is `foreign_key` (a 1:N or 1:1 link stored as an FK column) or
-  `junction` (an M:N link stored in its own table).
-* `table` is the table that stores the relationship instances.
-* `attributes` lists relationship attributes (junction tables only, e.g. `Quantity`).
+| Element | Syntax |
+|---|---|
+| entity / weak entity | `entity Album {` … `}` / `entity bed <<weak>> {` |
+| key attribute | `AlbumId <<key>>` |
+| composite key | `bed_key <<key>> {` `ward_id` `bed_no` `}` |
+| relationship / identifying | `relationship Plays {` … `}` / `relationship Has <<identifying>> {` |
+| relationship attribute | an attribute inside the relationship block (e.g. `Quantity`) |
+| name with spaces | `relationship "Order Details" as Order_Details {` |
+| participation line | `-` partial, `=` total |
+| cardinality | `(min,max)`, e.g. `-(0,N)-`; classic ratio labels `-1-`, `-N-` also accepted |
 
-### Cardinality notation: (min, max) "look-here"
+### Cardinality: (min,max), "look-here"
 
-Each end says **how many relationship instances one entity of that end takes part in**:
+The label on the line from relationship R to entity E says **in how many
+instances of R one E takes part** (Elmasri & Navathe's (min,max) notation):
 
-| field | values | meaning |
+| | values | meaning |
 |---|---|---|
-| `min` | `0` or `1` | `0` = partial participation, `1` = total participation |
-| `max` | `"1"` or `"N"` | the most relationship instances one entity can be in |
+| min | 0 or 1 | 0 = partial participation (`-`), 1 = total (`=`) |
+| max | 1 or N | the most instances one entity can be in |
 
-Example above: every Album is in exactly one instance (min 1, max 1), so it has
-one artist; an Artist is in 0..N instances. In Chen notation this is Artist 1 : N Album.
+`Album_ArtistId =(1,1)= Album` reads: every album is in exactly one instance (has one artist).
+`Album_ArtistId -(0,N)- Artist` reads: an artist is in zero or more instances.
+In ratio terms that is Artist 1 : N Album. Ratio labels (`-1-`, `-N-`) are
+"look-across" in Chen's original notation and are converted automatically.
 
-### How an end maps to the data
+The **end order** of a relationship is the order of its lines in the file:
+`end0` is the first line, `end1` the second. For a foreign-key relationship the
+first line goes to the entity whose table holds the foreign key.
 
-* `via`: columns of the relationship `table` that identify the end's entity.
-* `ref`: the entity's key columns that `via` must match.
+### How a diagram is linked to the data (ER-to-relational mapping)
 
-So one relationship instance is one row of `table` with all `via` columns non-null,
-and the value of `via` for end *i* must be found in `ref` of end *i*'s entity.
-For a `foreign_key` relationship, end 0 is the table owning the FK
-(`via = ref =` its own primary key, or `["rowid"]` if it has none), and end 1 is
-the referenced entity (`via` = the FK columns).
+Nothing beyond the drawing is needed:
+
+1. An entity maps to the table with the same name.
+2. A relationship whose name is a table that is not an entity is an **M:N
+   relationship** stored in that junction table (e.g. `PlaylistTrack`).
+3. Any other binary relationship is stored as a **foreign key**. To find the
+   column: if the name is `<Table>_<column>` (e.g. `Album_ArtistId`), that
+   column; otherwise the foreign key the database declares between the two
+   tables; otherwise a column named like the other entity's key.
+   Free-text names such as `MAJORS_IN` work as long as the two tables are linked once.
+
+The comment line `' ercheck: data=<path>` (a PlantUML comment, ignored when
+drawing) says where the example data is, relative to the diagram file. For a
+diagram without it, pass `--db path/to.sqlite`.
 
 ---
 
-## 2. Label (`*.label.json`), ground truth produced by the injector
+## 2. Label (`*.label.json`), ground truth from the injector
 
 ```json
 {
   "format": "ercheck-label/1",
   "diagram_id": "chinook__0007",
   "source": "chinook",
-  "clean_diagram": "../clean/chinook.diagram.json",
+  "clean_diagram": "../clean/chinook.puml",
   "errors": [
-    {
-      "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_track_albumid:end1",
-      "original": {"max": "N"},
-      "mutated":  {"max": "1"}
-    }
+    {"type": "CARDINALITY_TOO_STRICT", "target": "rel:Track_AlbumId:end1",
+     "original": {"max": "N"}, "mutated": {"max": "1"}}
   ]
 }
 ```
 
-An empty `errors` list means the diagram is clean.
+An empty `errors` list means the diagram is correct.
 
-### Error types and canonical `target` strings
+### Error types and `target` strings
 
-| type | what is wrong (non-trivial, revealed only by the data) | target |
+| type | what is wrong (non-trivial: only the data reveals it) | target |
 |---|---|---|
-| `CARDINALITY_TOO_STRICT` | an end says max 1, but data shows an entity in several instances | `rel:<id>:end<i>` |
-| `CARDINALITY_REVERSED` | the 1 and N sides of a 1:N relationship are swapped (FK direction wrong) | `rel:<id>` |
-| `PARTICIPATION_TOO_STRICT` | an end says total (min 1), but some entities take no part | `rel:<id>:end<i>` |
-| `INVALID_PRIMARY_KEY` | the declared primary key has duplicate or null values | `entity:<name>` |
-| `MISSING_RELATIONSHIP` | the data has a clear reference (inclusion dependency) the diagram does not show | `link:<Entity>(<col>)-><Entity>` |
-| `WRONG_REFERENCE` | a relationship points at the wrong entity (FK values are not that entity's keys) | `rel:<id>` |
+| `CARDINALITY_TOO_STRICT` | an end says max 1, but an entity takes part several times | `rel:<relationship>:end<i>` |
+| `CARDINALITY_REVERSED` | the 1 and N sides of a 1:N relationship are swapped | `rel:<relationship>` |
+| `PARTICIPATION_TOO_STRICT` | an end says total (min 1), but some entities take no part | `rel:<relationship>:end<i>` |
+| `INVALID_PRIMARY_KEY` | the declared key has duplicate or null values | `entity:<entity>` |
+| `MISSING_RELATIONSHIP` | a column clearly references another entity, but no relationship is drawn (it is drawn as a plain attribute) | `link:<Entity>(<column>)-><Entity>` |
+| `WRONG_REFERENCE` | a relationship connects to the wrong entity | `rel:<relationship>` |
 
-A finding is a **true positive** only when both `type` and `target` match a label.
+A finding is correct only when both `type` and `target` match a label.
 
 ---
 
@@ -125,45 +130,36 @@ A finding is a **true positive** only when both `type` and `target` match a labe
   "runtime_sec": 0.042,
   "cost_usd": 0.0,
   "findings": [
-    {
-      "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_track_albumid:end1",
-      "confidence": 1.0,
-      "evidence": "Album 'Greatest Hits' takes part in 57 instances but max is 1",
-      "fix": {"op": "set_max", "relationship": "R_track_albumid", "end": 1, "value": "N"}
-    }
+    {"type": "CARDINALITY_TOO_STRICT", "target": "rel:Track_AlbumId:end1", "confidence": 1.0,
+     "evidence": "265 Album entities take part more than once (e.g. 141 in 57 instances) but max is 1",
+     "fix": {"op": "set_max", "relationship": "Track_AlbumId", "end": 1, "value": "N"}}
   ]
 }
 ```
 
-`valid` must be `true` exactly when `findings` is empty. `fix` is optional;
-`cost_usd` is optional (the LLM method should fill it in).
+`valid` is `true` exactly when `findings` is empty. `fix` and `cost_usd` are optional.
 
-### Fix operations (`fix.op`)
-
-| op | fields | effect |
+| fix `op` | fields | effect |
 |---|---|---|
-| `set_max` | `relationship`, `end`, `value` | set an end's max |
-| `set_min` | `relationship`, `end`, `value` | set an end's min |
+| `set_max` / `set_min` | `relationship`, `end`, `value` | change an end's max / min |
 | `swap_cardinality` | `relationship` | swap the max of the two ends |
 | `set_primary_key` | `entity`, `columns` | replace the primary key |
-| `add_relationship` | `relationship` (full object as in §1) | add a relationship |
-| `set_reference` | `relationship`, `end`, `entity`, `ref` | point an end at another entity/key |
+| `add_relationship` | `relationship` (in-memory form, see `ercheck/model.py`) | draw a missing relationship |
+| `set_reference` | `relationship`, `end`, `entity`, `ref` | connect an end to another entity |
 
-The evaluator applies all fixes in a report and checks whether each labelled
-error was restored to its original value (fix accuracy).
+`render --repaired` applies the fixes and draws the repaired diagram.
 
 ---
 
-## 4. Dataset layout produced by `python -m ercheck build-dataset`
+## 4. Dataset layout (`python -m ercheck build-dataset`)
 
 ```
 dataset/
-  dbs/                    copies of (or links to) the SQLite files
-  clean/<source>.diagram.json
-  cases/<id>.diagram.json
-  cases/<id>.label.json
-  manifest.csv            id, source, n_errors, error types
+  dbs/                      the SQLite databases
+  clean/<source>.puml       correct diagram of each database
+  cases/<id>.puml           test diagram (correct or with injected errors)
+  cases/<id>.label.json     its answer key, never read by a method
+  manifest.csv              id, source, number and types of errors
+  dataset_stats.md          Table 1 of the paper
+reports/<method>/<id>.report.json
 ```
-
-Methods write reports to `reports/<method>/<id>.report.json`.

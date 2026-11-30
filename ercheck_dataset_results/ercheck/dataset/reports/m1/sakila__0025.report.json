@@ -3,7 +3,7 @@
   "diagram_id": "sakila__0025",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.37581,
+  "runtime_sec": 0.3907,
   "cost_usd": 0.0,
   "findings": [
     {
@@ -21,12 +21,12 @@
     },
     {
       "type": "CARDINALITY_TOO_STRICT",
-      "target": "rel:R_customer_store_id:end1",
+      "target": "rel:customer_store_id:end1",
       "confidence": 1.0,
-      "evidence": "2 store entities take part more than once (e.g. ('1',) in 326 instances) but max is 1",
+      "evidence": "2 store entities take part more than once (e.g. 1 in 326 instances) but max is 1",
       "fix": {
         "op": "set_max",
-        "relationship": "R_customer_store_id",
+        "relationship": "customer_store_id",
         "end": 1,
         "value": "N"
       }

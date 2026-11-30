@@ -3,7 +3,7 @@
   "diagram_id": "sakila__0033",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.22883,
+  "runtime_sec": 0.30587,
   "cost_usd": 0.0,
   "findings": [
     {

@@ -3,29 +3,29 @@
   "diagram_id": "sakila__0022",
   "method": "M1-rules",
   "valid": false,
-  "runtime_sec": 0.2129,
+  "runtime_sec": 0.30794,
   "cost_usd": 0.0,
   "findings": [
     {
       "type": "PARTICIPATION_TOO_STRICT",
-      "target": "rel:R_inventory_film_id:end1",
+      "target": "rel:inventory_film_id:end1",
       "confidence": 0.542,
       "evidence": "42 of 1000 film entities take no part but participation is total",
       "fix": {
         "op": "set_min",
-        "relationship": "R_inventory_film_id",
+        "relationship": "inventory_film_id",
         "end": 1,
         "value": 0
       }
     },
     {
       "type": "WRONG_REFERENCE",
-      "target": "rel:R_payment_rental_id",
+      "target": "rel:payment_rental_id",
       "confidence": 0.9932,
       "evidence": "only 1% of payment.rental_id values are keys of country; 100% are keys of rental",
       "fix": {
         "op": "set_reference",
-        "relationship": "R_payment_rental_id",
+        "relationship": "payment_rental_id",
         "end": 1,
         "entity": "rental",
         "ref": [
@@ -41,7 +41,7 @@
       "fix": {
         "op": "add_relationship",
         "relationship": {
-          "id": "R_store_address_id",
+          "id": "store_address_id",
           "name": "store_address_id",
           "kind": "foreign_key",
           "identifying": false,
