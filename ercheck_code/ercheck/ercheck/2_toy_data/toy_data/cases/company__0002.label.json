@@ -1,0 +1,37 @@
+{
+  "format": "ercheck-label/1",
+  "diagram_id": "company__0002",
+  "source": "company",
+  "clean_diagram": "../clean/company.puml",
+  "errors": [
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:laptop",
+      "original": {
+        "primary_key": [
+          "asset_tag"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "model"
+        ]
+      }
+    },
+    {
+      "type": "INVALID_PRIMARY_KEY",
+      "target": "entity:dependent",
+      "original": {
+        "primary_key": [
+          "emp_id",
+          "dep_name"
+        ]
+      },
+      "mutated": {
+        "primary_key": [
+          "relation"
+        ]
+      }
+    }
+  ]
+}

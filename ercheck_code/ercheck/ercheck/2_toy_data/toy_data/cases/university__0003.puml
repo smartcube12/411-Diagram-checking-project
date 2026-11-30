@@ -1,0 +1,49 @@
+@startchen
+' ercheck: data=../dbs/university.sqlite
+' ercheck: source=university
+entity course {
+  credits <<key>>
+  course_id
+  title
+}
+entity department {
+  dept_id <<key>>
+  name
+  building
+}
+entity instructor {
+  inst_id <<key>>
+  name
+  salary
+}
+entity student {
+  stud_id <<key>>
+  name
+  year
+}
+relationship course_dept_id {
+}
+relationship enrollment {
+  grade
+}
+relationship instructor_dept_id {
+}
+relationship prereq {
+}
+relationship student_advisor_id {
+}
+relationship student_major_dept {
+}
+course_dept_id =(1,1)= course
+course_dept_id =(1,N)= department
+enrollment =(1,N)= course
+enrollment -(0,1)- student
+instructor_dept_id =(1,1)= instructor
+instructor_dept_id -(0,N)- department
+prereq =(1,N)= course
+prereq -(0,N)- course
+student_advisor_id -(0,1)- student
+student_advisor_id =(1,N)= instructor
+student_major_dept -(0,1)- student
+student_major_dept =(1,N)= department
+@endchen

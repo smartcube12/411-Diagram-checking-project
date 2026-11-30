@@ -1,0 +1,68 @@
+@startchen
+' ercheck: data=../dbs/ecommerce.sqlite
+' ercheck: source=ecommerce
+entity address {
+  addr_id <<key>>
+  street
+  zip
+}
+entity category {
+  cat_id <<key>>
+  label
+}
+entity customer {
+  customer_id <<key>>
+  name
+  email
+  tier
+}
+entity order_item <<weak>> {
+  order_item_key <<key>> {
+    order_id
+    line_no
+  }
+  qty
+  prod_id
+}
+entity orders {
+  order_id <<key>>
+  placed
+  ship_addr
+}
+entity product {
+  prod_id <<key>>
+  pname
+  price
+  stock
+  cat_id
+}
+entity review {
+  review_id <<key>>
+  rating
+  body
+}
+relationship address_customer_id {
+}
+relationship category_parent_cat {
+}
+relationship order_item_order_id <<identifying>> {
+}
+relationship orders_customer_id {
+}
+relationship review_customer_id {
+}
+relationship review_prod_id {
+}
+address_customer_id =(1,1)= address
+address_customer_id =(1,N)= customer
+category_parent_cat -(0,1)- category
+category_parent_cat -(0,N)- category
+order_item_order_id =(1,1)= order_item
+order_item_order_id =(1,N)= orders
+orders_customer_id =(1,1)= orders
+orders_customer_id -(0,N)- customer
+review_customer_id =(1,1)= review
+review_customer_id -(0,N)- customer
+review_prod_id =(1,1)= review
+review_prod_id -(0,N)- product
+@endchen
