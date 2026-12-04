@@ -21,23 +21,25 @@ Run:
 TODO (Teammate 2) - this is where your contribution is:
   * add / improve features (see feature functions; e.g. value-range overlap,
     column-name embeddings, type info) and report which matter (feature importance)
-  * try other models (random forest, logistic regression, XGBoost/LightGBM, a GNN)
-  * tune the decision threshold (precision vs recall)
+  * try other models (random forest, logistic regression, XGBoost/LightGBM, a GNN) (Done)
+  * tune the decision threshold (precision vs recall) (Done)
   * train on SAMPLED data (--sample-rows) for the data-size experiment
-  * better fixes for INVALID_PRIMARY_KEY / WRONG_REFERENCE / MISSING_RELATIONSHIP
+  * better fixes for INVALID_PRIMARY_KEY / WRONG_REFERENCE / MISSING_RELATIONSHIP (Done* not better just implemented from m1)
 """
 from __future__ import annotations
 
+import pandas as pd
 import math
 import os
 import pickle
 import sys
 from sklearn import metrics
+from sklearn.inspection import permutation_importance
 from collections import defaultdict
 
 from ..data import DataSource, rel_stats
 from ..inject import affinity, col_type
-from ..model import (diagram_files, label_path, finding, load_diagram, load_json, rel_id, save_json,
+from ..model import (finding, load_diagram, load_json, rel_id, save_json,
                      target_end, target_entity, target_link, target_rel, new_report)
 from .base import Validator
 from .rules import key_name_score, name_score
@@ -182,8 +184,8 @@ def candidates(d: dict, ds: DataSource) -> list[dict]:
                             }, "fix": None, "child": c_ent["name"], "col": col, "parent": p["name"], "key": k})
     return out
 
-
-FEATURES = {}  # kind -> ordered feature names (filled on first use)
+#TODO add features?
+FEATURES = {}  # kind -> ordered feature names (filled on first use). 
 
 
 def vectorize(cands: list[dict], kind: str) -> list[list[float]]:
@@ -243,8 +245,12 @@ def new_model():
     """TODO (Teammate 2): try other models here and compare."""
     from sklearn.ensemble import HistGradientBoostingClassifier
 
-    #from sklearn.ensemble import RandomForestClassifier
-    #modhehe = RandomForestClassifier(n_estimators=100, max_depth = 5, min_samples_split=8, min_samples_leaf=40, random_state=0, l2_regularization=1.0)
+    # from sklearn.pipeline import make_pipeline; from sklearn.preprocessing import StandardScaler; from sklearn.neural_network import MLPClassifier
+    # modhehecnn = MLPClassifier(hidden_layer_sizes=(64, 32), alpha=1e-3, early_stopping=True, validation_fraction=0.15, n_iter_no_change=15, max_iter=500, random_state=0)
+
+    from sklearn.ensemble import RandomForestClassifier
+    modheherf = RandomForestClassifier(n_estimators=300, max_depth=None, min_samples_split=4, min_samples_leaf=2, max_features="sqrt", class_weight="balanced_subsample",n_jobs=-1, random_state=0)
+
     modhehe = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, early_stopping=True, n_iter_no_change=10, random_state=0, l2_regularization=1.0)
 
     return modhehe
@@ -307,12 +313,13 @@ def crossval(cases_dir: str, out_dir: str, threshold: float = 0.5, sample_rows=N
 
 
 def collect_all(cases_dir, sample_rows=None, seed=0):
+    from glob import glob
     from ..model import data_path
     cache, items = {}, []
-    files = diagram_files(cases_dir)
+    files = sorted(glob(os.path.join(cases_dir, "*.diagram.json")))
     for i, f in enumerate(files, 1):
         d = load_diagram(f)
-        lab = load_json(label_path(f))
+        lab = load_json(f.replace(".diagram.json", ".label.json"))
         gold = {e["target"]: e["type"] for e in lab["errors"]}
         p = data_path(d)
         if p not in cache:
@@ -347,3 +354,49 @@ class MLValidator(Validator):
     def check(self, d, ds):
         item = {"id": d["id"], "diagram": d, "ds": ds, "cands": candidates(d, ds)}
         return predict_report(self.models, item, self.threshold, self.name)["findings"]
+
+
+import numpy as np
+
+
+def feature_importance(cases_dir, sample_rows=None, seed=0, n_repeats=5,
+                       scoring="f1_macro", out_csv=None):
+    """Permutation importance per candidate kind, on held-out databases."""
+    items = collect_all(cases_dir, sample_rows, seed)
+    sources = sorted({it["source"] for it in items})
+    rows = []
+    for s in sources:
+        train = [it for it in items if it["source"] != s]
+        test = [it for it in items if it["source"] == s]
+        models = fit(train)
+        for kind, m in models.items():
+            if m is None:
+                continue
+            cs = [c for it in test for c in it["cands"] if c["kind"] == kind]
+            if not cs:
+                continue
+            y = [c["y"] for c in cs]
+            if len(set(y)) < 2:   # only NONE in this fold -> nothing to measure
+                continue
+            X = np.array(vectorize(cs, kind))
+            res = permutation_importance(m, X, y, n_repeats=n_repeats,
+                                         random_state=seed, scoring=scoring, n_jobs=-1)
+            for f, mu in zip(FEATURES[kind], res.importances_mean):
+                rows.append({"kind": kind, "fold": s, "feature": f, "importance": mu})
+        print(f"  importance fold {s} done", file=sys.stderr)
+
+    df = pd.DataFrame(rows)
+    summary = (df.groupby(["kind", "feature"])["importance"]
+                 .agg(["mean", "std"]).reset_index()
+                 .sort_values(["kind", "mean"], ascending=[True, False]))
+    for kind, g in summary.groupby("kind"):
+        print(f"\n=== {kind} ===")
+        print(g.head(10).to_string(index=False))
+    if out_csv:
+        summary.to_csv(out_csv, index=False)
+    return summary
+
+
+if __name__ == "__main__":
+    cases = sys.argv[1] if len(sys.argv) > 1 else "dataset/cases"
+    feature_importance(cases, out_csv="dataset/results/m2_feature_importance.csv")
